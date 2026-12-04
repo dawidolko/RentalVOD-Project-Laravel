@@ -1,5 +1,5 @@
 {
-    "name_page": "Wypoyczalnia filmów VOD",
+    "name_page": "Wypożyczalnia filmów VOD",
     "(and :count more error)": "(i jeszcze :count błąd)",
     "(and :count more errors)": "(i jeszcze :count błąd)|(i jeszcze :count błędów)|(i jeszcze :count błędów)",
     "A Timeout Occurred": "Wystąpił limit czasu",
