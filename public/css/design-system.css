@@ -835,6 +835,16 @@ button.rv-hctl {
     transition: background-color var(--rv-dur) var(--rv-ease), border-color var(--rv-dur) var(--rv-ease), color var(--rv-dur) var(--rv-ease), transform var(--rv-dur) var(--rv-ease);
 }
 
+/* Bootstrap resets .btn:focus-visible to outline 0 (0,2,0 beats the global
+   :focus-visible), so buttons and the toggler get the ring back here. */
+.btn:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
+    outline: 3px solid var(--rv-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--rv-focus-halo);
+}
+
 .btn:active {
     transform: translateY(1px);
 }
@@ -1105,8 +1115,8 @@ input[type="file"].form-control::file-selector-button {
 .form-check .form-check-input {
     float: none;
     margin: 0;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     flex: 0 0 auto;
     border: 1px solid var(--rv-border);
     background-color: var(--rv-surface);
@@ -2093,10 +2103,10 @@ legend {
 }
 
 .rv-filters .noUi-horizontal .noUi-handle {
-    width: 22px !important;
-    height: 22px !important;
-    right: -11px !important;
-    top: -8px !important;
+    width: 28px !important;
+    height: 28px !important;
+    right: -14px !important;
+    top: -11px !important;
     border-radius: 50%;
     border: 2px solid var(--rv-brand-fill);
     background: var(--rv-surface);
