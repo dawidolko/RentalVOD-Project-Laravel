@@ -15,7 +15,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @if (Auth::check())
             <header class="rv-page-header">
                 <h1>Ustawienia konta</h1>
@@ -29,7 +29,7 @@
             <div class="row g-5">
                 <div class="col-lg-6">
                     <section class="card h-100" aria-labelledby="address-heading">
-                        <div class="card-body" style="padding: var(--rv-space-5);">
+                        <div class="card-body">
                             <h2 id="address-heading" style="font-size: var(--rv-text-xl);">Adres zamieszkania</h2>
 
                             <form method="POST" action="{{ route('user.update') }}" class="rv-stack mt-3">
@@ -54,7 +54,7 @@
 
                 <div class="col-lg-6">
                     <section class="card h-100" aria-labelledby="avatar-heading">
-                        <div class="card-body" style="padding: var(--rv-space-5);">
+                        <div class="card-body">
                             <h2 id="avatar-heading" style="font-size: var(--rv-text-xl);">Awatar</h2>
 
                             <form method="POST" action="{{ route('user.update_avatar') }}"
@@ -79,7 +79,7 @@
 
                 <div class="col-12">
                     <section class="card" aria-labelledby="password-heading">
-                        <div class="card-body" style="padding: var(--rv-space-5);">
+                        <div class="card-body">
                             <h2 id="password-heading" style="font-size: var(--rv-text-xl);">Zmiana hasła</h2>
 
                             <form method="POST" action="{{ route('user.change_password') }}" class="rv-stack mt-3">

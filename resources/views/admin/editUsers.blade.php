@@ -2,11 +2,8 @@
 @include('layouts.head', [
     'pageTitle' => 'Edycja użytkowników - panel administratora - RentalVOD',
     'robots' => 'noindex, nofollow',
+    'csrfMeta' => true,
 ])
-
-<head>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-</head>
 
 <body>
     @include('layouts.navbar')
@@ -18,7 +15,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
         @include('layouts.errors')
 
@@ -33,8 +30,8 @@
                 <p>W serwisie nie ma jeszcze zarejestrowanych kont.</p>
             </div>
         @else
-            <div class="table-responsive" tabindex="0">
-                <table class="table table-striped table-hover">
+            <div class="table-responsive rv-table-stack" tabindex="0">
+                <table class="table table-hover">
                     <caption>Lista zarejestrowanych użytkowników z możliwością edycji i usunięcia konta.</caption>
                     <thead>
                         <tr>
@@ -55,7 +52,7 @@
                                     <img src="{{ asset($user->avatar) }}"
                                          alt="Awatar użytkownika {{ $user->first_name }} {{ $user->last_name }}"
                                          width="40" height="40"
-                                         style="border-radius: 50%; object-fit: cover;" loading="lazy">
+                                         class="rv-avatar" loading="lazy">
                                 </td>
                                 <td>{{ $user->first_name }}</td>
                                 <td>{{ $user->last_name }}</td>
@@ -63,7 +60,7 @@
                                 <td>{{ $user->address }}</td>
                                 <td>
                                     <div class="rv-cluster">
-                                        <button type="button" class="btn btn-success btn-sm"
+                                        <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false"
                                                 aria-controls="edit-panel-{{ $user->id }}"
                                                 onclick="toggleEditPanel('{{ $user->id }}', this)">

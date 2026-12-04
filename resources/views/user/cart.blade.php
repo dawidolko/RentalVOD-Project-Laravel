@@ -12,7 +12,7 @@
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Koszyk']]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @if (Auth::check())
             @php
                 $user = Auth::user();
@@ -26,7 +26,10 @@
                 <h1>Twój koszyk</h1>
                 <p>
                     Masz {{ $loyaltyPoints }}
-                    {{ $loyaltyPoints === 1 ? 'punkt' : 'punktów' }} lojalnościowych.
+                    {{ \App\Support\Polish::plural((int) $loyaltyPoints, 'punkt lojalnościowy', 'punkty lojalnościowe', 'punktów lojalnościowych') }}.
+                    @unless ($canRentForFree)
+                        Brakuje {{ 50 - $loyaltyPoints }} do darmowego wypożyczenia.
+                    @endunless
                 </p>
             </header>
 
@@ -37,14 +40,14 @@
                 <section aria-labelledby="cart-items-heading">
                     <h2 id="cart-items-heading" class="visually-hidden">Pozycje w koszyku</h2>
 
-                    <div class="table-responsive" tabindex="0">
+                    <div class="table-responsive rv-table-stack" tabindex="0">
                         <table class="table table-hover">
                             <caption>
                                 Filmy dodane do koszyka wraz z okresem wypożyczenia i kosztem całkowitym.
                             </caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Plakat</th>
+                                    <th scope="col"><span class="visually-hidden">Kadr</span></th>
                                     <th scope="col">Tytuł filmu</th>
                                     <th scope="col">Cena za dzień</th>
                                     <th scope="col">Data rozpoczęcia</th>
@@ -64,16 +67,14 @@
                                     @endphp
                                     <tr>
                                         <td>
-                                            <img src="{{ asset($details['image']) }}"
-                                                 alt="Plakat filmu {{ $details['name'] }}"
-                                                 width="60" height="90"
-                                                 style="object-fit: cover; border-radius: var(--rv-radius-sm);">
+                                            <img src="{{ asset($details['image']) }}" class="rv-thumb"
+                                                 alt="" width="80" height="50">
                                         </td>
-                                        <th scope="row" style="font-weight: var(--rv-weight-semibold);">
+                                        <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
                                             {{ $details['name'] }}
                                         </th>
-                                        <td class="price-per-day">{{ $details['price'] }} zł</td>
-                                        <td>
+                                        <td class="price-per-day rv-num" data-label="Cena za dzień">{{ $details['price'] }} zł</td>
+                                        <td data-label="Od">
                                             <label for="start-{{ $id }}" class="visually-hidden">
                                                 Data rozpoczęcia wypożyczenia filmu {{ $details['name'] }}
                                             </label>
@@ -81,7 +82,7 @@
                                                    name="start" class="date-input form-control"
                                                    value="{{ $details['start'] ?? '' }}">
                                         </td>
-                                        <td>
+                                        <td data-label="Do">
                                             <label for="end-{{ $id }}" class="visually-hidden">
                                                 Data zakończenia wypożyczenia filmu {{ $details['name'] }}
                                             </label>
@@ -89,19 +90,19 @@
                                                    name="end" class="date-input form-control"
                                                    value="{{ $details['end'] ?? '' }}">
                                         </td>
-                                        <td class="total-cost">{{ number_format($subTotal, 2) }} zł</td>
-                                        <td>
+                                        <td class="total-cost rv-num" data-label="Koszt">{{ number_format($subTotal, 2) }} zł</td>
+                                        <td data-label="Akcje">
                                             <div class="rv-cluster">
                                                 <form id="update-form-{{ $id }}"
                                                       action="{{ route('cart.update', ['movie_id' => $id]) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-success btn-sm">
-                                                        Aktualizuj<span class="visually-hidden"> daty filmu {{ $details['name'] }}</span>
+                                                    <button type="submit" class="btn btn-secondary">
+                                                        Przelicz<span class="visually-hidden"> daty filmu {{ $details['name'] }}</span>
                                                     </button>
                                                 </form>
                                                 <form method="POST" action="{{ route('cart.remove', $id) }}">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-danger btn-sm">
+                                                    <button type="submit" class="btn btn-danger">
                                                         Usuń<span class="visually-hidden"> film {{ $details['name'] }} z koszyka</span>
                                                     </button>
                                                 </form>
@@ -113,13 +114,15 @@
                         </table>
                     </div>
 
-                    <p class="mt-4" style="font-size: var(--rv-text-xl); font-weight: var(--rv-weight-bold);">
-                        <strong id="total-display" aria-live="polite">Razem: {{ number_format($total, 2) }} zł</strong>
-                    </p>
+                    <p class="rv-field-hint">Zmień daty i wybierz „Przelicz”, aby zapisać okres wypożyczenia przed płatnością.</p>
                 </section>
 
-                <section class="rv-section" aria-labelledby="checkout-heading">
-                    <h2 id="checkout-heading">Podsumowanie i płatność</h2>
+                <section class="rv-section rv-section--tight card" aria-labelledby="checkout-heading">
+                    <div class="card-body rv-stack">
+                    <div class="rv-section-title" style="margin: 0;">
+                        <h2 id="checkout-heading" style="margin: 0;">Podsumowanie</h2>
+                        <p class="rv-price" style="margin: 0;"><strong id="total-display" class="rv-price__amount" aria-live="polite">Razem: {{ number_format($total, 2) }} zł</strong></p>
+                    </div>
 
                     @if ($canRentForFree)
                         <div class="alert alert-info" role="status">
@@ -129,17 +132,18 @@
                         <form action="{{ route('checkout') }}" method="post">
                             @csrf
                             <input type="hidden" name="usePoints" value="1">
-                            <button type="submit" class="btn btn-success">Wypożycz za punkty</button>
+                            <button type="submit" class="btn custom-btn">Wypożycz za punkty</button>
                         </form>
                     @else
                         <button id="checkout-button" type="button" class="btn custom-btn">
                             Przejdź do płatności
                         </button>
 
-                        <div class="payment-section card mt-4" id="payment-section" style="display: none;">
-                            <div class="card-body" style="padding: var(--rv-space-5);">
-                                <h3>Informacje o płatności</h3>
-                                <form action="{{ route('checkout') }}" method="post" class="rv-stack">
+                        <div class="payment-section" id="payment-section" style="display: none;">
+                            <div>
+                                <h3>Dane karty</h3>
+                                <p class="rv-field-hint" style="margin-top: 0;">Projekt demonstracyjny: płatność jest symulowana i nic nie zostanie pobrane.</p>
+                                <form action="{{ route('checkout') }}" method="post" class="rv-stack" style="max-width: 28rem;">
                                     @csrf
                                     <input type="hidden" name="total" value="{{ $total }}">
 
@@ -170,6 +174,7 @@
                             </div>
                         </div>
                     @endif
+                    </div>
                 </section>
             @else
                 <div class="rv-empty">

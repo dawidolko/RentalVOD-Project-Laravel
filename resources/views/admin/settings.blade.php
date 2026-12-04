@@ -14,7 +14,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
         @include('layouts.errors')
 
@@ -26,7 +26,7 @@
         <div class="row g-5">
             <div class="col-lg-7">
                 <section class="card h-100" aria-labelledby="recommendations-heading">
-                    <div class="card-body" style="padding: var(--rv-space-5);">
+                    <div class="card-body">
                         <h2 id="recommendations-heading" style="font-size: var(--rv-text-xl);">Zasady rekomendacji</h2>
                         <p class="rv-text-muted">Film trafia do sekcji rekomendowanych, gdy spełnia oba poniższe warunki.</p>
 
@@ -63,7 +63,7 @@
 
             <div class="col-lg-5">
                 <section class="card h-100" aria-labelledby="promotions-heading">
-                    <div class="card-body" style="padding: var(--rv-space-5);">
+                    <div class="card-body">
                         <h2 id="promotions-heading" style="font-size: var(--rv-text-xl);">Promocje</h2>
 
                         <p role="status">

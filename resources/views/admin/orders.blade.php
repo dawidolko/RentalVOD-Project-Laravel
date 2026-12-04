@@ -14,7 +14,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
         @include('layouts.errors')
 
@@ -23,11 +23,11 @@
             <p>Lista zamówień złożonych przez użytkowników serwisu.</p>
         </header>
 
-        <section class="rv-section" style="margin-top: 0;" aria-labelledby="chart-heading">
+        <section class="rv-section" aria-labelledby="chart-heading">
             <h2 id="chart-heading">Rozkład cen zamówień</h2>
             <div class="card">
                 <div class="card-body">
-                    <div class="chart-container" style="position: relative; height: 400px;">
+                    <div class="chart-container">
                         <canvas id="priceHistogram"
                                 role="img"
                                 aria-label="Wykres słupkowy przedstawiający ceny kolejnych zamówień na bieżącej stronie. Dokładne wartości znajdują się w tabeli poniżej."></canvas>
@@ -45,12 +45,12 @@
                     <p>Nikt jeszcze nie złożył zamówienia w serwisie.</p>
                 </div>
             @else
-                <div class="table-responsive" tabindex="0">
-                    <table class="table table-hover table-striped">
+                <div class="table-responsive rv-table-stack" tabindex="0">
+                    <table class="table table-hover">
                         <caption>Wypożyczenia wraz z ceną, użytkownikiem, okresem i statusem.</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Plakat</th>
+                                <th scope="col"><span class="visually-hidden">Kadr</span></th>
                                 <th scope="col">Tytuł filmu</th>
                                 <th scope="col">Cena całkowita</th>
                                 <th scope="col">E-mail użytkownika</th>
@@ -64,14 +64,10 @@
                                 @foreach ($loan->movies as $movie)
                                     <tr>
                                         <td>
-                                            <img src="{{ asset('storage/' . $movie->img_path) }}"
-                                                 alt="Plakat filmu {{ $movie->title }}"
-                                                 width="60" height="90"
-                                                 style="object-fit: cover; border-radius: var(--rv-radius-sm);"
-                                                 loading="lazy">
+                                            <img src="{{ asset('storage/' . $movie->img_path) }}" class="rv-thumb" alt="" width="80" height="50" loading="lazy">
                                         </td>
                                         <th scope="row" style="font-weight: var(--rv-weight-semibold);">{{ $movie->title }}</th>
-                                        <td>{{ $loan->price }} zł</td>
+                                        <td class="rv-num">{{ number_format((float) $loan->price, 2) }} zł</td>
                                         <td>{{ $loan->user->email }}</td>
                                         <td>
                                             <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
@@ -83,7 +79,7 @@
                                                 {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
                                             </time>
                                         </td>
-                                        <td>{{ $loan->status }}</td>
+                                        <td><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
                                     </tr>
                                 @endforeach
                             @endforeach

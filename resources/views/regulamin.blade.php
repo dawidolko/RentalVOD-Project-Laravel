@@ -12,7 +12,7 @@
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Regulamin']]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         <header class="rv-page-header">
             <h1>Regulamin</h1>
             <p>
@@ -21,9 +21,10 @@
             </p>
         </header>
 
-        <nav aria-labelledby="toc-heading" class="card mb-5">
+        <div class="rv-legal">
+        <nav aria-labelledby="toc-heading" class="card rv-legal__toc">
             <div class="card-body">
-                <h2 id="toc-heading" style="font-size: var(--rv-text-lg);">Spis treści</h2>
+                <h2 id="toc-heading" style="font-size: var(--rv-text-lg); font-family: var(--rv-font-sans); font-weight: 700;">Spis treści</h2>
                 <ol class="rv-stack" style="gap: var(--rv-space-2); margin-bottom: 0; padding-left: var(--rv-space-5);">
                     <li><a href="#rozdzial-1">Rejestracja</a></li>
                     <li><a href="#rozdzial-2">Wybór filmów</a></li>
@@ -40,7 +41,8 @@
             </div>
         </nav>
 
-        <section class="rv-section" style="margin-top: var(--rv-space-6);" aria-labelledby="rozdzial-1">
+        <div class="rv-prose">
+        <section class="rv-section" style="margin-top: 0;" aria-labelledby="rozdzial-1">
             <h2 id="rozdzial-1">1. Rejestracja</h2>
             <ul class="rv-stack" style="gap: var(--rv-space-2);">
                 <li>Każdy użytkownik pragnący korzystać z usług RentalVOD musi zarejestrować się, podając swoje rzeczywiste dane osobowe, w tym imię, nazwisko, adres zamieszkania oraz adres e-mail.</li>
@@ -132,6 +134,8 @@
             </ul>
         </section>
 
+        </div>
+        </div>
     </main>
 
     @include('layouts.footer', ['fixedBottom' => false])
