@@ -9,6 +9,12 @@ Third-party and generated material in this repository. The MIT licence in `LICEN
 | `public/fonts/big-shoulders-display-*.woff2` | Big Shoulders Display, copyright The Big Shoulders Project Authors | SIL Open Font License 1.1, see `public/fonts/OFL-big-shoulders-display.txt` |
 | `public/fonts/instrument-sans-*.woff2` | Instrument Sans, copyright The Instrument Sans Project Authors | SIL Open Font License 1.1, see `public/fonts/OFL-instrument-sans.txt` |
 
+## Icons
+
+| Files | Library | Licence |
+| --- | --- | --- |
+| `public/vendor/bootstrap-icons/` | Bootstrap Icons 1.11.3, copyright The Bootstrap Authors | MIT, see `public/vendor/bootstrap-icons/LICENSE` |
+
 ## Images
 
 - Film covers in `storage/app/public/img/` and `public/storage/img/` are neutral placeholders generated for this project: a colour gradient, a film strip border and the film title as text. They contain no studio artwork. Film titles are named only to identify the catalogue entries; the titles and the films belong to their owners.
