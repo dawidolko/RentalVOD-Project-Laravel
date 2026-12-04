@@ -15,10 +15,9 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
-        <article class="card">
-            <div class="card-body" style="padding: var(--rv-space-5);">
-                <p class="showcase-category">Jakość premium</p>
+    <main id="main-content" class="rv-page" tabindex="-1">
+        <article class="rv-stack" style="gap: 0;">
+                <p><span class="rv-premium-tag"><i class="bi bi-gem" aria-hidden="true"></i>Jakość premium</span></p>
                 <h1>{{ $movie->title }}</h1>
 
                 <div class="video-container">
@@ -37,9 +36,8 @@
 
                 <section aria-labelledby="premium-description-heading">
                     <h2 id="premium-description-heading">Opis</h2>
-                    <p>{{ $movie->description }}</p>
+                    <p class="rv-film__lead">{{ $movie->description }}</p>
                 </section>
-            </div>
         </article>
     </main>
 

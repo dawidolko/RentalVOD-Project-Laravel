@@ -10,6 +10,9 @@
       $canonical       - canonical URL, defaults to the current URL
       $robots          - robots directive, defaults to "index, follow"
       $jsonLd          - array or array-of-arrays rendered as JSON-LD
+      $styles          - extra stylesheet URLs for this page
+      $scripts         - extra deferred script URLs for this page
+      $csrfMeta        - set to true to print the csrf-token meta tag
 --}}
 @php
     $rvTitle = $pageTitle ?? 'RentalVOD';
@@ -29,8 +32,8 @@
     <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($rvDescription), 160) }}">
     <meta name="robots" content="{{ $rvRobots }}">
     <link rel="canonical" href="{{ $rvCanonical }}">
-    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#140f18" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f3f6" media="(prefers-color-scheme: light)">
 
     {{-- Open Graph --}}
     <meta property="og:site_name" content="RentalVOD">
@@ -49,20 +52,30 @@
 
     <link rel="icon" href="{{ asset('storage/img/logo.webp') }}" type="image/webp">
 
-    {{-- Fonts: preconnect so the render-blocking stylesheet resolves faster. --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {{-- Fonts are self-hosted (public/fonts); only the body face is
+         preloaded because it paints the first text. --}}
+    <link rel="preload" href="{{ asset('fonts/instrument-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/big-shoulders-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {{-- Bootstrap Icons 1.11.3, self-hosted (MIT, public/vendor/bootstrap-icons). --}}
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 
-    {{-- Order matters: Bootstrap, then the legacy head rules, then the
-         design system so its tokens win over both. --}}
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/head.css') }}">
+    {{-- Bootstrap first, then the design system so its tokens win. --}}
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
 
-    <script defer src="{{ asset('js/bootstrap.bundle.js') }}"></script>
+    {{-- Per-page assets a view passes in, e.g. ['styles' => [...]]. --}}
+    @foreach ($styles ?? [] as $rvStyle)
+        <link rel="stylesheet" href="{{ $rvStyle }}">
+    @endforeach
+    @foreach ($scripts ?? [] as $rvScript)
+        <script defer src="{{ $rvScript }}"></script>
+    @endforeach
+    @isset($csrfMeta)
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+    @endisset
+
+    <script defer src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/theme.js') }}"></script>
 
     {{-- Organisation / WebSite structured data on every page. --}}

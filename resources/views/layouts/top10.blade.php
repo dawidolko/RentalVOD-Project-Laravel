@@ -1,14 +1,13 @@
 {{--
-  The carousel stylesheet loads together with the partial, the same way
-  `layouts/slider.blade.php` does it. Without it the
-  `.top-movies-slide { display: none }` rules did not apply and all ten slides
-  rendered at once, one below the other, with broken backgrounds.
+    TOP 10 most rented films: a ranked row of stills. The numbers are the
+    real ranking, so they carry meaning rather than decoration.
 --}}
-<link rel="stylesheet" href="{{ asset('css/styleHome.css') }}">
-
-<section class="rv-section top-movies-slider" id="topMoviesSlider" aria-labelledby="top10-heading">
+<section class="rv-section" id="topMoviesSlider" aria-labelledby="top10-heading">
     <div class="rv-section-title">
-        <h2 class="unique-title" id="top10-heading">Top 10 najczęściej wypożyczanych</h2>
+        <div>
+            <h2 id="top10-heading">Top 10 najczęściej wypożyczanych</h2>
+            <p>Ranking liczony z wszystkich wypożyczeń w serwisie.</p>
+        </div>
     </div>
 
     @if (empty($topMovies) || $topMovies->isEmpty())
@@ -17,36 +16,22 @@
             <p>Ranking pojawi się, gdy pierwsze filmy zostaną wypożyczone.</p>
         </div>
     @else
-        <div>
+        <ol class="rv-rank-list">
             @foreach ($topMovies as $index => $movie)
-                <div class="top-movies-slide @if ($index === 0) active @endif"
-                     style="background-image: url('{{ asset('storage/' . $movie->img_path) }}');"
-                     role="group"
-                     aria-roledescription="slajd"
-                     aria-label="{{ $index + 1 }} z {{ count($topMovies) }}: {{ $movie->title }}">
-                    <div class="top-movies-content">
-                        <h3>{{ $movie->title }}</h3>
-                        <p>#{{ $index + 1 }} miejsce</p>
-                        <p>Dostępność: {{ $movie->available }}</p>
-                        <a href="{{ route('movies.show', ['id' => $movie->id]) }}" class="btn custom-btn">
-                            Przejdź do filmu<span class="visually-hidden"> {{ $movie->title }}</span>
-                        </a>
-                    </div>
-                </div>
+                <li class="rv-rank">
+                    <a href="{{ route('movies.show', ['id' => $movie->id]) }}">
+                        <span class="rv-rank__still">
+                            <img src="{{ asset('storage/' . $movie->img_path) }}" alt="" loading="lazy" decoding="async" width="640" height="400">
+                        </span>
+                        <span class="rv-rank__num" aria-hidden="true">{{ $index + 1 }}</span>
+                        <span>
+                            <span class="visually-hidden">Miejsce {{ $index + 1 }}: </span>
+                            <span class="rv-rank__title">{{ $movie->title }}</span>
+                            <span class="rv-rank__meta">{{ $movie->loans_count }} {{ \App\Support\Polish::plural((int) $movie->loans_count, 'wypożyczenie', 'wypożyczenia', 'wypożyczeń') }}, {{ $movie->available }}</span>
+                        </span>
+                    </a>
+                </li>
             @endforeach
-
-            <p class="visually-hidden" id="top-movies-status" aria-live="polite">
-                Slajd 1 z {{ count($topMovies) }}
-            </p>
-
-            <div class="top-movies-controls">
-                <button type="button" id="prevSlide" aria-label="Poprzedni film w rankingu">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                </button>
-                <button type="button" id="nextSlide" aria-label="Następny film w rankingu">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
+        </ol>
     @endif
 </section>

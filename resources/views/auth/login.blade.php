@@ -9,20 +9,18 @@
 <body>
     @include('layouts.navbar')
 
-    <main id="main-content" class="rv-page">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-5">
-                <header class="text-center mb-4">
-                    <img src="{{ asset('storage/img/logo.webp') }}" alt="" width="120" height="120" style="max-width: 120px; height: auto;">
-                    <h1 class="mt-3">Zaloguj się</h1>
-                    <p class="rv-text-muted">Wpisz dane swojego konta, aby kontynuować.</p>
+    <main id="main-content" class="rv-page" tabindex="-1">
+        <div class="rv-auth">
+                <header>
+                    <h1>Zaloguj się</h1>
+                    <p>Twoje wypożyczenia, punkty i koszyk czekają na koncie.</p>
                 </header>
 
                 @include('layouts.success')
                 @include('layouts.errors')
 
                 <div class="card">
-                    <div class="card-body" style="padding: var(--rv-space-5);">
+                    <div class="card-body">
                         <form method="POST" action="{{ route('login.authenticate') }}" class="rv-stack">
                             @csrf
 
@@ -57,10 +55,7 @@
                     </div>
                 </div>
 
-                <p class="text-center mt-4">
-                    Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a>
-                </p>
-            </div>
+                <p class="rv-auth__switch">Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a></p>
         </div>
     </main>
 

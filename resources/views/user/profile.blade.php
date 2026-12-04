@@ -12,7 +12,7 @@
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Mój profil']]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @if (Auth::check())
             @php $rvUser = Auth::user(); @endphp
 
@@ -27,60 +27,56 @@
 
             {{-- Account summary --}}
             <section class="card mb-5" aria-labelledby="account-heading">
-                <div class="card-body" style="padding: var(--rv-space-5);">
-                    <div class="row g-5 align-items-start">
-                        <div class="col-md-8">
+                <div class="card-body">
+                    <div class="rv-account">
+                        <img src="{{ url($rvUser->avatar ?: 'storage/img/user.png') }}"
+                             class="rv-account__avatar" width="88" height="88"
+                             alt="Awatar użytkownika {{ $rvUser->first_name }} {{ $rvUser->last_name }}">
+                        <div>
                             <h2 id="account-heading">{{ $rvUser->first_name }} {{ $rvUser->last_name }}</h2>
+                            <p>{{ $rvUser->email }}</p>
+                        </div>
+                    </div>
 
-                            <dl class="row mt-4">
-                                <dt class="col-sm-4">E-mail</dt>
-                                <dd class="col-sm-8">{{ $rvUser->email }}</dd>
-
-                                <dt class="col-sm-4">Adres</dt>
-                                <dd class="col-sm-8">{{ $rvUser->address }}</dd>
-
-                                @if ($rvUser->role_id != 1)
-                                    <dt class="col-sm-4">Punkty lojalnościowe</dt>
-                                    <dd class="col-sm-8">{{ $rvUser->loyaltyPoints->points ?? 0 }}</dd>
-
-                                    <dt class="col-sm-4">Kod polecający</dt>
-                                    <dd class="col-sm-8"><code>{{ $referralCode }}</code></dd>
-                                @endif
-                            </dl>
-
-                            <div class="rv-cluster">
-                                <a href="{{ route('settings') }}" class="btn custom-btn">Edytuj dane</a>
-                                @if ($rvUser->role_id != 1)
-                                    <a href="{{ route('cart.show') }}" class="btn btn-secondary">Koszyk</a>
-                                @endif
-                                <a href="{{ route('logout') }}" class="btn btn-secondary">Wyloguj się</a>
+                    <dl class="rv-stats">
+                        <div>
+                            <dt>Adres</dt>
+                            <dd>{{ $rvUser->address }}</dd>
+                        </div>
+                        @if ($rvUser->role_id != 1)
+                            <div>
+                                <dt>Punkty lojalnościowe</dt>
+                                <dd class="rv-stats__big">{{ $rvUser->loyaltyPoints->points ?? 0 }} <span class="rv-text-sm rv-text-muted" style="font-family: var(--rv-font-sans); font-weight: 500;">z 50 na darmowy film</span></dd>
                             </div>
+                            <div>
+                                <dt>Kod polecający</dt>
+                                <dd><code>{{ $referralCode }}</code></dd>
+                            </div>
+                        @endif
+                    </dl>
+
+                    <div class="rv-form-row mt-4" style="align-items: end;">
+                        <div class="rv-cluster" style="align-self: end;">
+                            <a href="{{ route('settings') }}" class="btn custom-btn">Edytuj dane</a>
+                            @if ($rvUser->role_id != 1)
+                                <a href="{{ route('cart.show') }}" class="btn btn-secondary">Koszyk</a>
+                            @endif
+                            <a href="{{ route('logout') }}" class="btn btn-secondary">Wyloguj się</a>
                         </div>
 
-                        <div class="col-md-4 text-center">
-                            <img src="{{ url($rvUser->avatar ?: 'storage/img/user.png') }}"
-                                 class="rounded-circle"
-                                 width="120" height="120"
-                                 style="object-fit: cover;"
-                                 alt="Awatar użytkownika {{ $rvUser->first_name }} {{ $rvUser->last_name }}"
-                                 loading="lazy">
-
-                            <form method="POST" action="{{ route('user.update_avatar') }}"
-                                  enctype="multipart/form-data" class="rv-stack mt-4" id="avatarForm">
-                                @csrf
-                                @method('PUT')
-
-                                <div class="text-start">
-                                    <label for="avatar" class="form-label">Zmień awatar</label>
-                                    <input id="avatar" name="avatar" type="file" accept="image/*"
-                                           class="form-control @error('avatar') is-invalid @enderror" required
-                                           aria-describedby="@error('avatar') avatar-error @enderror">
-                                    @include('layouts.field-error', ['field' => 'avatar'])
-                                </div>
-
-                                <button type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
-                            </form>
-                        </div>
+                        <form method="POST" action="{{ route('user.update_avatar') }}"
+                              enctype="multipart/form-data" id="avatarForm">
+                            @csrf
+                            @method('PUT')
+                            <label for="avatar" class="form-label">Zmień awatar</label>
+                            <div class="rv-cluster" style="flex-wrap: nowrap; align-items: start;">
+                                <input id="avatar" name="avatar" type="file" accept="image/*"
+                                       class="form-control @error('avatar') is-invalid @enderror" required
+                                       @error('avatar') aria-invalid="true" aria-describedby="avatar-error" @enderror>
+                                <button type="submit" class="btn btn-secondary">Wyślij</button>
+                            </div>
+                            @include('layouts.field-error', ['field' => 'avatar'])
+                        </form>
                     </div>
                 </div>
             </section>
@@ -88,12 +84,13 @@
             @if ($rvUser->role_id != 1)
                 {{-- Friends --}}
                 <section class="card mb-5" aria-labelledby="add-friend-heading">
-                    <div class="card-body" style="padding: var(--rv-space-5);">
+                    <div class="card-body">
                         <h2 id="add-friend-heading">Dodaj znajomego</h2>
+                        <p class="rv-text-muted">Znajomym możesz polecać obejrzane filmy.</p>
 
-                        <form method="POST" action="{{ route('friends.sendRequest') }}" class="rv-stack mt-3">
+                        <form method="POST" action="{{ route('friends.sendRequest') }}" class="rv-form-row">
                             @csrf
-                            <div>
+                            <div style="grid-column: span 2; min-width: 0;">
                                 <label for="email" class="form-label">E-mail znajomego</label>
                                 <input type="email" id="email" name="email"
                                        class="form-control @error('email') is-invalid @enderror"
@@ -111,12 +108,14 @@
                                 <p class="visually-hidden" id="emailListStatus" aria-live="polite"></p>
                             </div>
 
-                            <button type="submit" class="btn custom-btn align-self-start">Wyślij zaproszenie</button>
+                            <div class="rv-form-row__action">
+                                <button type="submit" class="btn custom-btn">Wyślij zaproszenie</button>
+                            </div>
                         </form>
                     </div>
                 </section>
 
-                <div class="row g-5 mb-5">
+                <div class="row g-4 mb-5">
                     <div class="col-lg-4">
                         <section class="card h-100" aria-labelledby="requests-heading">
                             <div class="card-body">
@@ -245,21 +244,22 @@
 
                 {{-- Expenses chart --}}
                 <section class="card mb-5" aria-labelledby="expenses-heading">
-                    <div class="card-body" style="padding: var(--rv-space-5);">
-                        <h2 id="expenses-heading">Wydatki w poszczególnych dniach</h2>
+                    <div class="card-body">
+                        <div class="rv-section-title" style="margin-bottom: 0;">
+                            <h2 id="expenses-heading">Wydatki w tygodniu</h2>
+                            <div class="rv-cluster">
+                                <button id="prevWeek" type="button" class="btn btn-secondary"><i class="bi bi-chevron-left" aria-hidden="true"></i>Poprzedni</button>
+                                <button id="nextWeek" type="button" class="btn btn-secondary">Następny<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
 
-                        <div class="chart-container" style="position: relative; height: 40vh; min-height: 260px;">
+                        <div class="chart-container">
                             <canvas id="expensesChart"
                                     role="img"
                                     aria-label="Wykres słupkowy wydatków w wybranym tygodniu. Dokładne wartości są dostępne w tabeli wypożyczeń poniżej."></canvas>
                         </div>
 
                         <p class="visually-hidden" id="expensesStatus" aria-live="polite"></p>
-
-                        <div class="rv-cluster justify-content-between mt-4">
-                            <button id="prevWeek" type="button" class="btn custom-btn">Poprzedni tydzień</button>
-                            <button id="nextWeek" type="button" class="btn custom-btn">Następny tydzień</button>
-                        </div>
                     </div>
                 </section>
 
@@ -276,7 +276,7 @@
                             <a href="{{ route('movies.index') }}" class="btn custom-btn">Przeglądaj filmy</a>
                         </div>
                     @else
-                        <div class="table-responsive" tabindex="0">
+                        <div class="table-responsive rv-table-stack" tabindex="0">
                             <table class="table">
                                 <caption>Twoje wypożyczenia wraz z okresem, kosztem i dostępnymi akcjami.</caption>
                                 <thead>
@@ -301,7 +301,7 @@
                                                     ->first();
                                             @endphp
                                             <tr>
-                                                <th scope="row" style="font-weight: var(--rv-weight-semibold);">
+                                                <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
                                                     @if ($loan->status !== 'zwrócone')
                                                         @if ($premiumMovie)
                                                             <a href="{{ route('loans.premium', $movie->id) }}">{{ $movie->title }}</a>
@@ -312,25 +312,25 @@
                                                         <span class="disabled-link">{{ $movie->title }}</span>
                                                     @endif
                                                 </th>
-                                                <td>
+                                                <td class="rv-num" data-label="Od">
                                                     <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
                                                         {{ \Carbon\Carbon::parse($loan->start)->format('d.m.Y') }}
                                                     </time>
                                                 </td>
-                                                <td>
+                                                <td class="rv-num" data-label="Do">
                                                     <time datetime="{{ \Carbon\Carbon::parse($loan->end)->toDateString() }}">
                                                         {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
                                                     </time>
                                                 </td>
-                                                <td>{{ number_format($loan->price, 2) }} zł</td>
-                                                <td>{{ $loan->status }}</td>
-                                                <td>
-                                                    <div class="rv-stack" style="gap: var(--rv-space-2);">
+                                                <td class="rv-num" data-label="Koszt">{{ number_format($loan->price, 2) }} zł</td>
+                                                <td data-label="Status"><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
+                                                <td data-label="Akcje">
+                                                    <div class="rv-loan-actions">
                                                         {{-- Opinion --}}
                                                         @if ($existingOpinion)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
                                                         @else
-                                                            <button type="button" class="btn btn-info btn-sm"
+                                                            <button type="button" class="btn btn-secondary btn-sm"
                                                                     aria-expanded="false" aria-controls="review-form-{{ $loan->id }}"
                                                                     onclick="toggleReviewForm({{ $loan->id }}, this)">
                                                                 Dodaj opinię<span class="visually-hidden"> o filmie {{ $movie->title }}</span>
@@ -354,7 +354,7 @@
                                                         @if ($premiumMovie)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Jakość premium odblokowana.</p>
                                                         @elseif ($loan->status !== 'zwrócone')
-                                                            <button type="button" class="btn btn-warning btn-sm"
+                                                            <button type="button" class="btn btn-secondary btn-sm"
                                                                     aria-expanded="false" aria-controls="payment-form-{{ $loan->id }}"
                                                                     onclick="togglePaymentForm({{ $loan->id }}, this)">
                                                                 Kup jakość premium<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
@@ -364,7 +364,7 @@
                                                                 <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
                                                                       id="points-form-{{ $loan->id }}">
                                                                     @csrf
-                                                                    <button type="submit" class="btn btn-success btn-sm w-100">
+                                                                    <button type="submit" class="btn btn-secondary btn-sm w-100">
                                                                         Kup premium za punkty<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
                                                                     </button>
                                                                 </form>
@@ -410,7 +410,7 @@
                                                         @endif
 
                                                         {{-- Recommend --}}
-                                                        <button type="button" class="btn btn-success btn-sm"
+                                                        <button type="button" class="btn btn-secondary btn-sm"
                                                                 aria-expanded="false" aria-controls="recommendation-form-{{ $loan->id }}"
                                                                 onclick="toggleRecommendationForm({{ $loan->id }}, this)">
                                                             Poleć film<span class="visually-hidden"> {{ $movie->title }} znajomemu</span>
@@ -464,12 +464,12 @@
                             <p>Gdy znajomi polecą Ci film, pojawi się on w tym miejscu.</p>
                         </div>
                     @else
-                        <div class="table-responsive" tabindex="0">
+                        <div class="table-responsive rv-table-stack" tabindex="0">
                             <table class="table">
                                 <caption>Filmy polecone Ci przez znajomych.</caption>
                                 <thead>
                                     <tr>
-                                        <th scope="col">Plakat</th>
+                                        <th scope="col"><span class="visually-hidden">Kadr</span></th>
                                         <th scope="col">Film</th>
                                         <th scope="col">Polecający</th>
                                         <th scope="col">Status</th>
@@ -481,17 +481,14 @@
                                         <tr>
                                             <td>
                                                 <img src="{{ asset('storage/' . $recommendation->movie->img_path) }}"
-                                                     alt="Plakat filmu {{ $recommendation->movie->title }}"
-                                                     width="60" height="90"
-                                                     style="object-fit: cover; border-radius: var(--rv-radius-sm);"
-                                                     loading="lazy">
+                                                     class="rv-thumb" alt="" width="80" height="50" loading="lazy">
                                             </td>
-                                            <th scope="row" style="font-weight: var(--rv-weight-semibold);">
+                                            <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
                                                 {{ $recommendation->movie->title }}
                                             </th>
-                                            <td>{{ $recommendation->user->email }}</td>
-                                            <td>{{ $recommendation->status }}</td>
-                                            <td>
+                                            <td data-label="Polecający">{{ $recommendation->user->email }}</td>
+                                            <td data-label="Status">{{ $recommendation->status }}</td>
+                                            <td data-label="Akcje">
                                                 <a href="{{ route('movies.show', $recommendation->movie->id) }}" class="btn btn-primary btn-sm">
                                                     Zobacz film<span class="visually-hidden"> {{ $recommendation->movie->title }}</span>
                                                 </a>

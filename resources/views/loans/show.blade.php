@@ -15,9 +15,8 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
-        <article class="card">
-            <div class="card-body" style="padding: var(--rv-space-5);">
+    <main id="main-content" class="rv-page" tabindex="-1">
+        <article class="rv-stack" style="gap: 0;">
                 <h1>{{ $movie->title }}</h1>
 
                 <div class="video-container">
@@ -36,9 +35,8 @@
 
                 <section aria-labelledby="loan-description-heading">
                     <h2 id="loan-description-heading">Opis</h2>
-                    <p>{{ $movie->description }}</p>
+                    <p class="rv-film__lead">{{ $movie->description }}</p>
                 </section>
-            </div>
         </article>
     </main>
 

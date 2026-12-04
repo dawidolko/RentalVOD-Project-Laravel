@@ -18,14 +18,13 @@
     // Search result pages carry no independent SEO value and would create
     // near-duplicate URLs, so keep them out of the index.
     'robots' => $rvIsSearch ? 'noindex, follow' : 'index, follow',
-    'canonical' => $rvIsSearch ? route('movies.index') : route('movies.index'),
+    'canonical' => route('movies.index'),
+    'styles' => $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.css'],
+    'scripts' => array_merge(
+        $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.js', asset('js/priceSlider.js')],
+        [asset('js/magnification.js')]
+    ),
 ])
-
-<head>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.css">
-    <link rel="stylesheet" href="{{ asset('css/styleMovie.css') }}">
-</head>
 
 <body>
     @include('layouts.navbar')
@@ -37,7 +36,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
         @include('layouts.errors')
 
@@ -51,19 +50,19 @@
             </h1>
             <p>
                 {{ $movies->total() }}
-                {{ $movies->total() === 1 ? 'film' : 'filmów' }}
-                @if ($rvIsSearch) pasuje do wyszukiwanej frazy @else w katalogu @endif.
+                {{ \App\Support\Polish::plural($movies->total(), 'film', 'filmy', 'filmów') }}
+                @if ($rvIsSearch) pasuje do wyszukiwanej frazy. @else w katalogu. @endif
             </p>
         </header>
 
         @unless ($rvIsSearch)
-            <section class="rv-section" style="margin-top: 0;" aria-labelledby="filters-heading">
-                <form action="{{ route('movies.index') }}" method="GET">
+            <section class="rv-section" aria-labelledby="filters-heading">
+                <form action="{{ route('movies.index') }}" method="GET" class="rv-filters">
                     <fieldset>
                         <legend id="filters-heading">Filtruj katalog</legend>
 
-                        <div class="row g-4">
-                            <div class="col-md-6">
+                        <div class="rv-filters__grid">
+                            <div>
                                 <label for="species" class="form-label">Gatunek</label>
                                 <select name="species" id="species" class="form-select">
                                     <option value="">Wszystkie gatunki</option>
@@ -75,50 +74,47 @@
                                 </select>
                             </div>
 
-                            <div class="col-md-6">
+                            <div>
                                 <label for="sort_by" class="form-label">Sortuj według</label>
                                 <select name="sort_by" id="sort_by" class="form-select">
-                                    <option value="">Brak sortowania</option>
+                                    <option value="">Domyślnie</option>
                                     <option value="release1" @selected(request('sort_by') == 'release1')>Od najstarszego</option>
                                     <option value="release2" @selected(request('sort_by') == 'release2')>Od najnowszego</option>
                                     <option value="rate1" @selected(request('sort_by') == 'rate1')>Ocena rosnąco</option>
                                     <option value="rate2" @selected(request('sort_by') == 'rate2')>Ocena malejąco</option>
-                                    <option value="length1" @selected(request('sort_by') == 'length1')>Długość filmu malejąca</option>
-                                    <option value="length2" @selected(request('sort_by') == 'length2')>Długość filmu rosnąca</option>
+                                    <option value="length1" @selected(request('sort_by') == 'length1')>Najdłuższe</option>
+                                    <option value="length2" @selected(request('sort_by') == 'length2')>Najkrótsze</option>
                                 </select>
                             </div>
 
-                            <div class="col-12">
-                                <span class="form-label d-block" id="price_range_label">Zakres cenowy</span>
-                                <div class="slider-container" aria-describedby="price-range-help">
-                                    <div id="price-slider"></div>
-
-                                    {{-- The slider writes into these hidden inputs. The
-                                         number inputs below give keyboard and screen
-                                         reader users an equivalent, labelled control. --}}
-                                    <input type="hidden" id="price_min" name="price_min" value="{{ request('price_min', 0) }}">
-                                    <input type="hidden" id="price_max" name="price_max" value="{{ request('price_max', 100) }}">
-
-                                    <div class="row g-3 mt-2">
-                                        <div class="col-sm-6">
-                                            <label for="price_min_input" class="form-label">Cena od (zł)</label>
-                                            <input type="number" id="price_min_input" class="form-control" min="0" max="100" step="1" value="{{ request('price_min', 0) }}">
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <label for="price_max_input" class="form-label">Cena do (zł)</label>
-                                            <input type="number" id="price_max_input" class="form-control" min="0" max="100" step="1" value="{{ request('price_max', 100) }}">
-                                        </div>
-                                    </div>
-
-                                    <p class="rv-field-hint" id="price-range-help" aria-live="polite">
-                                        Cena: <span id="price-range-display">{{ request('price_min', 0) }} - {{ request('price_max', 100) }}</span> zł
-                                    </p>
+                            {{-- The slider writes into the hidden inputs; the number
+                                 inputs are the labelled keyboard equivalent. --}}
+                            <div class="rv-filters__price" role="group" aria-labelledby="price_range_label">
+                                <span class="visually-hidden" id="price_range_label">Cena za dzień</span>
+                                <div>
+                                    <label for="price_min_input" class="form-label">Cena od (zł)</label>
+                                    <input type="number" id="price_min_input" class="form-control" min="0" max="100" step="1" inputmode="numeric" value="{{ request('price_min', 0) }}">
+                                </div>
+                                <div>
+                                    <label for="price_max_input" class="form-label">Cena do (zł)</label>
+                                    <input type="number" id="price_max_input" class="form-control" min="0" max="100" step="1" inputmode="numeric" value="{{ request('price_max', 100) }}">
                                 </div>
                             </div>
 
-                            <div class="col-12 rv-cluster">
-                                <button type="submit" class="btn custom-btn">Filtruj</button>
+                            <div class="rv-filters__slider">
+                                <div id="price-slider"></div>
+                            </div>
+                            <input type="hidden" id="price_min" name="price_min" value="{{ request('price_min', 0) }}">
+                            <input type="hidden" id="price_max" name="price_max" value="{{ request('price_max', 100) }}">
+                        </div>
+
+                        <div class="rv-filters__actions">
+                            <p class="rv-field-hint" id="price-range-help" aria-live="polite">
+                                Cena za dzień: <span id="price-range-display">{{ request('price_min', 0) }} - {{ request('price_max', 100) }}</span> zł
+                            </p>
+                            <div class="rv-cluster">
                                 <a href="{{ route('movies.index') }}" class="btn btn-secondary">Wyczyść filtry</a>
+                                <button type="submit" class="btn custom-btn">Pokaż filmy</button>
                             </div>
                         </div>
                     </fieldset>
@@ -126,7 +122,7 @@
             </section>
         @endunless
 
-        <section class="rv-section" aria-labelledby="results-heading">
+        <section class="rv-section rv-section--tight" aria-labelledby="results-heading">
             <h2 id="results-heading" class="visually-hidden">Lista filmów</h2>
 
             <div class="product-grid">
@@ -153,15 +149,13 @@
         </section>
     </main>
 
-    <div id="imageOverlay" class="image-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Powiększony plakat">
+    <div id="imageOverlay" class="image-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Powiększony kadr">
         <button type="button" class="close-btn" aria-label="Zamknij powiększenie">&times;</button>
-        <img class="overlay-image" src="" alt="Powiększony plakat filmu">
+        <img class="overlay-image" src="" alt="Powiększony kadr z filmu">
     </div>
 
     @include('layouts.footer', ['fixedBottom' => false])
 
-    <script defer src="{{ asset('js/priceSlider.js') }}"></script>
-    <script defer src="{{ asset('js/magnification.js') }}"></script>
 </body>
 
 </html>

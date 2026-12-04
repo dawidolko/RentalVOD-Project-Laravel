@@ -46,8 +46,8 @@
         var label = document.getElementById("theme-toggle-text");
 
         if (icon) {
-            icon.classList.remove("fa-moon", "fa-sun");
-            icon.classList.add("fas", theme === "dark" ? "fa-moon" : "fa-sun");
+            icon.classList.remove("bi-moon-stars", "bi-sun");
+            icon.classList.add("bi", theme === "dark" ? "bi-moon-stars" : "bi-sun");
         }
         if (button) {
             button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -104,5 +104,29 @@ document.addEventListener("DOMContentLoaded", function () {
         if (adminSelect.value) {
             window.location.href = adminSelect.value;
         }
+    });
+});
+
+/**
+ * Stacked tables (.rv-table-stack): below 768px each row is shown as a
+ * card and every cell prints its column name from data-label. Views can
+ * set data-label themselves; this fills in any cell that has none, using
+ * the text of the matching column header.
+ */
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".rv-table-stack table").forEach(function (table) {
+        var headers = Array.prototype.map.call(
+            table.querySelectorAll("thead th"),
+            function (th) {
+                return th.textContent.trim();
+            }
+        );
+        table.querySelectorAll("tbody tr").forEach(function (row) {
+            Array.prototype.forEach.call(row.children, function (cell, index) {
+                if (!cell.hasAttribute("data-label") && !cell.hasAttribute("colspan") && headers[index]) {
+                    cell.setAttribute("data-label", headers[index]);
+                }
+            });
+        });
     });
 });

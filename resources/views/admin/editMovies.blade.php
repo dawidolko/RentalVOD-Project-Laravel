@@ -14,7 +14,7 @@
         ]])
     </div>
 
-    <main id="main-content" class="rv-page" style="padding-top: 0;">
+    <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
         @include('layouts.errors')
 
@@ -36,7 +36,7 @@
 
         {{-- Add movie --}}
         <section id="add-panel-movie" class="card mb-4" hidden aria-labelledby="add-movie-heading">
-            <div class="card-body" style="padding: var(--rv-space-5);">
+            <div class="card-body">
                 <h2 id="add-movie-heading" style="font-size: var(--rv-text-xl);">Nowy film</h2>
 
                 <form action="{{ route('admin.addMovie') }}" method="POST" enctype="multipart/form-data" class="rv-stack mt-3">
@@ -124,7 +124,7 @@
 
         {{-- Add category --}}
         <section id="add-panel-category" class="card mb-4" hidden aria-labelledby="add-category-heading">
-            <div class="card-body" style="padding: var(--rv-space-5);">
+            <div class="card-body">
                 <h2 id="add-category-heading" style="font-size: var(--rv-text-xl);">Nowa kategoria</h2>
 
                 <form action="{{ route('admin.addCategory') }}" method="POST" class="rv-stack mt-3">
@@ -144,13 +144,13 @@
                 <p>Dodaj pierwszy film, aby pojawił się w serwisie.</p>
             </div>
         @else
-            <div class="table-responsive" tabindex="0">
-                <table class="table table-striped table-hover">
+            <div class="table-responsive rv-table-stack" tabindex="0">
+                <table class="table table-hover">
                     <caption>Katalog filmów z możliwością edycji, usunięcia i ustawienia ceny promocyjnej.</caption>
                     <thead>
                         <tr>
                             <th scope="col">ID</th>
-                            <th scope="col">Plakat</th>
+                            <th scope="col"><span class="visually-hidden">Kadr</span></th>
                             <th scope="col">Tytuł</th>
                             <th scope="col">Kategoria</th>
                             <th scope="col">Reżyser</th>
@@ -167,10 +167,7 @@
                             <tr>
                                 <th scope="row">{{ $movie->id }}</th>
                                 <td>
-                                    <img src="{{ asset('storage/' . $movie->img_path) }}"
-                                         alt="Plakat filmu {{ $movie->title }}"
-                                         width="60" height="90"
-                                         style="object-fit: cover; border-radius: var(--rv-radius-sm);" loading="lazy">
+                                    <img src="{{ asset('storage/' . $movie->img_path) }}" class="rv-thumb" alt="" width="80" height="50" loading="lazy">
                                 </td>
                                 <td>{{ $movie->title }}</td>
                                 <td>{{ $movie->category->species ?? $movie->category_id }}</td>
@@ -182,7 +179,7 @@
                                 <td>{{ $movie->available }}</td>
                                 <td>
                                     <div class="rv-stack" style="gap: var(--rv-space-2);">
-                                        <button type="button" class="btn btn-success btn-sm"
+                                        <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="edit-panel-{{ $movie->id }}"
                                                 onclick="openEditPanel({{ $movie->id }}, this)">
                                             Edytuj<span class="visually-hidden"> film {{ $movie->title }}</span>
@@ -197,7 +194,7 @@
                                             </button>
                                         </form>
 
-                                        <button type="button" class="btn btn-warning btn-sm"
+                                        <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="promo-slider-{{ $movie->id }}"
                                                 onclick="togglePromoSlider({{ $movie->id }}, this)">
                                             Promocja<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>

@@ -6,7 +6,14 @@ Third-party and generated material in this repository. The MIT licence in `LICEN
 
 | Files | Font | Licence |
 | --- | --- | --- |
-| `public/fonts/nunito-sans-*.woff2` | Nunito Sans, copyright The Nunito Sans Project Authors | SIL Open Font License 1.1, see `public/fonts/OFL-nunito-sans.txt` |
+| `public/fonts/big-shoulders-display-*.woff2` | Big Shoulders Display, copyright The Big Shoulders Project Authors | SIL Open Font License 1.1, see `public/fonts/OFL-big-shoulders-display.txt` |
+| `public/fonts/instrument-sans-*.woff2` | Instrument Sans, copyright The Instrument Sans Project Authors | SIL Open Font License 1.1, see `public/fonts/OFL-instrument-sans.txt` |
+
+## Icons
+
+| Files | Library | Licence |
+| --- | --- | --- |
+| `public/vendor/bootstrap-icons/` | Bootstrap Icons 1.11.3, copyright The Bootstrap Authors | MIT, see `public/vendor/bootstrap-icons/LICENSE` |
 
 ## Images
 

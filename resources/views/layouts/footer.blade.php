@@ -1,51 +1,30 @@
-<footer class="{{ isset($fixedBottom) && $fixedBottom ? 'fixed-bottom' : '' }}">
-    <div class="rv-page" style="padding-block: 0;">
-        <div class="row align-items-center g-3">
-            <div class="col-md-4 text-center text-md-start">
-                <p>&copy; {{ __('name_page') }} &ndash; <time datetime="2024">2024</time></p>
-            </div>
-
-            <div class="col-md-4">
-                <nav aria-label="Media społecznościowe">
-                    <ul class="rv-footer-social list-unstyled mb-0">
-                        <li>
-                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-facebook" aria-hidden="true"></i>
-                                <span class="visually-hidden">Facebook (otwiera się w nowej karcie)</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-twitter" aria-hidden="true"></i>
-                                <span class="visually-hidden">Twitter (otwiera się w nowej karcie)</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-instagram" aria-hidden="true"></i>
-                                <span class="visually-hidden">Instagram (otwiera się w nowej karcie)</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-linkedin" aria-hidden="true"></i>
-                                <span class="visually-hidden">LinkedIn (otwiera się w nowej karcie)</span>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-
-            <div class="col-md-4 text-center text-md-end">
-                <a href="mailto:rentalVOD@contact.com" class="text-decoration-none">
-                    <i class="bi bi-envelope-fill" aria-hidden="true"></i>
-                    rentalVOD@contact.com
-                </a>
-                <span class="d-block mt-2">
-                    <a href="{{ route('regulamin') }}" class="text-decoration-none">Regulamin</a>
-                </span>
-            </div>
+{{--
+    Site footer. $fixedBottom is still accepted for the views that pass it,
+    but the body is a flex column, so the footer sits at the bottom of a
+    short page without being fixed over the content.
+--}}
+<footer class="rv-footer">
+    <div class="rv-footer__inner">
+        <div class="rv-stack" style="gap: var(--rv-space-2);">
+            <a class="rv-brand" href="{{ route('home') }}">
+                <span class="rv-brand__mark" aria-hidden="true"><i class="bi bi-ticket-perforated-fill"></i></span>
+                RentalVOD
+            </a>
+            <p>&copy; {{ __('name_page') }}, <time datetime="2024">2024</time>. Projekt studencki.</p>
         </div>
+
+        <nav aria-label="Stopka">
+            <ul>
+                <li><a class="rv-hctl" href="{{ route('movies.index') }}">Katalog</a></li>
+                <li><a class="rv-hctl" href="{{ route('regulamin') }}">Regulamin</a></li>
+                <li>
+                    <a class="rv-hctl" href="mailto:rentalVOD@contact.com">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                        rentalVOD@contact.com
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </div>
 </footer>
 
