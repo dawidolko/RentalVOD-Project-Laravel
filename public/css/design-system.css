@@ -504,9 +504,7 @@ hr {
     position: sticky;
     top: 0;
     z-index: 1030;
-    background: color-mix(in srgb, var(--rv-bg) 88%, transparent);
-    backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    background: var(--rv-bg);
     border-bottom: 1px solid var(--rv-border-soft);
 }
 
