@@ -43,7 +43,7 @@
                     </p>
                     <h2 class="rv-marquee__title" id="marquee-heading">{{ $rvFeatured->title }}</h2>
                     <p class="rv-marquee__facts">
-                        reż. {{ $rvFeatured->director }}, {{ $rvFeatured->release_year }}, {{ $rvFeatured->duration }} min
+                        reż. {{ $rvFeatured->director }}, {{ $rvFeatured->release_year }}, {{ $rvFeatured->duration }}&nbsp;min
                         <span class="rv-rating"><i class="bi bi-star-fill" aria-hidden="true"></i>{{ $rvFeatured->rate }}<span class="visually-hidden"> na 10</span></span>
                     </p>
                     <div class="rv-cluster">
