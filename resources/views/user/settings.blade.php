@@ -26,7 +26,7 @@
             @include('layouts.success')
             @include('layouts.errors')
 
-            <div class="row g-5">
+            <div class="row g-4 g-lg-5">
                 <div class="col-lg-6">
                     <section class="card h-100" aria-labelledby="address-heading">
                         <div class="card-body">

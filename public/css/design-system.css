@@ -1142,13 +1142,18 @@ input[type="file"].form-control::file-selector-button {
 
 .rv-field-hint,
 .rv-field-error {
-    display: flex;
-    gap: var(--rv-space-2);
-    align-items: baseline;
+    display: block;
     margin: var(--rv-space-2) 0 0;
     font-size: var(--rv-text-sm);
     line-height: var(--rv-leading-snug);
     color: var(--rv-text-muted);
+}
+
+/* Errors carry an icon, so they lay out as icon + text. */
+.rv-field-error {
+    display: flex;
+    gap: var(--rv-space-2);
+    align-items: baseline;
 }
 
 .rv-field-error {
@@ -1456,8 +1461,9 @@ legend {
 
     .rv-table-stack .table > :not(caption) > * > * {
         display: grid;
-        grid-template-columns: minmax(7rem, 38%) 1fr;
+        grid-template-columns: minmax(6rem, 34%) minmax(0, 1fr);
         gap: var(--rv-space-3);
+        overflow-wrap: anywhere;
         align-items: center;
         padding: var(--rv-space-3) 0;
         border-bottom: 1px solid var(--rv-border-soft);
@@ -1477,6 +1483,18 @@ legend {
 
     .rv-table-stack .table td[colspan] {
         display: block;
+    }
+
+    /* Cell content (forms, selects, button rows) shrinks into the value
+       column instead of pushing the card past the screen edge. */
+    .rv-table-stack .table td > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .rv-table-stack .table td form,
+    .rv-table-stack .table td .rv-cluster {
+        flex-wrap: wrap;
     }
 
     .rv-table-stack .rv-thumb {

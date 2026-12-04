@@ -23,7 +23,7 @@
             <p>Skonfiguruj zasady rekomendacji filmów oraz globalne promocje.</p>
         </header>
 
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-7">
                 <section class="card h-100" aria-labelledby="recommendations-heading">
                     <div class="card-body">
