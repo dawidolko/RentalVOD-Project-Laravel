@@ -43,6 +43,10 @@ document.addEventListener("DOMContentLoaded", function () {
         connect: true,
         step: 1,
         range: { min: 0, max: 100 },
+        handleAttributes: [
+            { "aria-label": "Cena od (zł)" },
+            { "aria-label": "Cena do (zł)" },
+        ],
     });
 
     priceSlider.noUiSlider.on("update", function (values) {
