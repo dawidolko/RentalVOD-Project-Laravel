@@ -1,9 +1,8 @@
 @php
     $rvIsAdmin = Auth::check() && Auth::user()->role_id == 1;
 
-    $rvEffectivePrice = !empty($movie->super_promo_price)
-        ? $movie->super_promo_price
-        : (($promotionsEnabled && !empty($promoPrice)) ? $promoPrice : $movie->price_day);
+    // MovieService::priceFor: the same figure the cards show and the cart charges.
+    $rvEffectivePrice = $moviePrice->price;
 
     // Movie schema for rich results. The star figure on the page is the
     // catalogue rating, not an average of viewer opinions (opinions carry no
@@ -101,17 +100,12 @@
 
                     <div class="rv-ticket">
                         @php $rvMoney = fn ($value) => number_format((float) $value, 2, ',', ' '); @endphp
-                        <p class="rv-price {{ (!empty($movie->super_promo_price) || ($promotionsEnabled && !empty($promoPrice))) ? 'rv-price--promo' : '' }}" style="margin: 0;">
+                        <p class="rv-price {{ $moviePrice->isPromo() ? 'rv-price--promo' : '' }}" style="margin: 0;">
                             <span class="rv-price__amount">
-                                @if (!empty($movie->super_promo_price))
-                                    <del>{{ $rvMoney($movie->price_day) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
-                                    {{ $rvMoney($movie->super_promo_price) }} zł
-                                @elseif ($promotionsEnabled && !empty($promoPrice))
-                                    <del>{{ $rvMoney($movie->price_day) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
-                                    {{ $rvMoney($promoPrice) }} zł
-                                @else
-                                    {{ $rvMoney($movie->price_day) }} zł
+                                @if ($moviePrice->isPromo())
+                                    <del>{{ $rvMoney($moviePrice->regular) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
                                 @endif
+                                {{ $rvMoney($moviePrice->price) }} zł
                             </span>
                             <span class="rv-price__unit">za dzień wypożyczenia. Daty ustalisz w koszyku.</span>
                         </p>

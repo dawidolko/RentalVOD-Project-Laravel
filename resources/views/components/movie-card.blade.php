@@ -7,15 +7,17 @@
 
     Expects:
       $movie             - Movie model with its category relation loaded
-      $promotionsEnabled - bool (optional, defaults to false)
+      $promotionsEnabled - bool (optional, no longer read: the price comes from
+                           $movie->currentPrice(), MovieService::priceFor)
 
     The .showcase-banner / .product-img / .btn-action.magnification hooks
     are what public/js/magnification.js looks for.
 --}}
 @php
-    $rvPromotionsEnabled = $promotionsEnabled ?? false;
     $rvMoney = fn ($value) => number_format((float) $value, 2, ',', ' ');
-    $rvIsPromo = !empty($movie->super_promo_price) || ($rvPromotionsEnabled && empty($movie->old_price));
+    // Same price the film page shows and the cart charges.
+    $rvPrice = $movie->currentPrice();
+    $rvIsPromo = $rvPrice->isPromo();
 @endphp
 
 <article class="rv-film-card">
@@ -53,15 +55,10 @@
     <div class="rv-ticket">
         <p class="rv-price {{ $rvIsPromo ? 'rv-price--promo' : '' }}" style="margin: 0;">
             <span class="rv-price__amount">
-                @if (!empty($movie->super_promo_price))
-                    <del>{{ $rvMoney($movie->old_price) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
-                    {{ $rvMoney($movie->price_day) }} zł
-                @elseif ($rvPromotionsEnabled && empty($movie->old_price))
-                    <del>{{ $rvMoney($movie->promo_price) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
-                    {{ $rvMoney($movie->price_day) }} zł
-                @else
-                    {{ $rvMoney($movie->price_day) }} zł
+                @if ($rvIsPromo)
+                    <del>{{ $rvMoney($rvPrice->regular) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
                 @endif
+                {{ $rvMoney($rvPrice->price) }} zł
             </span>
             <span class="rv-price__unit">za dzień</span>
         </p>
