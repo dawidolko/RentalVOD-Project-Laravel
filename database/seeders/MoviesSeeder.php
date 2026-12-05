@@ -687,5 +687,8 @@ class MoviesSeeder extends Seeder
                 'available' => 'dostępny'
             ]            
         ]);
+
+        /* insert() bypasses Eloquent, so the sitemap date is set here. */
+        Movie::query()->whereNull('updated_at')->update(['updated_at' => now()]);
     }
 }

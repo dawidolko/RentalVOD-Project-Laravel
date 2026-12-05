@@ -16,9 +16,11 @@ use App\Http\Middleware\IsAdmin;
 
 Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    /* One address for the home page: /home used to serve the same page. */
+    Route::permanentRedirect('/home', '/');
     Route::get('/regulamin', [HomeController::class, 'regulamin'])->name('regulamin');
     Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
+    Route::get('/robots.txt', [HomeController::class, 'robots'])->name('robots');
     Route::get('/search', [MoviesController::class, 'search'])->name('movies.search');
     Route::get('/movies', [MoviesController::class, 'index'])->name('movies.index');
     Route::get('/movie/{id}', [MoviesController::class, 'show'])->name('movies.show');

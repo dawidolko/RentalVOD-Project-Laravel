@@ -5,20 +5,49 @@
     $promotionsEnabled = $promotionsEnabled ?? false;
     $rvQuery = request('query');
     $rvIsSearch = filled($rvQuery);
+
+    // Filters and sorting only reorder the same catalogue, so those URLs are
+    // kept out of the index and point at the plain catalogue. Pagination alone
+    // shows different films, so each page is canonical to itself.
+    $rvFiltered = collect(['species', 'category', 'price_min', 'price_max', 'sort_by'])
+        ->contains(fn ($key) => filled(request($key)));
+    $rvPage = max(1, (int) request('page', 1));
+    $rvCanonical = (! $rvFiltered && $rvPage > 1)
+        ? route('movies.index', ['page' => $rvPage])
+        : route('movies.index');
+    $rvPageSuffix = $rvPage > 1 ? ', strona ' . $rvPage : '';
+
+    $rvSchema = (! $rvIsSearch && $movies->count() > 0) ? [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => 'Filmy do wypożyczenia' . $rvPageSuffix,
+        'numberOfItems' => $movies->count(),
+        'itemListElement' => collect($movies->items())->values()->map(fn ($m, $i) => [
+            '@type' => 'ListItem',
+            'position' => ($movies->firstItem() ?? 1) + $i,
+            'url' => route('movies.show', ['id' => $m->id]),
+            'name' => $m->title,
+        ])->all(),
+    ] : null;
 @endphp
 
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => $rvIsSearch
         ? 'Wyniki wyszukiwania: ' . $rvQuery . ' - RentalVOD'
-        : 'Filmy do wypożyczenia - RentalVOD',
+        : \App\Support\Seo::title('Filmy do wypożyczenia online' . $rvPageSuffix, ['katalog filmów', 'katalog']),
     'metaDescription' => $rvIsSearch
         ? 'Wyniki wyszukiwania filmów dla frazy "' . $rvQuery . '" w wypożyczalni RentalVOD.'
-        : 'Pełny katalog filmów dostępnych do wypożyczenia w RentalVOD. Filtruj według gatunku, ceny, oceny i długości filmu.',
-    // Search result pages carry no independent SEO value and would create
-    // near-duplicate URLs, so keep them out of the index.
-    'robots' => $rvIsSearch ? 'noindex, follow' : 'index, follow',
-    'canonical' => route('movies.index'),
+        : \App\Support\Seo::description(
+            'Pełny katalog filmów do wypożyczenia online w RentalVOD' . $rvPageSuffix . '. Filtruj według gatunku, ceny, oceny i długości filmu.',
+            '',
+            ['Wybierz film i wypożycz online.']
+        ),
+    // Search results and filtered views carry no independent search value
+    // and would create near-duplicate URLs, so keep them out of the index.
+    'robots' => ($rvIsSearch || $rvFiltered) ? 'noindex, follow' : 'index, follow',
+    'canonical' => $rvCanonical,
+    'jsonLd' => $rvSchema,
     'styles' => $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.css'],
     'scripts' => array_merge(
         $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.js', asset('js/priceSlider.js')],

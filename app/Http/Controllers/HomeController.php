@@ -55,13 +55,55 @@ class HomeController extends Controller
 
     /**
      * XML sitemap listing the publicly indexable pages and every movie.
+     *
+     * The home page and the catalogue change whenever a film does, so they
+     * carry the newest film date; the terms page carries the date its view
+     * was last edited.
      */
     public function sitemap()
     {
-        $movies = Movie::select('id', 'updated_at')->get();
+        /* A film page changes when the film does or when an opinion is added,
+           so its date is the later of the two. */
+        $movies = Movie::select('id', 'updated_at')
+            ->withMax('opinions', 'created_at')
+            ->get()
+            ->each(function ($movie) {
+                $opinion = $movie->opinions_max_created_at
+                    ? \Illuminate\Support\Carbon::parse($movie->opinions_max_created_at)
+                    : null;
+                $movie->lastmod = collect([$movie->updated_at, $opinion])->filter()->max();
+            });
+        $catalogueUpdated = $movies->max('lastmod');
+        $termsUpdated = \Illuminate\Support\Carbon::createFromTimestamp(
+            filemtime(resource_path('views/regulamin.blade.php'))
+        );
 
         return response()
-            ->view('sitemap.index', compact('movies'))
+            ->view('sitemap.index', compact('movies', 'catalogueUpdated', 'termsUpdated'))
             ->header('Content-Type', 'application/xml');
+    }
+
+    /**
+     * robots.txt, served by the app so the Sitemap line carries the full URL
+     * of this deployment. A static file could only hold a relative path,
+     * which crawlers are not required to resolve.
+     */
+    public function robots()
+    {
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            '',
+            '# Private and transactional areas carry no search value.',
+            ...array_map(fn ($path) => 'Disallow: ' . $path, [
+                '/admin', '/cart', '/checkout', '/profile', '/settings', '/loans',
+                '/auth', '/register', '/search', '/search-users',
+            ]),
+            '',
+            'Sitemap: ' . route('sitemap'),
+        ];
+
+        return response(implode("\n", $lines) . "\n", 200)
+            ->header('Content-Type', 'text/plain; charset=UTF-8');
     }
 }

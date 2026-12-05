@@ -5,8 +5,10 @@
         ? $movie->super_promo_price
         : (($promotionsEnabled && !empty($promoPrice)) ? $promoPrice : $movie->price_day);
 
-    // Movie schema for rich results. Only include an aggregateRating when
-    // there is at least one opinion behind it.
+    // Movie schema for rich results. The star figure on the page is the
+    // catalogue rating, not an average of viewer opinions (opinions carry no
+    // score), so no aggregateRating is claimed; the opinions shown on the
+    // page are listed as reviews instead.
     $rvSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Movie',
@@ -31,23 +33,35 @@
     ];
 
     if ($movie->opinions->count() > 0) {
-        $rvSchema['aggregateRating'] = [
-            '@type' => 'AggregateRating',
-            'ratingValue' => (string) $movie->rate,
-            'bestRating' => '10',
-            'worstRating' => '0',
-            'ratingCount' => $movie->opinions->count(),
-        ];
+        $rvSchema['review'] = $movie->opinions->map(fn ($opinion) => [
+            '@type' => 'Review',
+            'author' => ['@type' => 'Person', 'name' => $opinion->user->first_name],
+            'datePublished' => $opinion->created_at->toDateString(),
+            'reviewBody' => $opinion->content,
+        ])->values()->all();
     }
+
+    $rvLabel = $movie->title . ' (' . $movie->release_year . ')';
+    $rvTitle = \App\Support\Seo::title($rvLabel, ['wypożycz film online', 'film do wypożyczenia online', 'wypożycz online', 'online']);
+
+    // Facts printed on the page, used when the synopsis alone is short.
+    $rvFacts = $movie->category->species . ', ' . (int) $movie->duration . ' min, ocena '
+        . rtrim(rtrim(number_format((float) $movie->rate, 2, ',', ''), '0'), ',') . '/10.';
+    $rvCta = ['Wypożycz online.', 'Wypożycz film online w RentalVOD.'];
+    // Title, year and director first; a synopsis too long to share the
+    // snippet with them gets it to itself instead.
+    $rvDescriptions = [
+        \App\Support\Seo::description($rvLabel . ', reż. ' . $movie->director . '. ' . $movie->description, $rvFacts, $rvCta),
+        \App\Support\Seo::description($movie->description, $rvFacts, $rvCta),
+    ];
+    $rvDescription = collect($rvDescriptions)->first(fn ($d) => mb_strlen($d) >= 140)
+        ?? collect($rvDescriptions)->sortByDesc(fn ($d) => mb_strlen($d))->first();
 @endphp
 
 @include('layouts.html')
 @include('layouts.head', [
-    'pageTitle' => $movie->title . ' - wypożycz online w RentalVOD',
-    'metaDescription' => \Illuminate\Support\Str::limit(
-        $movie->title . ' (' . $movie->release_year . '), reż. ' . $movie->director . '. ' . $movie->description,
-        155
-    ),
+    'pageTitle' => $rvTitle,
+    'metaDescription' => $rvDescription,
     'ogImage' => asset('storage/' . $movie->img_path),
     'ogType' => 'video.movie',
     'canonical' => route('movies.show', ['id' => $movie->id]),

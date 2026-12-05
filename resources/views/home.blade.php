@@ -9,13 +9,32 @@
 @php
     $rvFeatured = (isset($topMovies) && $topMovies->isNotEmpty()) ? $topMovies->first() : $movies->first();
     $rvFeaturedIsTop = isset($topMovies) && $topMovies->isNotEmpty();
+
+    // The TOP 10 shown on the page, as an ordered list for search engines.
+    // It is left out until there are rentals to rank, like the list itself.
+    $rvSchema = $rvFeaturedIsTop ? [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => 'Top 10 najczęściej wypożyczanych filmów',
+        'itemListOrder' => 'https://schema.org/ItemListOrderDescending',
+        'numberOfItems' => $topMovies->count(),
+        'itemListElement' => $topMovies->values()->map(fn ($m, $i) => [
+            '@type' => 'ListItem',
+            'position' => $i + 1,
+            'url' => route('movies.show', ['id' => $m->id]),
+            'name' => $m->title,
+        ])->all(),
+    ] : null;
 @endphp
 
 @include('layouts.html')
 @include('layouts.head', [
-    'pageTitle' => 'RentalVOD - wypożyczalnia filmów online',
-    'metaDescription' => 'Wypożycz filmy online w RentalVOD. Setki tytułów w atrakcyjnych cenach, jakość premium, ranking TOP 10 i punkty lojalnościowe za każde wypożyczenie.',
+    'pageTitle' => 'Wypożyczalnia filmów online - filmy na wieczór | RentalVOD',
+    'metaDescription' => \App\Support\Seo::description(
+        'Wypożycz filmy online w RentalVOD: katalog w dobrych cenach, jakość premium, ranking TOP 10 i punkty lojalnościowe za każde wypożyczenie.'
+    ),
     'canonical' => route('home'),
+    'jsonLd' => $rvSchema,
     'scripts' => [asset('js/topfive.js'), asset('js/magnification.js')],
 ])
 

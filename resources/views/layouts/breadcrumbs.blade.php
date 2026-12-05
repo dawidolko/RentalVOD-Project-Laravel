@@ -32,7 +32,7 @@
 </nav>
 
 <script type="application/ld+json">
-    {!! json_encode([
+    {!! \App\Support\Seo::jsonLd([
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
         'itemListElement' => collect($rvCrumbs)->values()->map(fn ($rvCrumb, $rvI) => array_filter([
@@ -41,5 +41,5 @@
             'name' => $rvCrumb['label'],
             'item' => $rvCrumb['url'] ?? null,
         ]))->all(),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    ]) !!}
 </script>
