@@ -1,7 +1,11 @@
 @include('layouts.html')
 @include('layouts.head', [
-    'pageTitle' => 'Regulamin - RentalVOD',
-    'metaDescription' => 'Regulamin wypożyczalni filmów online RentalVOD: zasady rejestracji, wypożyczeń, opłat, zwrotów oraz programu punktów lojalnościowych.',
+    'pageTitle' => \App\Support\Seo::title('Regulamin', ['zasady wypożyczalni filmów online', 'zasady wypożyczalni filmów']),
+    'metaDescription' => \App\Support\Seo::description(
+        'Regulamin wypożyczalni filmów online RentalVOD: zasady rejestracji, wypożyczeń, opłat, zwrotów oraz programu punktów lojalnościowych.',
+        '',
+        ['Przeczytaj przed wypożyczeniem.']
+    ),
     'canonical' => route('regulamin'),
 ])
 

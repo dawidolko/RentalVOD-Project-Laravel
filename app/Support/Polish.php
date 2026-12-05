@@ -6,9 +6,8 @@ namespace App\Support;
  * Polish plural forms for the Blade views.
  *
  * Polish has three forms: one (1 film), few (2-4, 22-24... filmy) and many
- * (0, 5-21, 25... filmów). The app locale defaults to English, so the
- * framework's trans_choice() would pick the English rule; this helper keeps
- * the Polish copy correct whatever the locale is.
+ * (0, 5-21, 25... filmów). The copy is written in Polish in the views, and
+ * this helper keeps it correct whatever locale the deployment sets.
  */
 final class Polish
 {

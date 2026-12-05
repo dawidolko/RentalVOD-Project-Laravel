@@ -6,8 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Movie extends Model
 {
-    public $timestamps = false;
+    /* Only the modification date is kept: it feeds the sitemap's <lastmod>.
+       The table has no created_at column. */
+    const CREATED_AT = null;
+
     protected $table = 'movies';
+
+    protected $casts = ['updated_at' => 'datetime'];
 
     protected $fillable = [
         'id', 'title', 'description', 'category_id', 'director', 'release_year', 'duration', 'rate', 'img_path', 'video_path', 'price_day', 'old_price', 'super_promo_price', 'last_promo_update', 'available'

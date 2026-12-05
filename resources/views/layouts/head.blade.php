@@ -9,7 +9,8 @@
       $ogType          - Open Graph type, defaults to "website"
       $canonical       - canonical URL, defaults to the current URL
       $robots          - robots directive, defaults to "index, follow"
-      $jsonLd          - array or array-of-arrays rendered as JSON-LD
+      $jsonLd          - array or array-of-arrays rendered as JSON-LD through
+                         App\Support\Seo::jsonLd, which escapes </script>
       $styles          - extra stylesheet URLs for this page
       $scripts         - extra deferred script URLs for this page
       $csrfMeta        - set to true to print the csrf-token meta tag
@@ -80,7 +81,7 @@
 
     {{-- Organisation / WebSite structured data on every page. --}}
     <script type="application/ld+json">
-        {!! json_encode([
+        {!! \App\Support\Seo::jsonLd([
             '@context' => 'https://schema.org',
             '@graph' => [
                 [
@@ -108,14 +109,14 @@
                     ],
                 ],
             ],
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        ]) !!}
     </script>
 
     {{-- Per-page structured data supplied by the including view. --}}
     @isset($jsonLd)
         @foreach ((array_is_list($jsonLd) ? $jsonLd : [$jsonLd]) as $rvSchema)
             <script type="application/ld+json">
-                {!! json_encode($rvSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+                {!! \App\Support\Seo::jsonLd($rvSchema) !!}
             </script>
         @endforeach
     @endisset
