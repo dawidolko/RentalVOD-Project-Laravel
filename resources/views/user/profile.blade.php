@@ -293,12 +293,9 @@
                                     @foreach ($loans as $loan)
                                         @foreach ($loan->movies as $movie)
                                             @php
-                                                $premiumMovie = \App\Models\PremiumMovie::where('movie_id', $movie->id)
-                                                    ->where('user_id', auth()->id())
-                                                    ->first();
-                                                $existingOpinion = \App\Models\Opinion::where('movie_id', $movie->id)
-                                                    ->where('user_id', auth()->id())
-                                                    ->first();
+                                                // Looked up once per page in UsersController@showProfile.
+                                                $premiumMovie = $premiumMovieIds->has($movie->id);
+                                                $existingOpinion = $opinionMovieIds->has($movie->id);
                                             @endphp
                                             <tr>
                                                 <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">

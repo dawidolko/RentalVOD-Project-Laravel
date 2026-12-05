@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\FriendshipStatus;
 use App\Models\Loan;
 use App\Models\Movie;
+use App\Models\Opinion;
 use App\Models\PremiumMovie;
 use DateTime;
 use Hash;
@@ -24,6 +25,19 @@ class UsersController extends Controller
     {
         $user_id = Auth::id();
         $loans = Loan::with('movies')->where('user_id', $user_id)->paginate(3);
+
+        // Premium unlocks and opinions for the films on this page, fetched in
+        // two queries instead of two per table row.
+        $pageMovieIds = $loans->getCollection()->flatMap->movies->pluck('id')->unique();
+        $premiumMovieIds = PremiumMovie::where('user_id', $user_id)
+            ->whereIn('movie_id', $pageMovieIds)
+            ->pluck('movie_id')
+            ->flip();
+        $opinionMovieIds = Opinion::where('user_id', $user_id)
+            ->whereIn('movie_id', $pageMovieIds)
+            ->pluck('movie_id')
+            ->flip();
+
         $referralCode = Auth::user()->referralCode->code ?? 'Brak';
     
         $expensesData = Loan::where('user_id', $user_id)
@@ -39,19 +53,19 @@ class UsersController extends Controller
                 ];
             });
     
-        $friendRequests = Friendship::where('friend_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
+        $friendRequests = Friendship::with('user')->where('friend_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
         
-        $friends = Friendship::where(function($query) use ($user_id) {
+        $friends = Friendship::with(['user', 'friend'])->where(function($query) use ($user_id) {
             $query->where('user_id', $user_id)
                   ->orWhere('friend_id', $user_id);
         })->where('status', FriendshipStatus::Accepted)->get()->map(function ($friendship) use ($user_id) {
             return $friendship->user_id == $user_id ? $friendship->friend : $friendship->user;
         })->unique('id');
     
-        $pendingRequests = Friendship::where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
-        $recommendations = Recommendation::where('friend_id', $user_id)->get();
+        $pendingRequests = Friendship::with('friend')->where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
+        $recommendations = Recommendation::with(['movie', 'user'])->where('friend_id', $user_id)->get();
     
-        return view('user.profile', compact('loans', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
+        return view('user.profile', compact('loans', 'premiumMovieIds', 'opinionMovieIds', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
     }
     
     public function showMovie($movie_id)
