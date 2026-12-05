@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusLoan;
 use App\Http\Requests\UpdateMovieRequest;
 use App\Http\Requests\AddMovieRequest;
 use App\Http\Requests\UpdateUserRequest;
@@ -53,8 +54,35 @@ class AdminController extends Controller
         return back()->with('success', 'Promocje zostały zaktualizowane.');
     }
 
-    public function index() {
-        return view('admin.index');
+    /**
+     * Admin dashboard: catalogue, user and order totals, the promotions
+     * switch state, links to every admin section and the newest orders.
+     */
+    public function index()
+    {
+        $stats = [
+            'movies' => Movie::count(),
+            'availableMovies' => Movie::where('available', 'dostępny')->count(),
+            'users' => User::count(),
+            'loans' => Loan::count(),
+            'activeLoans' => Loan::where('status', StatusLoan::WYNAJEM)->count(),
+            'revenue' => (float) Loan::sum('price'),
+        ];
+        $promotionsEnabled = $this->movieService->arePromotionsEnabled();
+        $latestLoans = Loan::with(['user', 'movies'])->orderByDesc('id')->take(5)->get();
+
+        return view('admin.index', compact('stats', 'promotionsEnabled', 'latestLoans'));
+    }
+
+    /**
+     * Full-page edit form for one film; saves through updateMovie().
+     */
+    public function editMovie($id)
+    {
+        $movie = Movie::with('category')->findOrFail($id);
+        $moviePrice = $this->movieService->priceFor($movie);
+
+        return view('admin.editMovie', compact('movie', 'moviePrice'));
     }
 
     public function users() {
@@ -149,8 +177,10 @@ class AdminController extends Controller
     }
     
     public function userOrders($id) {
-        $user = User::with('loans.movies')->findOrFail($id);
-        return view('admin.userOrders', compact('user'));
+        $user = User::findOrFail($id);
+        $loans = $user->loans()->with('movies')->orderByDesc('id')->paginate(10);
+
+        return view('admin.userOrders', compact('user', 'loans'));
     }
 
     public function orders() {

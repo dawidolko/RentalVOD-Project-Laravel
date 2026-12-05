@@ -3,9 +3,7 @@
 namespace App\Services;
 
 use App\Models\Movie;
-use App\Models\Loan;
-use App\Models\PremiumMovie;
-use Carbon\Carbon;
+use App\Support\MoviePrice;
 use Illuminate\Support\Facades\Cache;
 
 class MovieService
@@ -17,76 +15,58 @@ class MovieService
         $this->promotionsEnabled = Cache::get('promotions_enabled', true);
     }
 
-    public function calculateDynamicPrice(Movie $movie)
+    /**
+     * The one place that decides what a film costs.
+     *
+     * - A super promotion set by an admin wins. Setting it copies the price
+     *   before the promotion to old_price, which is struck out.
+     * - Otherwise, with promotions on, the price is calculatePromoPrice() of
+     *   price_day and price_day is struck out.
+     * - Otherwise the price is price_day.
+     *
+     * A struck-out price is only shown when it is higher than the price.
+     */
+    public function priceFor(Movie $movie): MoviePrice
     {
-        $loansCount = Loan::whereHas('movies', function ($query) use ($movie) {
-            $query->where('movie_id', $movie->id);
-        })->count();
-
-        $premiumCount = PremiumMovie::where('movie_id', $movie->id)->count();
-
-        $highPopularityThreshold = 20;
-        $mediumPopularityThreshold = 10;
-
-        $basePrice = $movie->old_price;
-
-        if ($loansCount + $premiumCount >= $highPopularityThreshold) {
-            return round($basePrice * 1.5, 2);
-        } elseif ($loansCount + $premiumCount >= $mediumPopularityThreshold) {
-            return round($basePrice * 1.25, 2);
+        if ($movie->super_promo_price !== null) {
+            $price = (float) $movie->super_promo_price;
+            $regular = $movie->old_price !== null ? (float) $movie->old_price : null;
+        } elseif ($this->promotionsEnabled) {
+            $regular = (float) $movie->price_day;
+            $price = $this->calculatePromoPrice($regular);
         } else {
-            return round($basePrice * 0.75, 2);
+            $price = (float) $movie->price_day;
+            $regular = null;
         }
+
+        if ($regular !== null && $regular <= $price) {
+            $regular = null;
+        }
+
+        return new MoviePrice(round($price, 2), $regular !== null ? round($regular, 2) : null);
     }
 
-    public function getPriceWithSuperPromotion(Movie $movie)
+    /**
+     * The promotional price for a regular price: fixed reductions by price
+     * band, never below zero.
+     */
+    public function calculatePromoPrice($price): float
     {
-        return $movie->super_promo_price ?? $this->calculateDynamicPrice($movie);
-    }
+        $price = (float) $price;
 
-    public function calculatePromoPrice($price)
-    {
         if ($price > 15) {
-            return $price;
-        } elseif ($price <= 15 && $price > 13) {
-            return $price - 2.43;
-        } elseif ($price <= 13 && $price > 11) {
-            return $price - 3.79;
-        } elseif ($price <= 11 && $price > 9) {
-            return $price - 2.67;
-        } elseif ($price <= 9) {
-            return $price - 1.43;
+            $promo = $price;
+        } elseif ($price > 13) {
+            $promo = $price - 2.43;
+        } elseif ($price > 11) {
+            $promo = $price - 3.79;
+        } elseif ($price > 9) {
+            $promo = $price - 2.67;
         } else {
-            return $price - 0.99;
-        }
-    }
-
-    public function updatePrices()
-    {
-        if (!$this->promotionsEnabled) {
-            return;
+            $promo = $price - 1.43;
         }
 
-        $movies = Movie::all();
-
-        foreach ($movies as $movie) {
-            if ($this->shouldUpdatePrice($movie)) {
-                if ($movie->super_promo_price === null) {
-                    $dynamicPrice = $this->calculateDynamicPrice($movie);
-                    $promoPrice = $this->calculatePromoPrice($dynamicPrice);
-                    $movie->old_price = $movie->price_day;
-                    $movie->price_day = $promoPrice;
-                    $movie->last_promo_update = Carbon::now();
-                    $movie->save();
-                }
-            }
-        }
-    }
-
-    public function shouldUpdatePrice(Movie $movie)
-    {
-        $lastUpdate = Carbon::parse($movie->last_promo_update);
-        return $lastUpdate->diffInSeconds(Carbon::now()) >= 10;
+        return round(max($promo, 0), 2);
     }
 
     public function arePromotionsEnabled()

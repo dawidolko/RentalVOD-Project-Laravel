@@ -24,12 +24,13 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
     Route::get('/search', [MoviesController::class, 'search'])->name('movies.search');
     Route::get('/movies', [MoviesController::class, 'index'])->name('movies.index');
     Route::get('/movie/{id}', [MoviesController::class, 'show'])->name('movies.show');
-    Route::post('/movies/{id}/setSuperPromoPrice', [AdminController::class, 'setSuperPromoPrice'])->name('movies.setSuperPromoPrice');
+
+    /* One logout address: the older /auth/logout link now points to /logout. */
+    Route::permanentRedirect('/auth/logout', '/logout');
 
     Route::controller(AuthController::class)->group(function () {
         Route::get('/auth/login', 'login')->name('login');
         Route::post('/auth/login', 'authenticate')->name('login.authenticate');
-        Route::get('/auth/logout', 'logout')->name('logout');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
         Route::post('/register', [AuthController::class, 'register']);
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -76,6 +77,8 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::put('/admin/movies/update/{id}', [AdminController::class, 'updateMovie'])->name('admin.updateMovie');
         Route::delete('/admin/movies/delete/{id}', [AdminController::class, 'deleteMovie'])->name('admin.deleteMovie');
         Route::post('/admin/movies/add', [AdminController::class, 'addMovie'])->name('admin.addMovie');
+        /* Was outside this group, so anyone could change a film's price. */
+        Route::post('/movies/{id}/setSuperPromoPrice', [AdminController::class, 'setSuperPromoPrice'])->name('movies.setSuperPromoPrice');
         Route::post('/admin/category/add', [AdminController::class, 'addCategory'])->name('admin.addCategory');
         Route::get('/admin/settings', [AdminController::class, 'settings'])->name('admin.settings');
         Route::post('/admin/settings/rule', [AdminController::class, 'updateRule'])->name('admin.updateRule');

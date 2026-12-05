@@ -73,7 +73,7 @@
                                         <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
                                             {{ $details['name'] }}
                                         </th>
-                                        <td class="price-per-day rv-num" data-label="Cena za dzień">{{ $details['price'] }} zł</td>
+                                        <td class="price-per-day rv-num" data-label="Cena za dzień">{{ number_format((float) $details['price'], 2, '.', '') }} zł</td>
                                         <td data-label="Od">
                                             <label for="start-{{ $id }}" class="visually-hidden">
                                                 Data rozpoczęcia wypożyczenia filmu {{ $details['name'] }}

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Services\MovieService;
+use App\Support\MoviePrice;
 use Illuminate\Database\Eloquent\Model;
 
 class Movie extends Model
@@ -36,5 +38,14 @@ class Movie extends Model
     public function recommendations()
     {
         return $this->hasMany(Recommendation::class, 'movie_id');
+    }
+
+    /**
+     * Today's price for one day: what cards and the film page show and what
+     * the cart charges. Worked out by MovieService::priceFor().
+     */
+    public function currentPrice(): MoviePrice
+    {
+        return app(MovieService::class)->priceFor($this);
     }
 }

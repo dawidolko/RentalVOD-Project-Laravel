@@ -41,8 +41,15 @@ class AppServiceProvider extends ServiceProvider
             return $user->role_id == 1;
         });
 
+        // Every view and partial gets the categories, but they are read once
+        // per request: the composer runs for each partial (13 times on the
+        // profile page), so it used to query once per partial.
         view()->composer('*', function ($view) {
-            $view->with('categories', Category::all());
+            $attributes = request()->attributes;
+            if (! $attributes->has('rv.categories')) {
+                $attributes->set('rv.categories', Category::all());
+            }
+            $view->with('categories', $attributes->get('rv.categories'));
         });
     }
 }

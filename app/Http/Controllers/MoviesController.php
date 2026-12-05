@@ -19,8 +19,6 @@ class MoviesController extends Controller
 
     public function index(Request $request)
     {
-        $this->movieService->updatePrices();
-
         $query = Movie::with('category');
 
         if ($request->has('species') && $request->species != '') {
@@ -61,28 +59,18 @@ class MoviesController extends Controller
         $movies = $query->paginate(6)->withQueryString();
 
         $promotionsEnabled = $this->movieService->arePromotionsEnabled();
-        if ($promotionsEnabled) {
-            foreach ($movies as $movie) {
-                $movie->promo_price = $this->movieService->calculatePromoPrice($movie->price_day);
-            }
-        }
 
         return view('movies.index', compact('movies', 'promotionsEnabled'));
     }
 
     public function show($id)
     {
-        $this->movieService->updatePrices();
-
         $movie = Movie::with(['category', 'opinions.user'])->where('id', $id)->firstOrFail();
-
-        $promotionsEnabled = $this->movieService->arePromotionsEnabled();
-        $promoPrice = $promotionsEnabled ? $this->movieService->calculatePromoPrice($movie->price_day) : null;
 
         return view('movies.show', [
             'movie' => $movie,
-            'promoPrice' => $promoPrice,
-            'promotionsEnabled' => $promotionsEnabled,
+            'moviePrice' => $this->movieService->priceFor($movie),
+            'promotionsEnabled' => $this->movieService->arePromotionsEnabled(),
         ]);
     }
 
@@ -106,11 +94,6 @@ class MoviesController extends Controller
         // provided here too - previously only index() supplied it, which made
         // the search results page fail on an undefined variable.
         $promotionsEnabled = $this->movieService->arePromotionsEnabled();
-        if ($promotionsEnabled) {
-            foreach ($movies as $movie) {
-                $movie->promo_price = $this->movieService->calculatePromoPrice($movie->price_day);
-            }
-        }
 
         return view('movies.index', compact('movies', 'promotionsEnabled'));
     }

@@ -2428,6 +2428,84 @@ legend {
     line-height: 1.1;
 }
 
+/* Admin dashboard and single-record admin pages. */
+.rv-admin-stats {
+    margin-top: 0;
+}
+
+.rv-admin-stats div {
+    background: var(--rv-surface);
+}
+
+.rv-admin-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--rv-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rv-admin-link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--rv-space-3) var(--rv-space-4);
+    align-items: start;
+    height: 100%;
+    padding: var(--rv-space-5);
+    background: var(--rv-surface);
+    border: 1px solid var(--rv-border-soft);
+    border-radius: var(--rv-radius-lg);
+    box-shadow: var(--rv-shadow-sm);
+    color: var(--rv-text);
+    text-decoration: none;
+    transition: border-color var(--rv-dur) var(--rv-ease), box-shadow var(--rv-dur) var(--rv-ease);
+}
+
+.rv-admin-link:hover {
+    border-color: var(--rv-brand);
+    box-shadow: var(--rv-shadow-md);
+}
+
+.rv-admin-link > .bi {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--rv-radius-md);
+    background: var(--rv-sunken);
+    color: var(--rv-brand);
+    font-size: 1.25rem;
+}
+
+.rv-admin-link strong {
+    display: block;
+    margin-bottom: var(--rv-space-1);
+    color: var(--rv-brand);
+    font-size: var(--rv-text-lg);
+}
+
+.rv-admin-link:hover strong {
+    text-decoration: underline;
+}
+
+.rv-admin-link span span {
+    color: var(--rv-text-muted);
+    font-size: var(--rv-text-sm);
+}
+
+.rv-admin-form {
+    display: grid;
+    gap: var(--rv-space-5);
+    align-items: start;
+}
+
+@media (min-width: 62rem) {
+    .rv-admin-form {
+        grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+}
+
 .rv-loan-actions {
     display: grid;
     gap: var(--rv-space-2);

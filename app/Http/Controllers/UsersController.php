@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\FriendshipStatus;
 use App\Models\Loan;
 use App\Models\Movie;
+use App\Models\Opinion;
 use App\Models\PremiumMovie;
 use DateTime;
 use Hash;
@@ -24,6 +25,19 @@ class UsersController extends Controller
     {
         $user_id = Auth::id();
         $loans = Loan::with('movies')->where('user_id', $user_id)->paginate(3);
+
+        // Premium unlocks and opinions for the films on this page, fetched in
+        // two queries instead of two per table row.
+        $pageMovieIds = $loans->getCollection()->flatMap->movies->pluck('id')->unique();
+        $premiumMovieIds = PremiumMovie::where('user_id', $user_id)
+            ->whereIn('movie_id', $pageMovieIds)
+            ->pluck('movie_id')
+            ->flip();
+        $opinionMovieIds = Opinion::where('user_id', $user_id)
+            ->whereIn('movie_id', $pageMovieIds)
+            ->pluck('movie_id')
+            ->flip();
+
         $referralCode = Auth::user()->referralCode->code ?? 'Brak';
     
         $expensesData = Loan::where('user_id', $user_id)
@@ -39,19 +53,19 @@ class UsersController extends Controller
                 ];
             });
     
-        $friendRequests = Friendship::where('friend_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
+        $friendRequests = Friendship::with('user')->where('friend_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
         
-        $friends = Friendship::where(function($query) use ($user_id) {
+        $friends = Friendship::with(['user', 'friend'])->where(function($query) use ($user_id) {
             $query->where('user_id', $user_id)
                   ->orWhere('friend_id', $user_id);
         })->where('status', FriendshipStatus::Accepted)->get()->map(function ($friendship) use ($user_id) {
             return $friendship->user_id == $user_id ? $friendship->friend : $friendship->user;
         })->unique('id');
     
-        $pendingRequests = Friendship::where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
-        $recommendations = Recommendation::where('friend_id', $user_id)->get();
+        $pendingRequests = Friendship::with('friend')->where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
+        $recommendations = Recommendation::with(['movie', 'user'])->where('friend_id', $user_id)->get();
     
-        return view('user.profile', compact('loans', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
+        return view('user.profile', compact('loans', 'premiumMovieIds', 'opinionMovieIds', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
     }
     
     public function showMovie($movie_id)
@@ -92,6 +106,10 @@ class UsersController extends Controller
         if (Auth::user()->role_id == 1) {
             return redirect('/')->withErrors(['error' => 'Administratorzy nie mają dostępu do koszyka.']);
         }
+
+        // Prices can change while a film waits in the cart (a promotion ends or
+        // an admin sets a super promotion), so the cart always shows today's.
+        $this->refreshCartPrices();
     
         return view('user.cart');
     }     
@@ -144,18 +162,21 @@ class UsersController extends Controller
     
         $movie = Movie::findOrFail($movie_id);
         $cart = session()->get('cart', []);
+        // The price the film card and page show (MovieService::priceFor).
+        $price = $movie->currentPrice()->price;
     
         if (!isset($cart[$movie_id])) {
             $cart[$movie_id] = [
                 "name" => $movie->title,
-                "price" => $movie->price_day,
+                "price" => $price,
                 "image" => asset('storage/' . $movie->img_path),
                 "quantity" => 1,
-                "totalCost" => $movie->price_day
+                "totalCost" => $price
             ];
         } else {
+            $cart[$movie_id]['price'] = $price;
             $cart[$movie_id]['quantity'] += 1;
-            $cart[$movie_id]['totalCost'] = $cart[$movie_id]['quantity'] * $movie->price_day;
+            $cart[$movie_id]['totalCost'] = $cart[$movie_id]['quantity'] * $price;
         }
     
         session()->put('cart', $cart);
@@ -180,6 +201,13 @@ class UsersController extends Controller
             return redirect()->route('cart.show')->with('error', 'Koszyk jest pusty.');
         }
     
+        // Charge today's price, the one the cart page showed, not a copy kept
+        // in the session since the film was added.
+        $cart = $this->refreshCartPrices();
+        if (empty($cart)) {
+            return redirect()->route('cart.show')->with('error', 'Filmy z koszyka nie są już dostępne.');
+        }
+
         $user = Auth::user();
         $loyaltyPoints = $user->loyaltyPoints->points ?? 0;
     
@@ -227,6 +255,33 @@ class UsersController extends Controller
         session()->forget('cart');
         return redirect()->route('user.profile')->with('success', 'Zakup udany. Produkty zostały dodane do Twojej historii wypożyczeń.');
     }    
+
+    /**
+     * Sets each cart line to the film's current price and drops films that
+     * no longer exist. Returns the refreshed cart.
+     */
+    private function refreshCartPrices(): array
+    {
+        $cart = session('cart', []);
+        if (empty($cart)) {
+            return $cart;
+        }
+
+        $movies = Movie::whereIn('id', array_keys($cart))->get()->keyBy('id');
+        foreach ($cart as $id => $details) {
+            if (! $movies->has($id)) {
+                unset($cart[$id]);
+                continue;
+            }
+            $price = $movies[$id]->currentPrice()->price;
+            $cart[$id]['price'] = $price;
+            $cart[$id]['totalCost'] = ($details['quantity'] ?? 1) * $price;
+        }
+
+        session(['cart' => $cart]);
+
+        return $cart;
+    }
 
     public function updateCart(UpdateCartRequest $request, $movie_id)
     {
