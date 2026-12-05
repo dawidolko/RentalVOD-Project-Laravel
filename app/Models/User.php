@@ -32,6 +32,12 @@ class User extends Authenticatable
     ];
     
 
+    /** Orders (loans) the user placed. */
+    public function loans()
+    {
+        return $this->hasMany(Loan::class);
+    }
+
     public function opinions()
     {
         return $this->hasMany(Opinion::class);

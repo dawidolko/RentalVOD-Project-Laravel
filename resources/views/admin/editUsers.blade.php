@@ -10,7 +10,7 @@
 
     <div class="rv-page">
         @include('layouts.breadcrumbs', ['crumbs' => [
-            ['label' => 'Panel administratora'],
+            ['label' => 'Panel administratora', 'url' => route('admin.index')],
             ['label' => 'Użytkownicy'],
         ]])
     </div>
@@ -66,6 +66,10 @@
                                                 onclick="toggleEditPanel('{{ $user->id }}', this)">
                                             Edytuj<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
                                         </button>
+
+                                        <a href="{{ route('admin.userOrders', $user->id) }}" class="btn btn-secondary btn-sm">
+                                            Zamówienia<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
+                                        </a>
 
                                         <form action="{{ route('admin.deleteUser', $user->id) }}" method="POST">
                                             @csrf

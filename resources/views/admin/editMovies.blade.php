@@ -9,7 +9,7 @@
 
     <div class="rv-page">
         @include('layouts.breadcrumbs', ['crumbs' => [
-            ['label' => 'Panel administratora'],
+            ['label' => 'Panel administratora', 'url' => route('admin.index')],
             ['label' => 'Filmy'],
         ]])
     </div>
@@ -169,7 +169,7 @@
                                 <td>
                                     <img src="{{ asset('storage/' . $movie->img_path) }}" class="rv-thumb" alt="" width="80" height="50" loading="lazy">
                                 </td>
-                                <td>{{ $movie->title }}</td>
+                                <td><a href="{{ route('admin.editMovie', $movie->id) }}">{{ $movie->title }}<span class="visually-hidden"> (strona edycji)</span></a></td>
                                 <td>{{ $movie->category->species ?? $movie->category_id }}</td>
                                 <td>{{ $movie->director }}</td>
                                 <td><time datetime="{{ $movie->release_year }}">{{ $movie->release_year }}</time></td>

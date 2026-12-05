@@ -9,7 +9,7 @@
 
     <div class="rv-page">
         @include('layouts.breadcrumbs', ['crumbs' => [
-            ['label' => 'Panel administratora'],
+            ['label' => 'Panel administratora', 'url' => route('admin.index')],
             ['label' => 'Ustawienia'],
         ]])
     </div>

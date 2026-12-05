@@ -64,6 +64,7 @@
                                 Administracja
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" href="{{ route('admin.index') }}"><i class="bi bi-speedometer2" aria-hidden="true"></i>Panel</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.orders') }}"><i class="bi bi-receipt" aria-hidden="true"></i>Wypożyczenia</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.users') }}"><i class="bi bi-people" aria-hidden="true"></i>Użytkownicy</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.movies') }}"><i class="bi bi-film" aria-hidden="true"></i>Filmy</a></li>
