@@ -85,4 +85,7 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::post('/admin/settings/rule', [AdminController::class, 'updateRule'])->name('admin.updateRule');
         Route::post('/admin/settings/promotions', [AdminController::class, 'togglePromotions'])->name('admin.togglePromotions');
     });
+
+    /* An unknown address goes through the session as well, so the 404 page knows who is signed in. */
+    Route::any('{path}', fn () => abort(404))->where('path', '.*')->fallback();
 });

@@ -12,6 +12,7 @@ use App\Models\PremiumMovie;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -72,13 +73,22 @@ class SecurityTest extends TestCase
 
     public function test_signing_out_needs_a_post(): void
     {
-        $this->actingAs($this->anna)->get('/logout')->assertStatus(405);
+        $this->actingAs($this->anna)->get('/logout')->assertNotFound();
         $this->assertAuthenticatedAs($this->anna);
-        $this->get('/auth/logout')->assertStatus(405);
+        $this->get('/auth/logout')->assertNotFound();
         $this->assertAuthenticatedAs($this->anna);
 
         $this->post('/logout')->assertRedirect('/');
         $this->assertGuest();
+    }
+
+    public function test_an_unknown_address_reads_the_session_too(): void
+    {
+        foreach (['GET', 'POST'] as $method) {
+            $route = app('router')->getRoutes()->match(Request::create('/no-such-page', $method));
+            $this->assertContains('web', $route->gatherMiddleware());
+            $this->call($method, '/no-such-page')->assertNotFound();
+        }
     }
 
     public function test_only_the_invited_person_answers_an_invitation(): void
