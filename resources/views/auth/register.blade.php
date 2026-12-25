@@ -108,7 +108,7 @@
     </main>
 
     @include('layouts.footer', ['fixedBottom' => false])
-    <script defer src="{{ asset('js/register.js') }}"></script>
+    <script defer src="{{ \App\Support\Assets::url('js/register.js') }}"></script>
 </body>
 
 </html>

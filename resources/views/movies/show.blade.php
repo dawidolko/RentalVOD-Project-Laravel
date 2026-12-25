@@ -65,7 +65,7 @@
     'ogType' => 'video.movie',
     'canonical' => route('movies.show', ['id' => $movie->id]),
     'jsonLd' => $rvSchema,
-    'scripts' => [asset('js/magnification.js'), asset('js/favorite.js')],
+    'scripts' => [\App\Support\Assets::url('js/magnification.js'), \App\Support\Assets::url('js/favorite.js')],
 ])
 
 <body>

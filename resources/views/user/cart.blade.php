@@ -196,7 +196,7 @@
     </main>
 
     @include('layouts.footer', ['fixedBottom' => false])
-    <script defer src="{{ asset('js/cart.js') }}"></script>
+    <script defer src="{{ \App\Support\Assets::url('js/cart.js') }}"></script>
 </body>
 
 </html>

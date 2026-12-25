@@ -35,7 +35,7 @@
     ),
     'canonical' => route('home'),
     'jsonLd' => $rvSchema,
-    'scripts' => [asset('js/topfive.js'), asset('js/magnification.js')],
+    'scripts' => [\App\Support\Assets::url('js/topfive.js'), \App\Support\Assets::url('js/magnification.js')],
 ])
 
 <body>

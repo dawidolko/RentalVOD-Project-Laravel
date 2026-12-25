@@ -24,6 +24,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - Laravel, Symfony, axios and Vite updated to versions without known vulnerabilities.
 
 ### Fixed
+- After an update, a browser that had visited before showed an empty frame with an X over the page, because it kept the old stylesheet. The addresses of styles and scripts now change with their content.
 - The page of an unknown address keeps the avatar of a signed-in person. Expired forms and too many tries show a page of the site instead of a bare message.
 - The menu button was invisible on a phone with the dark theme.
 - Notices about old syntax in the hoa packages no longer fill the log in production.

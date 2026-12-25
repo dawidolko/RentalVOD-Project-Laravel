@@ -99,7 +99,7 @@
 
     @include('layouts.footer', ['fixedBottom' => false])
 
-    <script src="{{ asset('vendor/chart.js/chart.umd.min.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('vendor/chart.js/chart.umd.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const canvas = document.getElementById('priceHistogram');

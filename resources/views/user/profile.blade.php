@@ -462,7 +462,7 @@
 
     @auth
         @if (Auth::user()->role_id != 1)
-            <script src="{{ asset('vendor/chart.js/chart.umd.min.js') }}"></script>
+            <script src="{{ \App\Support\Assets::url('vendor/chart.js/chart.umd.min.js') }}"></script>
             <script>
                 // Server-supplied data for profile.js.
                 window.rvProfileData = {
@@ -470,7 +470,7 @@
                     pointsMessage: @json(session('points_message')),
                 };
             </script>
-            <script defer src="{{ asset('js/profile.js') }}"></script>
+            <script defer src="{{ \App\Support\Assets::url('js/profile.js') }}"></script>
         @endif
     @endauth
 </body>

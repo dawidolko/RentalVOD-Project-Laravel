@@ -48,10 +48,10 @@
     'robots' => ($rvIsSearch || $rvFiltered) ? 'noindex, follow' : 'index, follow',
     'canonical' => $rvCanonical,
     'jsonLd' => $rvSchema,
-    'styles' => $rvIsSearch ? [] : [asset('vendor/nouislider/nouislider.min.css')],
+    'styles' => $rvIsSearch ? [] : [\App\Support\Assets::url('vendor/nouislider/nouislider.min.css')],
     'scripts' => array_merge(
-        $rvIsSearch ? [] : [asset('vendor/nouislider/nouislider.min.js'), asset('js/priceSlider.js')],
-        [asset('js/magnification.js')]
+        $rvIsSearch ? [] : [\App\Support\Assets::url('vendor/nouislider/nouislider.min.js'), \App\Support\Assets::url('js/priceSlider.js')],
+        [\App\Support\Assets::url('js/magnification.js')]
     ),
 ])
 

@@ -66,13 +66,13 @@
          preloaded because it paints the first text. --}}
     <link rel="preload" href="{{ asset('fonts/instrument-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/big-shoulders-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/fonts.css') }}">
     {{-- Bootstrap Icons 1.11.3, self-hosted (MIT, public/vendor/bootstrap-icons). --}}
-    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 
     {{-- Bootstrap first, then the design system so its tokens win. --}}
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/design-system.css') }}">
 
     {{-- Per-page assets a view passes in, e.g. ['styles' => [...]]. --}}
     @foreach ($styles ?? [] as $rvStyle)
@@ -85,8 +85,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
     @endisset
 
-    <script defer src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('js/theme.js') }}"></script>
+    <script defer src="{{ \App\Support\Assets::url('js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('js/theme.js') }}"></script>
 
     {{-- Organisation / WebSite structured data on every page. --}}
     <script type="application/ld+json">
@@ -129,5 +129,5 @@
             </script>
         @endforeach
     @endisset
-    <script src="/a11y/a11y-panel.js" data-accent="#b3122a" defer></script>
+    <script src="{{ \App\Support\Assets::url('a11y/a11y-panel.js') }}" data-accent="#b3122a" defer></script>
 </head>
