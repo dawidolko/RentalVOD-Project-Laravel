@@ -55,7 +55,7 @@ class DemoMode
             return response()->json(['message' => __('demo_refused')], 403);
         }
 
-        $target = $request->is('register') ? redirect()->route('login') : back();
+        $target = $request->is('register') ? redirect()->route($request->user() ? 'home' : 'login') : back();
 
         return $target->with('demo_refused', true);
     }

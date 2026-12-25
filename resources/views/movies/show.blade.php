@@ -137,7 +137,9 @@
                                 <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
                                 Zaloguj się, aby wypożyczyć<span class="visually-hidden"> film {{ $movie->title }}</span>
                             </a>
-                            <p class="rv-field-hint">Nie masz konta? <a href="{{ route('register') }}">Załóż je w minutę</a>.</p>
+                            @unless (config('demo.enabled'))
+                                <p class="rv-field-hint">Nie masz konta? <a href="{{ route('register') }}">Załóż je w minutę</a>.</p>
+                            @endunless
                         @endauth
                     </div>
                 </div>

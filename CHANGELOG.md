@@ -12,6 +12,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 ### Changed
 - Chart.js and noUiSlider are served from the project instead of a CDN, and films play from youtube-nocookie.com.
 - With SQLite, search ignores the case of Polish letters, as it does with MySQL.
+- Corrected genres and descriptions of six sample films.
 
 ### Removed
 - Old log files that had been committed to `storage/logs`.

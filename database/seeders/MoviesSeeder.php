@@ -25,7 +25,7 @@ class MoviesSeeder extends Seeder
             ],
             [
                 'title' => 'Interstellar',
-                'description' => 'Astronauta próbuje przetrwać na Marsie po zostaniu uznany za martwego.',
+                'description' => 'Grupa badaczy wyrusza przez tunel czasoprzestrzenny, aby znaleźć ludzkości nowy dom.',
                 'category_id' => 9,
                 'director' => 'Christopher Nolan',
                 'release_year' => 2014,
@@ -221,7 +221,7 @@ class MoviesSeeder extends Seeder
             [
                 'title' => 'Jurassic Park',
                 'description' => 'Grupa naukowców zwiedza park tematyczny z klonowanymi dinozaurami, co prowadzi do katastrofy.',
-                'category_id' => 2,
+                'category_id' => 7,
                 'director' => 'Steven Spielberg',
                 'release_year' => 1993,
                 'duration' => 127,
@@ -312,7 +312,7 @@ class MoviesSeeder extends Seeder
             [
                 'title' => 'The Prestige',
                 'description' => 'Dwaj rywalizujący magicy, każdy z obsesją na punkcie odkrycia tajemnic konkurencji, angażują się w rywalizację prowadzącą do tragedii.',
-                'category_id' => 2,
+                'category_id' => 8,
                 'director' => 'Christopher Nolan',
                 'release_year' => 2006,
                 'duration' => 130,
@@ -441,7 +441,7 @@ class MoviesSeeder extends Seeder
             ],
             [
                 'title' => 'Knives Out',
-                'description' => 'Detektyw Benoit Blanc rozwiązuję zagadkę morderstwa słynnego pisarza podczas jego urodzinowego przyjęcia.',
+                'description' => 'Detektyw Benoit Blanc rozwiązuje zagadkę morderstwa słynnego pisarza podczas jego urodzinowego przyjęcia.',
                 'category_id' => 18,
                 'director' => 'Rian Johnson',
                 'release_year' => 2019,
@@ -481,7 +481,7 @@ class MoviesSeeder extends Seeder
             [
                 'title' => 'Ford v Ferrari',
                 'description' => 'Opowieść o zespole inżynierów i projektantów z Forda, którzy mają za zadanie zbudować samochód zdolny pokonać Ferrari na 24-godzinnym wyścigu w Le Mans w 1966 roku.',
-                'category_id' => 5,
+                'category_id' => 17,
                 'director' => 'James Mangold',
                 'release_year' => 2019,
                 'duration' => 152,
@@ -546,7 +546,7 @@ class MoviesSeeder extends Seeder
             [
                 'title' => 'Soul',
                 'description' => 'Nauczyciel muzyki marzący o karierze jazzowej ma wypadek, który oddziela jego duszę od ciała.',
-                'category_id' => 12,
+                'category_id' => 11,
                 'director' => 'Pete Docter',
                 'release_year' => 2020,
                 'duration' => 100,
@@ -662,7 +662,7 @@ class MoviesSeeder extends Seeder
             ],
             [
                 'title' => 'Marvel Avengers',
-                'description' => 'Superbohaterowie zjednoczeni, aby powstrzymać Thanosa przed zniszczeniem połowy Wszechświata.',
+                'description' => 'Superbohaterowie zjednoczeni, aby powstrzymać Lokiego i ocalić Ziemię.',
                 'category_id' => 1,
                 'director' => 'Joss Whedon',
                 'release_year' => 2012,

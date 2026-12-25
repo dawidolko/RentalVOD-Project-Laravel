@@ -1281,6 +1281,7 @@ legend {
 /* One quiet line under the header that says the site is a demo. */
 .rv-demo-notice {
     margin: 0;
+    max-width: none;
     padding: var(--rv-space-2) var(--rv-gutter);
     background: var(--rv-info-bg);
     color: var(--rv-info);

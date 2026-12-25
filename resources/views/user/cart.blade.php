@@ -142,7 +142,7 @@
                         <div class="payment-section" id="payment-section" style="display: none;">
                             <div>
                                 <h3>{{ config('demo.enabled') ? 'Płatność' : 'Dane karty' }}</h3>
-                                <p class="rv-field-hint" style="margin-top: 0;">{{ config('demo.enabled') ? __('demo_payment') : 'Projekt demonstracyjny: płatność jest symulowana i nic nie zostanie pobrane.' }}</p>
+                                <p class="rv-field-hint mb-3" style="margin-top: 0;">{{ config('demo.enabled') ? __('demo_payment') : 'Projekt demonstracyjny: płatność jest symulowana i nic nie zostanie pobrane.' }}</p>
                                 <form action="{{ route('checkout') }}" method="post" class="rv-stack" style="max-width: 28rem;">
                                     @csrf
                                     <input type="hidden" name="total" value="{{ $total }}">

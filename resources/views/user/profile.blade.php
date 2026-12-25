@@ -64,6 +64,7 @@
                             <a href="{{ route('logout') }}" class="btn btn-secondary">Wyloguj się</a>
                         </div>
 
+                        @unless (config('demo.enabled'))
                         <form method="POST" action="{{ route('user.update_avatar') }}"
                               enctype="multipart/form-data" id="avatarForm">
                             @csrf
@@ -77,6 +78,7 @@
                             </div>
                             @include('layouts.field-error', ['field' => 'avatar'])
                         </form>
+                        @endunless
                     </div>
                 </div>
             </section>
