@@ -54,6 +54,21 @@ class SeoTest extends TestCase
         $this->assertMatchesRegularExpression('#^https?://#', route('sitemap'));
     }
 
+    public function test_shared_links_show_a_picture_that_exists(): void
+    {
+        [$width, $height] = getimagesize(public_path('og-image.jpg'));
+        $this->assertSame([1200, 630], [$width, $height]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('<meta property="og:image" content="'.asset('og-image.jpg').'">', false)
+            ->assertSee('<meta property="og:image:width" content="1200">', false)
+            ->assertSee('property="og:image:alt"', false);
+
+        $this->get('/movie/'.$this->movie()->id)->assertOk()
+            ->assertSee('<meta property="og:image" content="'.asset('storage/img/test.jpg'), false)
+            ->assertDontSee('og:image:width', false);
+    }
+
     public function test_pages_are_served_in_polish(): void
     {
         $this->get('/')->assertOk()->assertSee('<html lang="pl"', false);

@@ -6,6 +6,7 @@
       $pageTitle       - <title> text (required, existing contract)
       $metaDescription - meta description; falls back to the site default
       $ogImage         - absolute or storage-relative social image
+      $ogImageAlt      - what the social image shows, for a page with its own image
       $ogType          - Open Graph type, defaults to "website"
       $canonical       - canonical URL, defaults to the current URL
       $robots          - robots directive, defaults to "index, follow"
@@ -20,7 +21,8 @@
     $rvDescription = $metaDescription
         ?? 'RentalVOD - wypożyczalnia filmów online. Wypożycz filmy w dobrej cenie, oglądaj w jakości premium i zbieraj punkty lojalnościowe.';
     $rvCanonical = $canonical ?? url()->current();
-    $rvImage = $ogImage ?? asset('storage/img/logo.webp');
+    $rvImage = $ogImage ?? asset('og-image.jpg');
+    $rvImageAlt = $ogImageAlt ?? (isset($ogImage) ? $rvTitle : 'Katalog RentalVOD: trzy filmy z narysowanymi okładkami, ceną za dzień i oceną');
     $rvOgType = $ogType ?? 'website';
     $rvRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp
@@ -44,12 +46,19 @@
     <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($rvDescription), 200) }}">
     <meta property="og:url" content="{{ $rvCanonical }}">
     <meta property="og:image" content="{{ $rvImage }}">
+    @empty($ogImage)
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+    @endempty
+    <meta property="og:image:alt" content="{{ $rvImageAlt }}">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $rvTitle }}">
     <meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($rvDescription), 200) }}">
     <meta name="twitter:image" content="{{ $rvImage }}">
+    <meta name="twitter:image:alt" content="{{ $rvImageAlt }}">
 
     <link rel="icon" href="{{ asset('storage/img/logo.webp') }}" type="image/webp">
 

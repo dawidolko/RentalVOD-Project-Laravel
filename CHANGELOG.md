@@ -9,6 +9,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - Demo mode: a one-click sample account, no registration, no card data, and no visitor's text or file is stored.
 - Sign-in is limited to five tries a minute for one account.
 - Film covers and genre tiles drawn in code: every genre has its own colours and figure, every title its own layout. An uploaded picture still wins.
+- Shared links show a picture of the site above a band with the logo, the name and the address, instead of the plain logo.
 - One avatar everywhere: your own picture, or your initials on a colour that comes from your name.
 - `SecurityHeaders`: the content security policy and the other security headers also without the demo's web server.
 
