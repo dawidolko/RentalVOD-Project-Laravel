@@ -596,10 +596,6 @@ hr {
     box-shadow: none;
 }
 
-[data-bs-theme="dark"] .navbar-toggler-icon {
-    filter: invert(1);
-}
-
 /* Header controls: one height, one radius, one border. */
 .rv-hctl {
     display: inline-flex;

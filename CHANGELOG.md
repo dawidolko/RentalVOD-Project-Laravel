@@ -14,6 +14,9 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - With SQLite, search ignores the case of Polish letters, as it does with MySQL.
 - Corrected genres and descriptions of six sample films.
 
+### Fixed
+- The menu button was invisible on a phone with the dark theme.
+
 ### Removed
 - Old log files that had been committed to `storage/logs`.
 
