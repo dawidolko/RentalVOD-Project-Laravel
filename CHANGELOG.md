@@ -16,6 +16,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Fixed
 - The menu button was invisible on a phone with the dark theme.
+- Notices about old syntax in the hoa packages no longer fill the log in production.
 
 ### Removed
 - Old log files that had been committed to `storage/logs`.

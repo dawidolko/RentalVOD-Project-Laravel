@@ -17,6 +17,14 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind('db.connector.sqlite', SqliteConnector::class);
+
+        /*
+         * Laravel turns every error level on, whatever php.ini says, and OPcache reports the old syntax of the
+         * hoa packages straight to the log, past Laravel's own handler. Outside debugging those notices only fill it.
+         */
+        if (! config('app.debug')) {
+            error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+        }
     }
 
     public function boot(): void

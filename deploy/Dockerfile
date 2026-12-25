@@ -1,10 +1,11 @@
 # Dockerfile: the public demo of RentalVOD: nginx on port 3000 and PHP-FPM behind it, as www-data. Built on the
 # server by deploy/release.sh, with the root of the repository as the context. The first stage is the same, line for
 # line, in every Laravel demo of the owner, so the server keeps it once. SQLite, mbstring and the other extensions the
-# app needs are already in the PHP image. What stays out of the image is listed in Dockerfile.dockerignore.
+# app needs are already in the PHP image; OPcache is compiled only when an older image comes without it.
+# What stays out of the image is listed in Dockerfile.dockerignore.
 FROM php:8.4-fpm-alpine AS base
 RUN apk add --no-cache nginx \
-    && docker-php-ext-install opcache \
+    && { php -m | grep -q OPcache || docker-php-ext-install opcache; } \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /var/www/html
 
