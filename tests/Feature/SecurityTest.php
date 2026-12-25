@@ -98,24 +98,39 @@ class SecurityTest extends TestCase
         $this->post(route('friends.declineRequest', $invitation->id))->assertNotFound();
     }
 
-    public function test_the_address_hints_do_not_give_away_the_customer_list(): void
+    public function test_an_invitation_never_tells_who_has_an_account(): void
     {
-        $this->actingAs($this->anna);
-        $this->getJson('/search-users?q=%25')->assertUnprocessable();
-        $this->getJson('/search-users?q=%25%25%25')->assertExactJson([]);
-        $this->getJson('/search-users?q=example')->assertExactJson([]);
-        $this->getJson('/search-users?q=jan.kow')->assertExactJson([]);
-        $this->getJson('/search-users?q=anna.now')->assertExactJson([]);
-        $this->getJson('/search-users?q=piotr')->assertExactJson([['email' => $this->piotr->email]]);
+        $sentence = 'Jeśli ta osoba ma konto, dostanie zaproszenie.';
+        $this->actingAs($this->anna)->from('/profile');
+        Friendship::create(['user_id' => $this->piotr->id, 'friend_id' => $this->anna->id, 'status' => FriendshipStatus::Accepted]);
+        $free = User::where('role_id', 2)->whereNotIn('id', [$this->anna->id, $this->piotr->id])->firstOrFail();
+
+        foreach (['nobody@example.net', $this->admin->email, $this->anna->email, $this->piotr->email, $free->email, $free->email] as $address) {
+            $this->post(route('friends.sendRequest'), ['email' => $address])
+                ->assertRedirect('/profile')->assertSessionHasNoErrors()->assertSessionMissing('error')->assertSessionHas('success', $sentence);
+        }
+
+        $this->assertDatabaseMissing('friendships', ['friend_id' => $this->admin->id]);
+        $this->assertDatabaseMissing('friendships', ['user_id' => $this->anna->id, 'friend_id' => $this->anna->id]);
+        $this->assertSame(1, Friendship::where('friend_id', $free->id)->where('status', FriendshipStatus::Pending)->count());
+        $this->getJson('/search-users?q=piotr')->assertNotFound();
     }
 
-    public function test_the_address_hints_are_limited(): void
+    public function test_a_person_who_has_not_agreed_is_only_the_address_that_was_typed(): void
     {
+        $free = User::where('role_id', 2)->whereNotIn('id', [$this->anna->id, $this->piotr->id])->firstOrFail();
+        $free->forceFill(['first_name' => 'Nieznajoma', 'last_name' => 'Osoba', 'avatar' => 'storage/avatars/private.webp'])->save();
         $this->actingAs($this->anna);
-        foreach (range(1, 30) as $try) {
-            $this->getJson('/search-users?q=piotr')->assertOk();
-        }
-        $this->getJson('/search-users?q=piotr')->assertTooManyRequests();
+        $this->post(route('friends.sendRequest'), ['email' => $free->email]);
+        $this->post(route('friends.sendRequest'), ['email' => 'nobody@example.net']);
+
+        $page = $this->get('/profile')->assertOk()->assertSee($free->email)->assertSee('nobody@example.net')
+            ->assertDontSee('Nieznajoma')->assertDontSee('private.webp');
+        $this->assertSame(2, substr_count($page->getContent(), 'rv-avatar--neutral'), 'both addresses look the same');
+
+        Friendship::where('friend_id', $free->id)->update(['status' => FriendshipStatus::Accepted]);
+        $page = $this->get('/profile')->assertSee('Nieznajoma')->assertSee('private.webp');
+        $this->assertSame(1, substr_count($page->getContent(), 'rv-avatar--neutral'), 'a friend is no longer waiting');
     }
 
     public function test_a_film_plays_only_during_the_customers_own_rental(): void

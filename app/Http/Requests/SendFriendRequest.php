@@ -14,7 +14,7 @@ class SendFriendRequest extends FormRequest
     public function rules()
     {
         return [
-            'email' => 'required|email|exists:users,email',
+            'email' => 'required|string|email|max:255',
         ];
     }
 
@@ -23,7 +23,6 @@ class SendFriendRequest extends FormRequest
         return [
             'email.required' => 'Pole email jest wymagane.',
             'email.email' => 'Pole email musi być prawidłowym adresem email.',
-            'email.exists' => 'Podany email nie istnieje w bazie użytkowników.',
         ];
     }
 }

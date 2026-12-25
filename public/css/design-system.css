@@ -1442,6 +1442,12 @@ legend {
     --size: 5rem;
 }
 
+/* Somebody we only know the address of. */
+.rv-avatar--neutral {
+    background: var(--rv-sunken);
+    color: var(--rv-text-muted);
+}
+
 /* A picture or an avatar with the words that belong to it. */
 .rv-who {
     display: flex;
@@ -2616,39 +2622,7 @@ legend {
     margin-block: var(--rv-space-3);
 }
 
-/* Profile: e-mail autocomplete and the loyalty snackbar */
-#emailList {
-    position: relative;
-    margin-top: var(--rv-space-1);
-    max-height: 14rem;
-    overflow-y: auto;
-    border-radius: var(--rv-radius-md);
-}
-
-#emailList:not(:empty) {
-    border: 1px solid var(--rv-border);
-    background: var(--rv-surface);
-    box-shadow: var(--rv-shadow-md);
-}
-
-.suggestion {
-    padding: var(--rv-space-3);
-    cursor: pointer;
-    color: var(--rv-text);
-    min-height: var(--rv-control-h);
-    border-bottom: 1px solid var(--rv-border-soft);
-}
-
-.suggestion:last-child {
-    border-bottom: none;
-}
-
-.suggestion:hover,
-.suggestion.is-active {
-    background: var(--rv-sunken);
-    color: var(--rv-brand);
-}
-
+/* Profile: the loyalty snackbar */
 #snackbar {
     visibility: hidden;
     opacity: 0;

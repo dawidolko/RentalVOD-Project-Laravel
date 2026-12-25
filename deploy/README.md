@@ -38,7 +38,7 @@ sudo deploy/release.sh origin/main
 `DEMO_MODE=true` turns on `App\Http\Middleware\DemoMode` (settings in `config/demo.php`):
 
 - Registration is off. One button on the login page signs in as a sample customer.
-- Only the writes named in `config/demo.php` pass: signing in and out, the cart, renting, premium quality, friends and recommendations. Opinions, account data, uploads and every change in the admin panel are refused, so no text of a visitor is stored.
+- Only the writes named in `config/demo.php` pass: signing in and out, the cart, renting, premium quality, friends and recommendations. Opinions, account data, uploads and every change in the admin panel are refused, so no text of a visitor is stored. An address typed into the friend form stays in that visitor's session, which ends with the visit.
 - The payment form does not ask for a card.
 - Search engines are kept out until `DEMO_INDEX=true`.
 - `php artisan app:reset-demo` puts the sample data back at any time.

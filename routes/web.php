@@ -62,7 +62,6 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::post('/accept-friend-request/{friendshipId}', [FriendshipController::class, 'acceptRequest'])->name('friends.acceptRequest');
         Route::post('/decline-friend-request/{friendshipId}', [FriendshipController::class, 'declineRequest'])->name('friends.declineRequest');
         Route::delete('/remove-friend/{friendId}', [FriendshipController::class, 'removeFriend'])->name('friends.removeFriend');
-        Route::get('/search-users', [FriendshipController::class, 'searchUsers'])->middleware('throttle:30,1');
         Route::post('/movies/{movie}/recommend', [MovieRecommendationController::class, 'recommendMovie'])->name('movies.recommend');
     });
 

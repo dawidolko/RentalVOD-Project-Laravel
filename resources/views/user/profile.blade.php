@@ -154,34 +154,22 @@
                                 <input type="email" id="email" name="email"
                                        class="form-control @error('email') is-invalid @enderror"
                                        placeholder="Wpisz e-mail znajomego" required
-                                       autocomplete="off"
-                                       role="combobox" aria-expanded="false"
-                                       aria-autocomplete="list" aria-controls="emailList"
-                                       aria-describedby="email-hint @error('email') email-error @enderror">
-                                <span class="rv-field-hint" id="email-hint">
-                                    Po wpisaniu trzech znaków zobaczysz podpowiedzi.
-                                </span>
+                                       autocomplete="off" maxlength="255"
+                                       @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                                 @include('layouts.field-error', ['field' => 'email'])
-
-                                <div id="emailList" role="listbox" aria-label="Podpowiedzi adresów e-mail"></div>
-                                <p class="visually-hidden" id="emailListStatus" aria-live="polite"></p>
                             </div>
 
                             <button type="submit" class="btn custom-btn">Wyślij zaproszenie</button>
                         </form>
 
-                                @if ($pendingRequests->isNotEmpty())
-                                    <h3 class="mt-4">Wysłane zaproszenia</h3>
+                                @if ($sentInvitations->isNotEmpty())
+                                    <h3 class="mt-4">Zaproszenia wysłane podczas tej wizyty</h3>
                                     <ul class="rv-people">
-                                        @foreach ($pendingRequests as $request)
-                                    <li>
-                                        <x-avatar :user="$request->friend" />
-                                        <span class="rv-people__who">
-                                            <strong>{{ $request->friend->fullName() }}</strong>
-                                            <span>{{ $request->friend->email }}</span>
-                                        </span>
-                                                <span class="rv-text-sm rv-text-muted">Czeka na odpowiedź</span>
-                                    </li>
+                                        @foreach ($sentInvitations as $address)
+                                            <li>
+                                                <span class="rv-avatar rv-avatar--md rv-avatar--neutral" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                                                <span class="rv-people__who">{{ $address }}</span>
+                                            </li>
                                         @endforeach
                                     </ul>
                                 @endif
@@ -479,7 +467,6 @@
                 // Server-supplied data for profile.js.
                 window.rvProfileData = {
                     expenses: @json($expensesData),
-                    searchUsersUrl: @json(url('/search-users')),
                     pointsMessage: @json(session('points_message')),
                 };
             </script>

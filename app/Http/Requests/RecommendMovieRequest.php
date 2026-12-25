@@ -14,7 +14,7 @@ class RecommendMovieRequest extends FormRequest
     public function rules()
     {
         return [
-            'friend_id' => 'required|integer|exists:users,id',
+            'friend_id' => 'required|integer',
         ];
     }
 
@@ -22,7 +22,6 @@ class RecommendMovieRequest extends FormRequest
     {
         return [
             'friend_id.required' => 'Pole friend_id jest wymagane.',
-            'friend_id.exists' => 'Podany friend_id nie istnieje w bazie użytkowników.',
         ];
     }
 }

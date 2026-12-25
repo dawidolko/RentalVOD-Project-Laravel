@@ -6,8 +6,6 @@
  *
  * Accessibility notes:
  *  - disclosure buttons keep aria-expanded in sync with their panel
- *  - the e-mail autocomplete is an ARIA combobox: options are reachable with
- *    the arrow keys, chosen with Enter, dismissed with Escape
  *  - chart changes are announced through a live region
  *  - validation errors are rendered as text next to the field, not alerts
  */
@@ -154,145 +152,6 @@
     }
 
     /* ---------------------------------------------------------------
-       Friend e-mail autocomplete (ARIA combobox)
-       --------------------------------------------------------------- */
-
-    function initEmailAutocomplete() {
-        const emailInput = document.getElementById("email");
-        const emailList = document.getElementById("emailList");
-        const status = document.getElementById("emailListStatus");
-
-        if (!emailInput || !emailList || !data.searchUsersUrl) {
-            return;
-        }
-
-        let options = [];
-        let activeIndex = -1;
-        let debounceTimer = null;
-
-        function closeList() {
-            emailList.innerHTML = "";
-            options = [];
-            activeIndex = -1;
-            emailInput.setAttribute("aria-expanded", "false");
-            emailInput.removeAttribute("aria-activedescendant");
-        }
-
-        function setActive(index) {
-            options.forEach(function (option, i) {
-                option.classList.toggle("is-active", i === index);
-                option.setAttribute("aria-selected", i === index ? "true" : "false");
-            });
-
-            activeIndex = index;
-
-            if (index >= 0 && options[index]) {
-                emailInput.setAttribute("aria-activedescendant", options[index].id);
-                options[index].scrollIntoView({ block: "nearest" });
-            } else {
-                emailInput.removeAttribute("aria-activedescendant");
-            }
-        }
-
-        function choose(index) {
-            if (index < 0 || !options[index]) {
-                return;
-            }
-            emailInput.value = options[index].dataset.email;
-            closeList();
-            emailInput.focus();
-        }
-
-        function render(users) {
-            emailList.innerHTML = "";
-            options = [];
-            activeIndex = -1;
-
-            if (!users.length) {
-                emailInput.setAttribute("aria-expanded", "false");
-                if (status) {
-                    status.textContent = "Brak podpowiedzi.";
-                }
-                return;
-            }
-
-            users.forEach(function (user, index) {
-                const option = document.createElement("div");
-                option.className = "suggestion";
-                option.id = "email-option-" + index;
-                option.setAttribute("role", "option");
-                option.setAttribute("aria-selected", "false");
-                option.dataset.email = user.email;
-                option.textContent = user.email;
-
-                option.addEventListener("click", function () {
-                    choose(index);
-                });
-
-                emailList.appendChild(option);
-                options.push(option);
-            });
-
-            emailInput.setAttribute("aria-expanded", "true");
-
-            if (status) {
-                status.textContent =
-                    users.length === 1
-                        ? "1 podpowiedź. Użyj strzałek, aby wybrać."
-                        : users.length +
-                          " podpowiedzi. Użyj strzałek, aby wybrać.";
-            }
-        }
-
-        emailInput.addEventListener("input", function () {
-            const query = emailInput.value;
-
-            window.clearTimeout(debounceTimer);
-
-            if (query.length < 3) {
-                closeList();
-                return;
-            }
-
-            debounceTimer = window.setTimeout(function () {
-                fetch(data.searchUsersUrl + "?q=" + encodeURIComponent(query))
-                    .then(function (response) {
-                        return response.ok ? response.json() : [];
-                    })
-                    .then(render)
-                    .catch(function () {
-                        closeList();
-                    });
-            }, 250);
-        });
-
-        emailInput.addEventListener("keydown", function (event) {
-            if (!options.length) {
-                return;
-            }
-
-            if (event.key === "ArrowDown") {
-                event.preventDefault();
-                setActive((activeIndex + 1) % options.length);
-            } else if (event.key === "ArrowUp") {
-                event.preventDefault();
-                setActive((activeIndex - 1 + options.length) % options.length);
-            } else if (event.key === "Enter" && activeIndex >= 0) {
-                event.preventDefault();
-                choose(activeIndex);
-            } else if (event.key === "Escape") {
-                closeList();
-            }
-        });
-
-        document.addEventListener("click", function (event) {
-            if (!emailInput.contains(event.target) && !emailList.contains(event.target)) {
-                closeList();
-            }
-        });
-    }
-
-    /* ---------------------------------------------------------------
        Weekly expenses chart
        --------------------------------------------------------------- */
 
@@ -416,7 +275,6 @@
     document.addEventListener("DOMContentLoaded", function () {
         initPaymentForms();
         initAvatarForm();
-        initEmailAutocomplete();
         initExpensesChart();
 
         if (data.pointsMessage) {

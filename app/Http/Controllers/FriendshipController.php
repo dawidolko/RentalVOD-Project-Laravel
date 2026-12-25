@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SendFriendRequest;
-use App\Http\Requests\SearchUsersRequest;
 use App\Models\Friendship;
 use App\Models\User;
 use App\Enums\FriendshipStatus;
@@ -11,34 +10,40 @@ use Illuminate\Support\Facades\Auth;
 
 class FriendshipController extends Controller
 {
+    /** Addresses the sender typed during this visit, for the profile. */
+    public const SENT = 'sent_invitations';
+
+    /**
+     * The answer and the list of sent invitations are the same whether the
+     * address belongs to a customer, an administrator, a friend or nobody, so
+     * the form cannot be used to check who has an account.
+     */
     public function sendRequest(SendFriendRequest $request)
     {
-        $friend = User::where('email', $request->email)->first();
-        if ($friend && $friend->id !== Auth::id()) {
-            $existingFriendship = Friendship::where(function ($query) use ($friend) {
-                $query->where('user_id', Auth::id())
-                      ->where('friend_id', $friend->id)
-                      ->whereIn('status', [FriendshipStatus::Pending, FriendshipStatus::Accepted]);
-            })->orWhere(function ($query) use ($friend) {
-                $query->where('user_id', $friend->id)
-                      ->where('friend_id', Auth::id())
-                      ->whereIn('status', [FriendshipStatus::Pending, FriendshipStatus::Accepted]);
-            })->first();
+        $email = $request->validated('email');
+        $friend = User::where('email', $email)->where('role_id', '!=', 1)->whereKeyNot(Auth::id())->first();
 
-            if ($existingFriendship) {
-                return back()->with('error', 'Już wysłałeś zaproszenie do tej osoby lub jest ona już Twoim znajomym.');
-            }
-
+        if ($friend && ! $this->areLinked(Auth::id(), $friend->id)) {
             Friendship::create([
                 'user_id' => Auth::id(),
                 'friend_id' => $friend->id,
                 'status' => FriendshipStatus::Pending
             ]);
-
-            return back()->with('success', 'Wysłano zaproszenie do znajomych.');
         }
 
-        return back()->with('error', 'Nie można wysłać zaproszenia do znajomych.');
+        $request->session()->put(self::SENT, collect($request->session()->get(self::SENT, []))
+            ->push($email)->unique(fn ($sent) => mb_strtolower($sent))->take(-20)->values()->all());
+
+        return back()->with('success', __('invitation_sent'));
+    }
+
+    private function areLinked(int $one, int $other): bool
+    {
+        return Friendship::whereIn('status', [FriendshipStatus::Pending, FriendshipStatus::Accepted])
+            ->where(fn ($query) => $query
+                ->where(fn ($pair) => $pair->where('user_id', $one)->where('friend_id', $other))
+                ->orWhere(fn ($pair) => $pair->where('user_id', $other)->where('friend_id', $one)))
+            ->exists();
     }
 
     public function acceptRequest($friendshipId)
@@ -66,27 +71,6 @@ class FriendshipController extends Controller
     private function invitation($id): Friendship
     {
         return Friendship::where('friend_id', Auth::id())->where('status', FriendshipStatus::Pending)->findOrFail($id);
-    }
-
-    /**
-     * Hints for the friend form: at most five customers whose address starts
-     * with what was typed, so the form does not give away the customer list.
-     */
-    public function searchUsers(SearchUsersRequest $request)
-    {
-        $start = str_replace(['%', '_', '\\'], '', $request->validated('q'));
-        if (mb_strlen($start) < 3) {
-            return response()->json([]);
-        }
-
-        return response()->json(
-            User::where('email', 'LIKE', $start.'%')
-                ->where('role_id', '!=', 1)
-                ->whereKeyNot(Auth::id())
-                ->orderBy('email')
-                ->limit(5)
-                ->get(['email'])
-        );
     }
 
     public function removeFriend($friendId)

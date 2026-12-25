@@ -88,7 +88,7 @@ class HomeController extends Controller
             '# Private and transactional areas carry no search value.',
             ...array_map(fn ($path) => 'Disallow: ' . $path, [
                 '/admin', '/cart', '/checkout', '/profile', '/settings', '/loans',
-                '/auth', '/register', '/search', '/search-users',
+                '/auth', '/register', '/search',
             ]),
             '',
             'Sitemap: ' . route('sitemap'),

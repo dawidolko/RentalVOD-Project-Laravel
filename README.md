@@ -842,7 +842,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     ```
 
 12. **Other Requests:**  
-    `RecommendMovieRequest` (`friend_id` must be an existing user), `SendFriendRequest` (`email` of an existing user), `SearchUsersRequest` (`q`, from 3 to 100 characters), `SetSuperPromoPriceRequest` (`super_promo_price`: numeric, minimum 0) and `UpdateRuleRequest` (`rate` from 0 to 10, `recommendations_count` from 0 to 1000).
+    `RecommendMovieRequest` (`friend_id` must be a number), `SendFriendRequest` (`email`; the answer is the same whether the account exists or not), `SetSuperPromoPriceRequest` (`super_promo_price`: numeric, minimum 0) and `UpdateRuleRequest` (`rate` from 0 to 10, `recommendations_count` from 0 to 1000).
 
 ### Summary
 

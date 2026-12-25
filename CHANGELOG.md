@@ -29,7 +29,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Security
 - Only the person who was invited can accept or decline a friend invitation.
-- The friend search no longer lists every customer's address: it needs three letters, matches the beginning and gives at most five.
+- The friend form no longer suggests addresses and gives one answer to every address, so nobody can check who has an account. The name and the picture show only after the invitation is accepted.
 - A film plays only for the person who rented it, on the days of the rental, and points for premium quality are taken once.
 - Signing out is a POST with a CSRF token.
 - A new password signs out every other device; signing up, changing a password, invitations and the search have limits.

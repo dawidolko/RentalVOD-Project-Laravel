@@ -65,10 +65,12 @@ class UsersController extends Controller
             return $friendship->user_id == $user_id ? $friendship->friend : $friendship->user;
         })->unique('id');
     
-        $pendingRequests = Friendship::with('friend')->where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
+        /* Only what the sender typed: the name and the picture belong to a person who has not agreed yet. */
+        $sentInvitations = collect(session(FriendshipController::SENT, []))
+            ->diffUsing($friends->pluck('email'), fn ($a, $b) => strcasecmp($a, $b))->values();
         $recommendations = Recommendation::with(['movie.category', 'user'])->where('friend_id', $user_id)->get();
     
-        return view('user.profile', compact('loans', 'premiumMovieIds', 'opinionMovieIds', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
+        return view('user.profile', compact('loans', 'premiumMovieIds', 'opinionMovieIds', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'sentInvitations', 'recommendations'));
     }
     
     public function showMovie($movie_id)
