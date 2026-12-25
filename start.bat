@@ -18,8 +18,6 @@ call composer require --dev barryvdh/laravel-ide-helper
 
 call php artisan key:generate
 
-call php artisan storage:link
-
 @REM call php artisan migrate
 
 @REM call php artisan db:seed

@@ -83,7 +83,7 @@
         document
             .querySelectorAll('form[id^="payment-form-"]')
             .forEach(function (form) {
-                const expiryInput = form.querySelector('[name="expiryDate"]');
+                const expiryInput = form.querySelector('input[type="month"]');
                 if (!expiryInput) {
                     return;
                 }
@@ -334,6 +334,7 @@
                         backgroundColor: "rgba(179, 18, 42, 0.55)",
                         borderColor: "rgba(179, 18, 42, 1)",
                         borderWidth: 1,
+                        maxBarThickness: 48,
                     },
                 ],
             },
@@ -365,7 +366,7 @@
             const weekData = weeks[weekIndex] || [];
 
             chart.data.labels = weekData.map(function (day) {
-                return day.date;
+                return day.date.split("-").reverse().join(".");
             });
             chart.data.datasets[0].data = weekData.map(function (day) {
                 return day.amount;

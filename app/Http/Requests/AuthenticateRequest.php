@@ -15,7 +15,7 @@ class AuthenticateRequest extends FormRequest
     {
         return [
             'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', 'string', 'min:8', 'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[@$!%*#?&]/'],
+            'password' => ['required', 'string', 'max:255'],
         ];
     }
 
@@ -27,8 +27,6 @@ class AuthenticateRequest extends FormRequest
             'email.max' => 'Pole email nie może przekraczać 255 znaków.',
             'password.required' => 'Pole hasło jest wymagane.',
             'password.string' => 'Pole hasło musi być ciągiem znaków.',
-            'password.min' => 'Pole hasło musi mieć co najmniej 8 znaków.',
-            'password.regex' => 'Pole hasło musi zawierać co najmniej jedną małą literę, jedną wielką literę, jedną cyfrę i jeden znak specjalny.',
         ];
     }
 }

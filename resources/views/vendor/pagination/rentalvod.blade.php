@@ -25,7 +25,7 @@
             @else
                 <li class="page-item">
                     <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev"
-                       aria-label="Przejdź do poprzedniej strony, strona {{ $paginator->currentPage() - 1 }}">
+                       aria-label="Poprzednia, strona {{ $paginator->currentPage() - 1 }}">
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                         <span class="d-none d-sm-inline ms-1">Poprzednia</span>
                     </a>
@@ -67,7 +67,7 @@
             @if ($paginator->hasMorePages())
                 <li class="page-item">
                     <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next"
-                       aria-label="Przejdź do następnej strony, strona {{ $paginator->currentPage() + 1 }}">
+                       aria-label="Następna, strona {{ $paginator->currentPage() + 1 }}">
                         <span class="d-none d-sm-inline me-1">Następna</span>
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </a>

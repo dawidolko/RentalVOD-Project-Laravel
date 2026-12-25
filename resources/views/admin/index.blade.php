@@ -23,6 +23,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -136,19 +137,17 @@
                             @foreach ($latestLoans as $loan)
                                 <tr>
                                     <th scope="row" data-label="Nr">#{{ $loan->id }}</th>
-                                    <td data-label="Klient">
+                                    <td data-label="Klient" class="rv-row-wide">
                                         @if ($loan->user)
-                                            <a href="{{ route('admin.userOrders', $loan->user->id) }}">
-                                                {{ $loan->user->email }}<span class="visually-hidden"> (zamówienia klienta)</span>
-                                            </a>
+                                            <span class="rv-who"><x-avatar :user="$loan->user" size="sm" /><a href="{{ route('admin.userOrders', $loan->user->id) }}">{{ $loan->user->email }}<span class="visually-hidden"> (zamówienia klienta)</span></a></span>
                                         @else
                                             Konto usunięte
                                         @endif
                                     </td>
-                                    <td data-label="Filmy">{{ $loan->movies->pluck('title')->join(', ') ?: 'Brak filmów' }}</td>
-                                    <td data-label="Okres">
+                                    <td data-label="Filmy" class="rv-row-wide">{{ $loan->movies->pluck('title')->join(', ') ?: 'Brak filmów' }}</td>
+                                    <td data-label="Okres" class="rv-row-wide">
                                         <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">{{ \Carbon\Carbon::parse($loan->start)->format('d.m.Y') }}</time>
-                                        &ndash;
+                                        do
                                         <time datetime="{{ \Carbon\Carbon::parse($loan->end)->toDateString() }}">{{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}</time>
                                     </td>
                                     <td class="rv-num" data-label="Cena">{{ number_format((float) $loan->price, 2, ',', ' ') }} zł</td>

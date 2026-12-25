@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\StatusLoan;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +22,21 @@ class Loan extends Model
         'status',
         'user_id',
     ];
+
+    /** Rentals that run today: the customer may watch the film. */
+    public function scopeCurrent(Builder $query): void
+    {
+        $today = now()->toDateString();
+        $query->where('status', '!=', StatusLoan::ZWROCONE)->where('start', '<=', $today)->where('end', '>=', $today);
+    }
+
+    public function isCurrent(): bool
+    {
+        $today = now()->toDateString();
+
+        return $this->status !== StatusLoan::ZWROCONE
+            && substr((string) $this->start, 0, 10) <= $today && substr((string) $this->end, 0, 10) >= $today;
+    }
 
     public function movies()
     {

@@ -14,7 +14,7 @@ class RecommendMovieRequest extends FormRequest
     public function rules()
     {
         return [
-            'friend_id' => 'required|exists:users,id',
+            'friend_id' => 'required|integer|exists:users,id',
         ];
     }
 

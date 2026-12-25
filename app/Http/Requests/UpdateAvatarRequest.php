@@ -14,7 +14,7 @@ class UpdateAvatarRequest extends FormRequest
     public function rules()
     {
         return [
-            'avatar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'avatar' => 'required|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
     }
 
@@ -23,8 +23,9 @@ class UpdateAvatarRequest extends FormRequest
         return [
             'avatar.required' => 'Musisz wybrać plik.',
             'avatar.image' => 'Plik musi być obrazem.',
-            'avatar.mimes' => 'Dopuszczalne są tylko pliki w formatach: jpeg, png, jpg, gif, svg.',
-            'avatar.max' => 'Maksymalny rozmiar pliku to 2048 kB.'
+            'avatar.mimes' => 'Dozwolone są pliki JPG, PNG i WEBP.',
+            'avatar.max' => 'Plik może mieć najwyżej 2 MB.',
+            'avatar.dimensions' => 'Obraz może mieć najwyżej 4000 na 4000 pikseli.',
         ];
     }
 }

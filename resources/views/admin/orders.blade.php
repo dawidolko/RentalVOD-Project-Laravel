@@ -16,6 +16,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -50,12 +51,11 @@
                         <caption>Wypożyczenia wraz z ceną, użytkownikiem, okresem i statusem.</caption>
                         <thead>
                             <tr>
-                                <th scope="col"><span class="visually-hidden">Kadr</span></th>
-                                <th scope="col">Tytuł filmu</th>
-                                <th scope="col">Cena całkowita</th>
-                                <th scope="col">E-mail użytkownika</th>
-                                <th scope="col">Data rozpoczęcia</th>
-                                <th scope="col">Data zakończenia</th>
+                                <th scope="col">Film</th>
+                                <th scope="col">Klient</th>
+                                <th scope="col">Od</th>
+                                <th scope="col">Do</th>
+                                <th scope="col">Cena</th>
                                 <th scope="col">Status</th>
                             </tr>
                         </thead>
@@ -63,23 +63,24 @@
                             @foreach ($loans as $loan)
                                 @foreach ($loan->movies as $movie)
                                     <tr>
-                                        <td>
-                                            <img src="{{ asset('storage/' . $movie->img_path) }}" class="rv-thumb" alt="" width="80" height="50" loading="lazy">
+                                        <th scope="row" class="rv-row-title">
+                                            <span class="rv-who"><x-cover :movie="$movie" plain class="rv-thumb" />{{ $movie->title }}</span>
+                                        </th>
+                                        <td data-label="Klient" class="rv-row-wide">
+                                            <span class="rv-who"><x-avatar :user="$loan->user" size="sm" />{{ $loan->user->email ?? 'Konto usunięte' }}</span>
                                         </td>
-                                        <th scope="row" style="font-weight: var(--rv-weight-semibold);">{{ $movie->title }}</th>
-                                        <td class="rv-num">{{ number_format((float) $loan->price, 2) }} zł</td>
-                                        <td>{{ $loan->user->email }}</td>
-                                        <td>
+                                        <td data-label="Od" class="rv-num">
                                             <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
                                                 {{ \Carbon\Carbon::parse($loan->start)->format('d.m.Y') }}
                                             </time>
                                         </td>
-                                        <td>
+                                        <td data-label="Do" class="rv-num">
                                             <time datetime="{{ \Carbon\Carbon::parse($loan->end)->toDateString() }}">
                                                 {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
                                             </time>
                                         </td>
-                                        <td><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
+                                        <td class="rv-num" data-label="Cena">{{ \App\Support\Polish::price($loan->price) }}</td>
+                                        <td data-label="Status"><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
                                     </tr>
                                 @endforeach
                             @endforeach
@@ -122,13 +123,14 @@
                         data: prices,
                         backgroundColor: 'rgba(179, 18, 42, 0.65)',
                         borderColor: 'rgba(179, 18, 42, 1)',
-                        borderWidth: 1
+                        borderWidth: 1,
+                        maxBarThickness: 48
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    // Honour the visitor's motion preference.
+                    // No animation for a visitor who asked for less motion.
                     animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches
                         ? false
                         : undefined,

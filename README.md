@@ -173,7 +173,7 @@ The application uses Blade as its templating engine for generating HTML views. B
 
 ### Middleware
 
-In Laravel, middleware is used to perform intermediary tasks during the processing of HTTP requests. In this project, middleware is used to check user permissions—for example, verifying if the user is an administrator (`IsAdmin`), keeping administrators out of the cart (`CheckNotAdmin`) and making sure every user has a loyalty points account (`EnsureUserHasLoyaltyPoints`).
+In Laravel, middleware is used to perform intermediary tasks during the processing of HTTP requests. In this project, middleware is used to check user permissions, for example, verifying if the user is an administrator (`IsAdmin`), keeping administrators out of the cart (`CheckNotAdmin`) and making sure every user has a loyalty points account (`EnsureUserHasLoyaltyPoints`). `SecurityHeaders` adds the content security policy and the other security headers to every answer.
 
 ### Controllers
 
@@ -391,7 +391,6 @@ The application is fully responsive, meaning the interface adapts to different s
         - Installs all dependencies via `composer install`.
         - Requires additional packages such as `stripe/stripe-php`, `bensampo/laravel-enum`, and `hoa/ruler`.
         - Generates the application key using `php artisan key:generate`.
-        - Creates a symbolic link for file storage using `php artisan storage:link`.
         - Migrates the database and seeds initial data using `php artisan migrate:fresh --seed`.
         - Installs the `barryvdh/laravel-ide-helper` package to enhance the development experience.
         - Launches the local development server using `php artisan serve`.
@@ -412,7 +411,6 @@ composer install
 npm install && npm run build
 cp .env.example .env
 php artisan key:generate
-php artisan storage:link
 php artisan migrate --seed
 php artisan serve
 ```
@@ -506,11 +504,13 @@ The e-mail addresses and passwords of these local sample accounts are in the see
 **User Profile:**
 
 -   Logged-in users can access their profile to view and edit their personal information and rental history.
--   Options are available to update personal data and change the password.
+-   Options are available to update personal data and change the password. A new password signs out every other device.
+-   A person without a picture of their own is shown by initials on a colour that comes from the name, the same in the header, the profile, reviews and the admin tables.
 
 **Cart:**
 
 -   Users can add movies to the cart, manage rental dates, and finalize their orders.
+-   One rental lasts at most 14 days and cannot start in the past.
 -   The cart displays a list of movies, the total rental price, and the selected rental dates.
 
 **Reviews:**
@@ -532,6 +532,7 @@ The e-mail addresses and passwords of these local sample accounts are in the see
 
 **Rental History:**
 
+-   A movie plays on the days of the rental, for the person who rented it.
 -   The user can view their rental history, check the status of their orders, and review details of each rental.
 
 ---
@@ -571,10 +572,10 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     - `release_year`: required, integer, from 1800 to 2155.
     - `duration`: required, integer (minutes), from 0 to 500.
     - `rate`: required, numeric, from 0 to 10.
-    - `video_path`: required, string, maximum 255 characters.
+    - `video_path`: required, a YouTube identifier: letters, digits, `-` and `_`.
     - `price_day`: required, numeric, minimum 0.
     - `available`: required, one of the values: "dostępny" (available), "niedostępny" (unavailable).
-    - `img_path`: optional, image file (jpeg, png, jpg, gif), maximum size 2048 kB.  
+    - `img_path`: optional, image file (see the example), maximum size 2048 kB.  
       **Example Code:**
 
     ```php
@@ -582,16 +583,16 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     {
         return [
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:5000',
             'category_id' => 'required|integer|exists:categories,id',
             'director' => 'required|string|max:255',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
-            'video_path' => 'required|string|max:255',
+            'video_path' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
             'price_day' => 'required|numeric|min:0',
             'available' => 'required|in:dostępny,niedostępny',
-            'img_path' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img_path' => 'nullable|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
     }
     ```
@@ -601,7 +602,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
    **Validation Rules:**
 
     - `email`: required, valid email format, maximum 255 characters.
-    - `password`: required, string, minimum 8 characters, must include lowercase and uppercase letters, digits, and a special character.  
+    - `password`: required, string, maximum 255 characters. Only signing up and changing the password check how strong it is.  
       **Example Code:**
 
     ```php
@@ -609,7 +610,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     {
         return [
             'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', 'string', 'min:8', 'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[@$!%*#?&]/'],
+            'password' => ['required', 'string', 'max:255'],
         ];
     }
     ```
@@ -618,8 +619,8 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
    **Description:** Request to change the user's password.  
    **Validation Rules:**
 
-    - `current_password`: required.
-    - `new_password`: required, string, minimum 8 characters, must include lowercase and uppercase letters, digits, and a special character, with confirmation.  
+    - `current_password`: required, string.
+    - `new_password`: required, string, from 8 to 72 characters, different from the current one, must include lowercase and uppercase letters, digits, and a special character, with confirmation.  
       **Error Messages:**
     - `new_password.min`: "The password must be at least 8 characters long."
     - `new_password.confirmed`: "Password confirmation does not match."
@@ -630,8 +631,9 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     public function rules()
     {
         return [
-            'current_password' => 'required',
-            'new_password' => 'required|string|min:8|confirmed|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/',
+            'current_password' => 'required|string',
+            'new_password' => ['required', 'string', 'min:8', 'max:72', 'confirmed', 'different:current_password',
+                'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[@$!%*#?&]/'],
         ];
     }
     ```
@@ -643,7 +645,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     - `first_name`: required, string, maximum 100 characters, letters only.
     - `last_name`: required, string, maximum 100 characters, letters only.
     - `email`: required, valid email format, maximum 255 characters, unique in the `users` table.
-    - `password`: required, confirmation required, minimum 8 characters, must include lowercase and uppercase letters, digits, and a special character.
+    - `password`: required, confirmation required, from 8 to 72 characters, must include lowercase and uppercase letters, digits, and a special character.
     - `address`: required, string, maximum 255 characters.  
       **Error Messages:**
     - `first_name.required`: "First name is required."
@@ -667,14 +669,17 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
             'email' => 'required|email|max:255|unique:users,email',
             'password' => [
                 'required',
+                'string',
                 'confirmed',
                 'min:8',
+                'max:72',
                 'regex:/[a-z]/',
                 'regex:/[A-Z]/',
                 'regex:/[0-9]/',
                 'regex:/[@$!%*#?&]/'
             ],
             'address' => 'required|string|max:255',
+            'referral_code' => 'nullable|string|max:40',
         ];
     }
     ```
@@ -683,7 +688,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
    **Description:** Request to add a new movie review.  
    **Validation Rules:**
 
-    - `content`: required, at least 1 character.
+    - `content`: required, from 1 to 1000 characters.
     - `movie_id`: required, must exist in the `movies` table.  
       **Error Messages:**
     - `content.required`: "The review content is required."
@@ -696,8 +701,8 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     public function rules()
     {
         return [
-            'content' => 'required|min:1',
-            'movie_id' => 'required|exists:movies,id',
+            'content' => 'required|string|min:1|max:1000',
+            'movie_id' => 'required|integer|exists:movies,id',
         ];
     }
     ```
@@ -725,11 +730,11 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
    **Description:** Request to update the user's avatar.  
    **Validation Rules:**
 
-    - `avatar`: required, image file, formats: jpeg, png, jpg, gif, svg, maximum 2048 kB.  
+    - `avatar`: required, image file, formats: jpeg, png, webp, maximum 2048 kB and 4000 by 4000 pixels.  
       **Error Messages:**
     - `avatar.required`: "You must select a file."
     - `avatar.image`: "The file must be an image."
-    - `avatar.mimes`: "Only files in formats jpeg, png, jpg, gif, svg are allowed."
+    - `avatar.mimes`: "Only JPG, PNG and WEBP files are allowed."
     - `avatar.max`: "The maximum file size is 2048 kB."  
       **Example Code:**
 
@@ -737,7 +742,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     public function rules()
     {
         return [
-            'avatar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'avatar' => 'required|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
     }
     ```
@@ -746,8 +751,8 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
    **Description:** Request to update the rental dates in the cart.  
    **Validation Rules:**
 
-    - `start`: required, date.
-    - `end`: required, date, must be the same or later than `start`.  
+    - `start`: required, date, today or later.
+    - `end`: required, date, the same as `start` or later, and at most 14 days in total.  
       **Error Messages:**
     - `start.required`: "Start date is required."
     - `start.date`: "Start date must be a valid date."
@@ -760,8 +765,13 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     public function rules()
     {
         return [
-            'start' => 'required|date',
-            'end' => 'required|date|after_or_equal:start',
+            'start' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'end' => ['required', 'date_format:Y-m-d', 'after_or_equal:start', function ($attribute, $value, $fail) {
+                $start = strtotime((string) $this->string('start'));
+                if ($start && strtotime((string) $value) >= strtotime('+'.self::MAX_DAYS.' days', $start)) {
+                    $fail('Film można wypożyczyć najwyżej na '.self::MAX_DAYS.' dni.');
+                }
+            }],
         ];
     }
     ```
@@ -776,11 +786,11 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     - `release_year`: required, integer, from 1800 to 2155.
     - `duration`: required, integer (minutes), from 0 to 500.
     - `rate`: required, numeric, from 0 to 10.
-    - `video_path`: required, string, maximum 255 characters.
+    - `video_path`: required, a YouTube identifier: letters, digits, `-` and `_`.
     - `price_day`: required, numeric, minimum 0.
     - `available`: required, one of the values: "dostępny" (available), "niedostępny" (unavailable).
     - `category_id`: required, integer, must exist in the `categories` table.
-    - `img_path`: optional, image file (jpeg, png, jpg, gif), maximum size 2048 kB.  
+    - `img_path`: optional, image file (see the example), maximum size 2048 kB.  
       **Example Code:**
 
     ```php
@@ -788,16 +798,16 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     {
         return [
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:5000',
             'director' => 'required|string|max:255',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
-            'video_path' => 'required|string|max:255',
+            'video_path' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
             'price_day' => 'required|numeric|min:0',
             'available' => 'required|in:dostępny,niedostępny',
             'category_id' => 'required|integer|exists:categories,id',
-            'img_path' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img_path' => 'nullable|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
     }
     ```
@@ -832,7 +842,7 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     ```
 
 12. **Other Requests:**  
-    `RecommendMovieRequest` (`friend_id` must be an existing user), `SendFriendRequest` (`email` of an existing user), `SearchUsersRequest` (`q` is required), `SetSuperPromoPriceRequest` (`super_promo_price`: numeric, minimum 0) and `UpdateRuleRequest` (`rate` from 0 to 10, `recommendations_count` from 0 to 1000).
+    `RecommendMovieRequest` (`friend_id` must be an existing user), `SendFriendRequest` (`email` of an existing user), `SearchUsersRequest` (`q`, from 3 to 100 characters), `SetSuperPromoPriceRequest` (`super_promo_price`: numeric, minimum 0) and `UpdateRuleRequest` (`rate` from 0 to 10, `recommendations_count` from 0 to 1000).
 
 ### Summary
 

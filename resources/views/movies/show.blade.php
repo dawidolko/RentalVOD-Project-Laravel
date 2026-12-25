@@ -34,7 +34,7 @@
     if ($movie->opinions->count() > 0) {
         $rvSchema['review'] = $movie->opinions->map(fn ($opinion) => [
             '@type' => 'Review',
-            'author' => ['@type' => 'Person', 'name' => $opinion->user->first_name],
+            'author' => ['@type' => 'Person', 'name' => $opinion->user->first_name ?? 'Konto usunięte'],
             'datePublished' => $opinion->created_at->toDateString(),
             'reviewBody' => $opinion->content,
         ])->values()->all();
@@ -89,23 +89,26 @@
                 {{-- Booking: one ticket with the price, availability and the action. --}}
                 <div class="rv-booking">
                     <div class="rv-booking__top">
-                        <a href="{{ route('movies.index', ['category' => $movie->category->id]) }}" class="rv-film__genre">
-                            {{ $movie->category->species }}
-                        </a>
-                        <h1 id="film-title" class="rv-film__head" style="margin-bottom: var(--rv-space-3);">{{ $movie->title }}</h1>
-                        <span class="rv-status {{ $movie->available === 'dostępny' ? 'rv-status--live' : '' }}">
-                            {{ ucfirst($movie->available) }}
-                        </span>
+                        <h1 id="film-title">{{ $movie->title }}</h1>
+                        <p class="rv-film__meta">
+                            <a href="{{ route('movies.index', ['category' => $movie->category->id]) }}">{{ $movie->category->species }}</a>
+                            <span class="rv-status {{ $movie->available === 'dostępny' ? 'rv-status--live' : '' }}">{{ ucfirst($movie->available) }}</span>
+                        </p>
+                        <dl class="rv-facts">
+                            <div><dt>Reżyser</dt><dd>{{ $movie->director }}</dd></div>
+                            <div><dt>Rok premiery</dt><dd><time datetime="{{ $movie->release_year }}">{{ $movie->release_year }}</time></dd></div>
+                            <div><dt>Czas trwania</dt><dd><time datetime="PT{{ (int) $movie->duration }}M">{{ $movie->duration }} min</time></dd></div>
+                            <div><dt>Ocena</dt><dd><span class="rv-rating"><i class="bi bi-star-fill" aria-hidden="true"></i>{{ $movie->rate }}<span class="visually-hidden"> na 10</span></span></dd></div>
+                        </dl>
                     </div>
 
                     <div class="rv-ticket">
-                        @php $rvMoney = fn ($value) => number_format((float) $value, 2, ',', ' '); @endphp
-                        <p class="rv-price {{ $moviePrice->isPromo() ? 'rv-price--promo' : '' }}" style="margin: 0;">
+                        <p class="rv-price {{ $moviePrice->isPromo() ? 'rv-price--promo' : '' }}">
                             <span class="rv-price__amount">
                                 @if ($moviePrice->isPromo())
-                                    <del>{{ $rvMoney($moviePrice->regular) }} zł<span class="visually-hidden"> (cena przed obniżką)</span></del>
+                                    <del>{{ \App\Support\Polish::price($moviePrice->regular) }}<span class="visually-hidden"> (cena przed obniżką)</span></del>
                                 @endif
-                                {{ $rvMoney($moviePrice->price) }} zł
+                                {{ \App\Support\Polish::price($moviePrice->price) }}
                             </span>
                             <span class="rv-price__unit">za dzień wypożyczenia. Daty ustalisz w koszyku.</span>
                         </p>
@@ -144,31 +147,16 @@
                     </div>
                 </div>
 
-                <div class="rv-stack rv-film__main" style="gap: var(--rv-space-6);">
-                    <div class="rv-still rv-film__still showcase-banner">
-                        <img src="{{ asset('storage/' . $movie->img_path) }}"
-                             alt="Kadr z filmu {{ $movie->title }}"
-                             class="product-img"
-                             width="1280" height="800" fetchpriority="high">
-
-                        <div class="showcase-actions">
-                            <button type="button" class="btn-action magnification" aria-label="Powiększ kadr z filmu {{ $movie->title }}">
-                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
-                            </button>
-                        </div>
+                <div class="rv-stack rv-film__main">
+                    <div class="rv-still rv-film__still">
+                        <x-cover :movie="$movie" eager />
+                        @include('layouts.magnifier', ['movie' => $movie])
                     </div>
 
                     <section aria-labelledby="description-heading">
                         <h2 id="description-heading" class="visually-hidden">Opis</h2>
                         <p class="rv-film__lead product-description">{{ $movie->description }}</p>
                     </section>
-
-                    <dl class="rv-facts">
-                        <div><dt>Reżyser</dt><dd>{{ $movie->director }}</dd></div>
-                        <div><dt>Rok premiery</dt><dd><time datetime="{{ $movie->release_year }}">{{ $movie->release_year }}</time></dd></div>
-                        <div><dt>Czas trwania</dt><dd><time datetime="PT{{ (int) $movie->duration }}M">{{ $movie->duration }} min</time></dd></div>
-                        <div><dt>Ocena</dt><dd><span class="rv-rating"><i class="bi bi-star-fill" aria-hidden="true"></i>{{ $movie->rate }}<span class="visually-hidden"> na 10</span></span></dd></div>
-                    </dl>
                 </div>
 
             </div>
@@ -187,7 +175,8 @@
                     @forelse ($movie->opinions as $opinion)
                         <article class="rv-opinion">
                             <header>
-                                <h3>{{ $opinion->user->first_name }}</h3>
+                                <x-avatar :user="$opinion->user" />
+                                <h3>{{ $opinion->user->first_name ?? 'Konto usunięte' }}</h3>
                                 <time datetime="{{ $opinion->created_at->toIso8601String() }}">
                                     {{ $opinion->created_at->format('d.m.Y') }}
                                 </time>
@@ -205,10 +194,7 @@
         </article>
     </main>
 
-    <div id="imageOverlay" class="image-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Powiększony kadr">
-        <button type="button" class="close-btn" aria-label="Zamknij powiększenie">&times;</button>
-        <img class="overlay-image" src="" alt="Powiększony kadr z filmu">
-    </div>
+    @include('layouts.lightbox')
 
     @include('layouts.footer', ['fixedBottom' => false])
 

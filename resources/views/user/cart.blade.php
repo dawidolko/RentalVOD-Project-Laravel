@@ -19,6 +19,9 @@
                 $loyaltyPoints = $user->loyaltyPoints->points ?? 0;
                 $canRentForFree = $loyaltyPoints >= 50;
                 $cart = session('cart', []);
+                $films = \App\Models\Movie::with('category')->findMany(array_keys($cart))->keyBy('id');
+                $today = now()->toDateString();
+                $lastDay = fn (string $start) => \Carbon\Carbon::parse($start)->addDays(\App\Http\Requests\UpdateCartRequest::MAX_DAYS - 1)->toDateString();
                 $total = 0;
             @endphp
 
@@ -34,6 +37,7 @@
             </header>
 
             @include('layouts.success')
+            @include('layouts.error')
             @include('layouts.errors')
 
             @if (count($cart) > 0)
@@ -42,17 +46,14 @@
 
                     <div class="table-responsive rv-table-stack" tabindex="0">
                         <table class="table table-hover">
-                            <caption>
-                                Filmy dodane do koszyka wraz z okresem wypożyczenia i kosztem całkowitym.
-                            </caption>
+                            <caption>Filmy w koszyku z okresem wypożyczenia i kosztem.</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col"><span class="visually-hidden">Kadr</span></th>
-                                    <th scope="col">Tytuł filmu</th>
+                                    <th scope="col">Film</th>
                                     <th scope="col">Cena za dzień</th>
-                                    <th scope="col">Data rozpoczęcia</th>
-                                    <th scope="col">Data zakończenia</th>
-                                    <th scope="col">Całkowity koszt</th>
+                                    <th scope="col">Od</th>
+                                    <th scope="col">Do</th>
+                                    <th scope="col">Koszt</th>
                                     <th scope="col">Akcje</th>
                                 </tr>
                             </thead>
@@ -65,44 +66,44 @@
                                         $subTotal = $details['price'] * $diff;
                                         $total += $subTotal;
                                     @endphp
-                                    <tr>
-                                        <td>
-                                            <img src="{{ asset($details['image']) }}" class="rv-thumb"
-                                                 alt="" width="80" height="50">
-                                        </td>
-                                        <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
-                                            {{ $details['name'] }}
+                                    <tr data-price="{{ $details['price'] }}">
+                                        <th scope="row" class="rv-row-title">
+                                            <span class="rv-who">
+                                                <x-cover :movie="$films[$id]" plain class="rv-thumb" />
+                                                <a href="{{ route('movies.show', ['id' => $id]) }}">{{ $details['name'] }}</a>
+                                            </span>
                                         </th>
-                                        <td class="price-per-day rv-num" data-label="Cena za dzień">{{ number_format((float) $details['price'], 2, '.', '') }} zł</td>
+                                        <td class="rv-num rv-row-wide" data-label="Cena za dzień">{{ \App\Support\Polish::price($details['price']) }}</td>
                                         <td data-label="Od">
                                             <label for="start-{{ $id }}" class="visually-hidden">
                                                 Data rozpoczęcia wypożyczenia filmu {{ $details['name'] }}
                                             </label>
                                             <input type="date" id="start-{{ $id }}" form="update-form-{{ $id }}"
-                                                   name="start" class="date-input form-control"
-                                                   value="{{ $details['start'] ?? '' }}">
+                                                   name="start" class="date-input form-control" required
+                                                   min="{{ $today }}" value="{{ $details['start'] ?? $today }}">
                                         </td>
                                         <td data-label="Do">
                                             <label for="end-{{ $id }}" class="visually-hidden">
                                                 Data zakończenia wypożyczenia filmu {{ $details['name'] }}
                                             </label>
                                             <input type="date" id="end-{{ $id }}" form="update-form-{{ $id }}"
-                                                   name="end" class="date-input form-control"
-                                                   value="{{ $details['end'] ?? '' }}">
+                                                   name="end" class="date-input form-control" required
+                                                   min="{{ $details['start'] ?? $today }}" max="{{ $lastDay($details['start'] ?? $today) }}"
+                                                   value="{{ $details['end'] ?? $today }}">
                                         </td>
-                                        <td class="total-cost rv-num" data-label="Koszt">{{ number_format($subTotal, 2) }} zł</td>
-                                        <td data-label="Akcje">
+                                        <td class="total-cost rv-num" data-label="Koszt">{{ \App\Support\Polish::price($subTotal) }}</td>
+                                        <td class="rv-row-actions">
                                             <div class="rv-cluster">
                                                 <form id="update-form-{{ $id }}"
                                                       action="{{ route('cart.update', ['movie_id' => $id]) }}" method="POST">
                                                     @csrf
                                                     <button type="submit" class="btn btn-secondary">
-                                                        Przelicz<span class="visually-hidden"> daty filmu {{ $details['name'] }}</span>
+                                                        Zapisz daty<span class="visually-hidden"> filmu {{ $details['name'] }}</span>
                                                     </button>
                                                 </form>
                                                 <form method="POST" action="{{ route('cart.remove', $id) }}">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-danger">
+                                                    <button type="submit" class="btn btn-secondary">
                                                         Usuń<span class="visually-hidden"> film {{ $details['name'] }} z koszyka</span>
                                                     </button>
                                                 </form>
@@ -114,14 +115,18 @@
                         </table>
                     </div>
 
-                    <p class="rv-field-hint">Zmień daty i wybierz „Przelicz”, aby zapisać okres wypożyczenia przed płatnością.</p>
+                    <p class="rv-field-hint">Film wypożyczysz najwyżej na {{ \App\Http\Requests\UpdateCartRequest::MAX_DAYS }} dni. Po zmianie dat wybierz „Zapisz daty”.</p>
                 </section>
 
                 <section class="rv-section rv-section--tight card" aria-labelledby="checkout-heading">
                     <div class="card-body rv-stack">
-                    <div class="rv-section-title" style="margin: 0;">
-                        <h2 id="checkout-heading" style="margin: 0;">Podsumowanie</h2>
-                        <p class="rv-price" style="margin: 0;"><strong id="total-display" class="rv-price__amount" aria-live="polite">Razem: {{ number_format($total, 2) }} zł</strong></p>
+                    <div class="rv-checkout">
+                        <h2 id="checkout-heading">Razem <strong id="total-display" class="rv-num" aria-live="polite">{{ \App\Support\Polish::price($total) }}</strong></h2>
+                        @unless ($canRentForFree)
+                            <button id="checkout-button" type="button" class="btn custom-btn" aria-expanded="false" aria-controls="payment-section">
+                                Przejdź do płatności
+                            </button>
+                        @endunless
                     </div>
 
                     @if ($canRentForFree)
@@ -135,22 +140,18 @@
                             <button type="submit" class="btn custom-btn">Wypożycz za punkty</button>
                         </form>
                     @else
-                        <button id="checkout-button" type="button" class="btn custom-btn">
-                            Przejdź do płatności
-                        </button>
-
-                        <div class="payment-section" id="payment-section" style="display: none;">
+                        <div id="payment-section" hidden>
                             <div>
                                 <h3>{{ config('demo.enabled') ? 'Płatność' : 'Dane karty' }}</h3>
-                                <p class="rv-field-hint mb-3" style="margin-top: 0;">{{ config('demo.enabled') ? __('demo_payment') : 'Projekt demonstracyjny: płatność jest symulowana i nic nie zostanie pobrane.' }}</p>
+                                <p class="rv-field-hint mb-3" style="margin-top: 0;">{{ config('demo.enabled') ? __('demo_payment') : 'Projekt demonstracyjny: płatność jest symulowana, numer karty nie opuszcza przeglądarki i nic nie zostanie pobrane.' }}</p>
                                 <form action="{{ route('checkout') }}" method="post" class="rv-stack" style="max-width: 28rem;">
                                     @csrf
-                                    <input type="hidden" name="total" value="{{ $total }}">
+                                    <input type="hidden" name="payment" value="card">
 
                                     @unless (config('demo.enabled'))
                                     <div>
                                         <label for="cardNumber" class="form-label">Numer karty</label>
-                                        <input type="text" id="cardNumber" name="cardNumber" required
+                                        <input type="text" id="cardNumber" required
                                                pattern="\d{16}" inputmode="numeric" autocomplete="cc-number"
                                                class="form-control" aria-describedby="cardNumber-hint">
                                         <span class="rv-field-hint" id="cardNumber-hint">16 cyfr, bez spacji.</span>
@@ -158,7 +159,7 @@
 
                                     <div>
                                         <label for="cvv" class="form-label">Kod CVV</label>
-                                        <input type="text" id="cvv" name="cvv" required
+                                        <input type="text" id="cvv" required
                                                pattern="\d{3}" inputmode="numeric" autocomplete="cc-csc"
                                                class="form-control" aria-describedby="cvv-hint">
                                         <span class="rv-field-hint" id="cvv-hint">3 cyfry z tyłu karty.</span>
@@ -166,12 +167,12 @@
 
                                     <div>
                                         <label for="expiryDate" class="form-label">Data ważności</label>
-                                        <input type="month" id="expiryDate" name="expiryDate" required
+                                        <input type="month" id="expiryDate" required
                                                autocomplete="cc-exp" class="form-control">
                                     </div>
                                     @endunless
 
-                                    <button type="submit" class="btn custom-btn">Zapłać {{ number_format($total, 2) }} zł</button>
+                                    <button type="submit" class="btn custom-btn">Zapłać {{ \App\Support\Polish::price($total) }}</button>
                                 </form>
                             </div>
                         </div>

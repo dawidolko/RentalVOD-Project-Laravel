@@ -27,9 +27,8 @@
         <div class="unique-slider-container">
             @foreach ($categories as $category)
                 <a href="{{ route('movies.index', ['category' => $category->id]) }}" class="unique-frame">
-                    {{-- The name is text in the overlay, so the image is decorative. --}}
-                    <img src="{{ asset('storage/img/categories/' . $category->species . '.webp') }}" alt="" loading="lazy" decoding="async" width="208" height="130">
-                    <span class="unique-overlay">{{ $category->species }}</span>
+                    <x-cover :title="$category->species" :genre="$category->species" />
+                    <span class="visually-hidden">{{ $category->species }}</span>
                 </a>
             @endforeach
         </div>

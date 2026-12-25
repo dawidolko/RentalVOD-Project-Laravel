@@ -64,10 +64,6 @@ done
 echo "🗄️  Running migrations..."
 php artisan migrate --force --no-interaction
 
-# Utworzenie storage link
-echo "🔗 Creating the storage link..."
-php artisan storage:link --force
-
 # Check whether seeders need to run
 USER_COUNT=$(php artisan tinker --execute="echo \\App\\Models\\User::count();" 2>/dev/null | tail -1 | tr -d '=>' || echo "0")
 if [ "$USER_COUNT" = "0" ] || [ -z "$USER_COUNT" ]; then

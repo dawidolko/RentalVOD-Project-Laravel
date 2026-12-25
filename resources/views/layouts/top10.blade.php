@@ -1,5 +1,5 @@
 {{--
-    TOP 10 most rented films: a ranked row of stills. The numbers are the
+    TOP 10 most rented films: a ranked row of covers. The numbers are the
     real ranking, so they carry meaning rather than decoration.
 --}}
 <section class="rv-section" id="topMoviesSlider" aria-labelledby="top10-heading">
@@ -20,9 +20,7 @@
             @foreach ($topMovies as $index => $movie)
                 <li class="rv-rank">
                     <a href="{{ route('movies.show', ['id' => $movie->id]) }}">
-                        <span class="rv-rank__still">
-                            <img src="{{ asset('storage/' . $movie->img_path) }}" alt="" loading="lazy" decoding="async" width="640" height="400">
-                        </span>
+                        <span class="rv-rank__still"><x-cover :movie="$movie" /></span>
                         <span class="rv-rank__num" aria-hidden="true">{{ $index + 1 }}</span>
                         <span>
                             <span class="visually-hidden">Miejsce {{ $index + 1 }}: </span>

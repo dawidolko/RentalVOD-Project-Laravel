@@ -26,15 +26,14 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
     Route::get('/movies', [MoviesController::class, 'index'])->name('movies.index');
     Route::get('/movie/{id}', [MoviesController::class, 'show'])->name('movies.show');
 
-    /* One logout address: the older /auth/logout link now points to /logout. */
-    Route::permanentRedirect('/auth/logout', '/logout');
-
     Route::controller(AuthController::class)->group(function () {
         Route::get('/auth/login', 'login')->name('login');
         Route::post('/auth/login', 'authenticate')->middleware('throttle:login')->name('login.authenticate');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
-        Route::post('/register', [AuthController::class, 'register']);
-        Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
+        /* Both addresses take only a POST with the CSRF token, so no link or picture elsewhere can sign anybody out. */
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
     });
 
     Route::post('/demo/login', [DemoController::class, 'login'])->name('demo.login');
@@ -43,7 +42,7 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::get('/profile', [UsersController::class, 'showProfile'])->name('user.profile');
         Route::get('/settings', [UsersController::class, 'showSettings'])->name('settings');
         Route::put('/user/update', [UsersController::class, 'update'])->name('user.update');
-        Route::put('/user/change-password', [UsersController::class, 'changePassword'])->name('user.change_password');
+        Route::put('/user/change-password', [UsersController::class, 'changePassword'])->middleware('throttle:6,1')->name('user.change_password');
         Route::put('/user/update-avatar', [UsersController::class, 'updateAvatar'])->name('user.update_avatar');
         Route::get('/movies/image/{id}', [MoviesController::class, 'image'])->name('movies.image');
         Route::post('/opinions', [OpinionController::class, 'store'])->name('opinions.store');
@@ -59,11 +58,11 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
             Route::get('cart', [UsersController::class, 'showCart'])->name('cart.show');
         });
 
-        Route::post('/send-friend-request', [FriendshipController::class, 'sendRequest'])->name('friends.sendRequest');
+        Route::post('/send-friend-request', [FriendshipController::class, 'sendRequest'])->middleware('throttle:20,1')->name('friends.sendRequest');
         Route::post('/accept-friend-request/{friendshipId}', [FriendshipController::class, 'acceptRequest'])->name('friends.acceptRequest');
         Route::post('/decline-friend-request/{friendshipId}', [FriendshipController::class, 'declineRequest'])->name('friends.declineRequest');
         Route::delete('/remove-friend/{friendId}', [FriendshipController::class, 'removeFriend'])->name('friends.removeFriend');
-        Route::get('/search-users', [FriendshipController::class, 'searchUsers']);
+        Route::get('/search-users', [FriendshipController::class, 'searchUsers'])->middleware('throttle:30,1');
         Route::post('/movies/{movie}/recommend', [MovieRecommendationController::class, 'recommendMovie'])->name('movies.recommend');
     });
 

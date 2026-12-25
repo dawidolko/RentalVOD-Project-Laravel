@@ -30,7 +30,7 @@ class AdminPagesTest extends TestCase
 
     private function user(string $role, array $overrides = []): User
     {
-        return User::create(array_merge([
+        return User::forceCreate(array_merge([
             'first_name' => 'Ola',
             'last_name' => 'Testowa',
             'email' => uniqid('u').'@example.com',
@@ -235,10 +235,5 @@ class AdminPagesTest extends TestCase
         $names = collect(Route::getRoutes()->getRoutes())->map(fn ($r) => $r->getName())->filter();
 
         $this->assertSame([], $names->duplicates()->values()->all());
-    }
-
-    public function test_old_auth_logout_address_redirects_to_logout(): void
-    {
-        $this->get('/auth/logout')->assertStatus(301)->assertRedirect('/logout');
     }
 }

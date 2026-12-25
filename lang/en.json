@@ -1,4 +1,7 @@
 {
+    "account_sign_in": "Sign in",
+    "account_sign_out": "Sign out",
+    "account_menu": "account menu",
     "demo_notice": "This is a demo. All data is made up and resets every night. Do not enter real data.",
     "demo_refused": "This action is switched off in the demo.",
     "demo_login_text": "The demo has no sign-up. Enter with one click as a sample customer.",

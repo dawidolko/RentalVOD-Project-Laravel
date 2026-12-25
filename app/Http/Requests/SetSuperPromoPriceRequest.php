@@ -14,7 +14,7 @@ class SetSuperPromoPriceRequest extends FormRequest
     public function rules()
     {
         return [
-            'super_promo_price' => 'required|numeric|min:0',
+            'super_promo_price' => 'required|decimal:0,2|min:0|max:1000',
         ];
     }
 
@@ -22,7 +22,7 @@ class SetSuperPromoPriceRequest extends FormRequest
     {
         return [
             'super_promo_price.required' => 'Pole super_promo_price jest wymagane.',
-            'super_promo_price.numeric' => 'Pole super_promo_price musi być liczbą.',
+            'super_promo_price.decimal' => 'Pole super_promo_price musi być liczbą.',
             'super_promo_price.min' => 'Pole super_promo_price musi być co najmniej 0.',
         ];
     }

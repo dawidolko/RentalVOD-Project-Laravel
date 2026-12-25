@@ -178,10 +178,7 @@
         </section>
     </main>
 
-    <div id="imageOverlay" class="image-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Powiększony kadr">
-        <button type="button" class="close-btn" aria-label="Zamknij powiększenie">&times;</button>
-        <img class="overlay-image" src="" alt="Powiększony kadr z filmu">
-    </div>
+    @include('layouts.lightbox')
 
     @include('layouts.footer', ['fixedBottom' => false])
 

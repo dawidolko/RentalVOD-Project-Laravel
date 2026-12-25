@@ -89,3 +89,12 @@ function togglePromoSlider(movieId, trigger) {
         }
     }
 }
+
+/* The question stands in data-confirm as text, so a name with a quote in it
+   stays a name and never becomes part of a script. */
+document.addEventListener("submit", function (event) {
+    const question = event.target.dataset.confirm;
+    if (question && !window.confirm(question)) {
+        event.preventDefault();
+    }
+});

@@ -14,8 +14,8 @@ class StoreOpinionRequest extends FormRequest
     public function rules()
     {
         return [
-            'content' => 'required|min:1',
-            'movie_id' => 'required|exists:movies,id',
+            'content' => 'required|string|min:1|max:1000',
+            'movie_id' => 'required|integer|exists:movies,id',
         ];
     }
 
@@ -24,6 +24,7 @@ class StoreOpinionRequest extends FormRequest
         return [
             'content.required' => 'Treść opinii jest wymagana.',
             'content.min' => 'Treść opinii musi mieć co najmniej 1 znak.',
+            'content.max' => 'Treść opinii może mieć najwyżej 1000 znaków.',
             'movie_id.required' => 'ID filmu jest wymagane.',
             'movie_id.exists' => 'Podany film nie istnieje.',
         ];

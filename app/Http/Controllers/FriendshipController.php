@@ -43,7 +43,7 @@ class FriendshipController extends Controller
 
     public function acceptRequest($friendshipId)
     {
-        $friendship = Friendship::findOrFail($friendshipId);
+        $friendship = $this->invitation($friendshipId);
         $friendship->status = FriendshipStatus::Accepted;
         $friendship->save();
 
@@ -57,17 +57,36 @@ class FriendshipController extends Controller
 
     public function declineRequest($friendshipId)
     {
-        $friendship = Friendship::findOrFail($friendshipId);
-        $friendship->delete();
+        $this->invitation($friendshipId)->delete();
 
         return back()->with('success', 'Odrzucono zaproszenie do znajomych.');
     }
 
+    /** An open invitation sent to the signed-in person; anybody else's does not exist for them. */
+    private function invitation($id): Friendship
+    {
+        return Friendship::where('friend_id', Auth::id())->where('status', FriendshipStatus::Pending)->findOrFail($id);
+    }
+
+    /**
+     * Hints for the friend form: at most five customers whose address starts
+     * with what was typed, so the form does not give away the customer list.
+     */
     public function searchUsers(SearchUsersRequest $request)
     {
-        $query = $request->get('q');
-        $users = User::where('email', 'LIKE', "%{$query}%")->get(['id', 'email']);
-        return response()->json($users);
+        $start = str_replace(['%', '_', '\\'], '', $request->validated('q'));
+        if (mb_strlen($start) < 3) {
+            return response()->json([]);
+        }
+
+        return response()->json(
+            User::where('email', 'LIKE', $start.'%')
+                ->where('role_id', '!=', 1)
+                ->whereKeyNot(Auth::id())
+                ->orderBy('email')
+                ->limit(5)
+                ->get(['email'])
+        );
     }
 
     public function removeFriend($friendId)

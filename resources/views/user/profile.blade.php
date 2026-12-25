@@ -23,17 +23,13 @@
             {{-- Loyalty point notifications are pushed here by profile.js. --}}
             <div id="snackbar" role="status" aria-live="polite"></div>
 
-            <h1 class="visually-hidden">Profil użytkownika {{ $rvUser->first_name }} {{ $rvUser->last_name }}</h1>
-
             {{-- Account summary --}}
-            <section class="card mb-5" aria-labelledby="account-heading">
+            <section class="card" aria-labelledby="account-heading">
                 <div class="card-body">
                     <div class="rv-account">
-                        <img src="{{ url($rvUser->avatar ?: 'storage/img/user.png') }}"
-                             class="rv-account__avatar" width="88" height="88"
-                             alt="Awatar użytkownika {{ $rvUser->first_name }} {{ $rvUser->last_name }}">
+                        <x-avatar :user="$rvUser" size="lg" />
                         <div>
-                            <h2 id="account-heading">{{ $rvUser->first_name }} {{ $rvUser->last_name }}</h2>
+                            <h1 id="account-heading">{{ $rvUser->fullName() }}</h1>
                             <p>{{ $rvUser->email }}</p>
                         </div>
                     </div>
@@ -46,7 +42,7 @@
                         @if ($rvUser->role_id != 1)
                             <div>
                                 <dt>Punkty lojalnościowe</dt>
-                                <dd class="rv-stats__big">{{ $rvUser->loyaltyPoints->points ?? 0 }} <span class="rv-text-sm rv-text-muted" style="font-family: var(--rv-font-sans); font-weight: 500;">z 50 na darmowy film</span></dd>
+                                <dd class="rv-stats__big">{{ $rvUser->loyaltyPoints->points ?? 0 }} <span class="rv-stats__note">z 50 na darmowy film</span></dd>
                             </div>
                             <div>
                                 <dt>Kod polecający</dt>
@@ -55,13 +51,16 @@
                         @endif
                     </dl>
 
-                    <div class="rv-form-row mt-4" style="align-items: end;">
-                        <div class="rv-cluster" style="align-self: end;">
+                    <div class="rv-account__actions">
+                        <div class="rv-cluster">
                             <a href="{{ route('settings') }}" class="btn custom-btn">Edytuj dane</a>
                             @if ($rvUser->role_id != 1)
                                 <a href="{{ route('cart.show') }}" class="btn btn-secondary">Koszyk</a>
                             @endif
-                            <a href="{{ route('logout') }}" class="btn btn-secondary">Wyloguj się</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="btn btn-secondary">{{ __('account_sign_out') }}</button>
+                            </form>
                         </div>
 
                         @unless (config('demo.enabled'))
@@ -71,7 +70,7 @@
                             @method('PUT')
                             <label for="avatar" class="form-label">Zmień awatar</label>
                             <div class="rv-cluster" style="flex-wrap: nowrap; align-items: start;">
-                                <input id="avatar" name="avatar" type="file" accept="image/*"
+                                <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"
                                        class="form-control @error('avatar') is-invalid @enderror" required
                                        @error('avatar') aria-invalid="true" aria-describedby="avatar-error" @enderror>
                                 <button type="submit" class="btn btn-secondary">Wyślij</button>
@@ -85,14 +84,72 @@
 
             @if ($rvUser->role_id != 1)
                 {{-- Friends --}}
-                <section class="card mb-5" aria-labelledby="add-friend-heading">
-                    <div class="card-body">
-                        <h2 id="add-friend-heading">Dodaj znajomego</h2>
-                        <p class="rv-text-muted">Znajomym możesz polecać obejrzane filmy.</p>
+                <section class="rv-section" aria-labelledby="friends-heading">
+                    <div class="rv-section-title">
+                        <div>
+                            <h2 id="friends-heading">Znajomi</h2>
+                            <p>Znajomym możesz polecać obejrzane filmy.</p>
+                        </div>
+                    </div>
 
-                        <form method="POST" action="{{ route('friends.sendRequest') }}" class="rv-form-row">
+                    <div class="rv-grid-2">
+                        <div class="card">
+                            <div class="card-body">
+                                @if ($friendRequests->isNotEmpty())
+                                    <h3>Zaproszenia do Ciebie</h3>
+                                    <ul class="rv-people">
+                                        @foreach ($friendRequests as $request)
+                                    <li>
+                                        <x-avatar :user="$request->user" />
+                                        <span class="rv-people__who">
+                                            <strong>{{ $request->user->fullName() }}</strong>
+                                            <span>{{ $request->user->email }}</span>
+                                        </span>
+                                                <div class="rv-cluster">
+                                                    <form action="{{ route('friends.acceptRequest', $request->id) }}" method="POST">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-primary btn-sm">Akceptuj<span class="visually-hidden"> zaproszenie od {{ $request->user->email }}</span></button>
+                                                    </form>
+                                                    <form action="{{ route('friends.declineRequest', $request->id) }}" method="POST">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-secondary btn-sm">Odrzuć<span class="visually-hidden"> zaproszenie od {{ $request->user->email }}</span></button>
+                                                    </form>
+                                                </div>
+                                    </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+
+                                <h3>Twoi znajomi</h3>
+                                @if ($friends->isEmpty())
+                                    <p class="rv-text-muted">Nie masz jeszcze znajomych. Wyślij pierwsze zaproszenie.</p>
+                                @else
+                                    <ul class="rv-people">
+                                        @foreach ($friends as $friend)
+                                    <li>
+                                        <x-avatar :user="$friend" />
+                                        <span class="rv-people__who">
+                                            <strong>{{ $friend->fullName() }}</strong>
+                                            <span>{{ $friend->email }}</span>
+                                        </span>
+                                                <form action="{{ route('friends.removeFriend', $friend->id) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-secondary btn-sm">Usuń<span class="visually-hidden"> znajomego {{ $friend->email }}</span></button>
+                                                </form>
+                                    </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h3>Dodaj znajomego</h3>
+                        <form method="POST" action="{{ route('friends.sendRequest') }}" class="rv-stack">
                             @csrf
-                            <div style="grid-column: span 2; min-width: 0;">
+                            <div>
                                 <label for="email" class="form-label">E-mail znajomego</label>
                                 <input type="email" id="email" name="email"
                                        class="form-control @error('email') is-invalid @enderror"
@@ -110,165 +167,65 @@
                                 <p class="visually-hidden" id="emailListStatus" aria-live="polite"></p>
                             </div>
 
-                            <div class="rv-form-row__action">
-                                <button type="submit" class="btn custom-btn">Wyślij zaproszenie</button>
-                            </div>
+                            <button type="submit" class="btn custom-btn">Wyślij zaproszenie</button>
                         </form>
+
+                                @if ($pendingRequests->isNotEmpty())
+                                    <h3 class="mt-4">Wysłane zaproszenia</h3>
+                                    <ul class="rv-people">
+                                        @foreach ($pendingRequests as $request)
+                                    <li>
+                                        <x-avatar :user="$request->friend" />
+                                        <span class="rv-people__who">
+                                            <strong>{{ $request->friend->fullName() }}</strong>
+                                            <span>{{ $request->friend->email }}</span>
+                                        </span>
+                                                <span class="rv-text-sm rv-text-muted">Czeka na odpowiedź</span>
+                                    </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                <div class="row g-4 mb-5">
-                    <div class="col-lg-4">
-                        <section class="card h-100" aria-labelledby="requests-heading">
-                            <div class="card-body">
-                                <h2 id="requests-heading" style="font-size: var(--rv-text-xl);">Zaproszenia do znajomych</h2>
-
-                                @if ($friendRequests->isEmpty())
-                                    <p class="rv-text-muted">Brak zaproszeń do znajomych.</p>
-                                @else
-                                    <div class="table-responsive" tabindex="0">
-                                        <table class="table">
-                                            <caption>Otrzymane zaproszenia oczekujące na Twoją decyzję.</caption>
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">E-mail</th>
-                                                    <th scope="col">Akcje</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @foreach ($friendRequests as $request)
-                                                    <tr>
-                                                        <th scope="row" style="font-weight: var(--rv-weight-normal);">
-                                                            {{ $request->user->email }}
-                                                        </th>
-                                                        <td>
-                                                            <div class="rv-cluster">
-                                                                <form action="{{ route('friends.acceptRequest', $request->id) }}" method="POST">
-                                                                    @csrf
-                                                                    <button type="submit" class="btn btn-success btn-sm">
-                                                                        Akceptuj<span class="visually-hidden"> zaproszenie od {{ $request->user->email }}</span>
-                                                                    </button>
-                                                                </form>
-                                                                <form action="{{ route('friends.declineRequest', $request->id) }}" method="POST">
-                                                                    @csrf
-                                                                    <button type="submit" class="btn btn-danger btn-sm">
-                                                                        Odrzuć<span class="visually-hidden"> zaproszenie od {{ $request->user->email }}</span>
-                                                                    </button>
-                                                                </form>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @endif
-                            </div>
-                        </section>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <section class="card h-100" aria-labelledby="pending-heading">
-                            <div class="card-body">
-                                <h2 id="pending-heading" style="font-size: var(--rv-text-xl);">Oczekujące zaproszenia</h2>
-
-                                @if ($pendingRequests->isEmpty())
-                                    <p class="rv-text-muted">Brak oczekujących zaproszeń.</p>
-                                @else
-                                    <div class="table-responsive" tabindex="0">
-                                        <table class="table">
-                                            <caption>Zaproszenia wysłane przez Ciebie.</caption>
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">E-mail</th>
-                                                    <th scope="col">Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @foreach ($pendingRequests as $request)
-                                                    <tr>
-                                                        <th scope="row" style="font-weight: var(--rv-weight-normal);">
-                                                            {{ $request->friend->email }}
-                                                        </th>
-                                                        <td>Oczekuje na akceptację</td>
-                                                    </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @endif
-                            </div>
-                        </section>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <section class="card h-100" aria-labelledby="friends-heading">
-                            <div class="card-body">
-                                <h2 id="friends-heading" style="font-size: var(--rv-text-xl);">Twoi znajomi</h2>
-
-                                @if ($friends->isEmpty())
-                                    <p class="rv-text-muted">Nie masz jeszcze znajomych.</p>
-                                @else
-                                    <div class="table-responsive" tabindex="0">
-                                        <table class="table">
-                                            <caption>Lista Twoich znajomych.</caption>
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">E-mail</th>
-                                                    <th scope="col">Akcje</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @foreach ($friends as $friend)
-                                                    <tr>
-                                                        <th scope="row" style="font-weight: var(--rv-weight-normal);">
-                                                            {{ $friend->email }}
-                                                        </th>
-                                                        <td>
-                                                            <form action="{{ route('friends.removeFriend', $friend->id) }}" method="POST">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="submit" class="btn btn-danger btn-sm">
-                                                                    Usuń<span class="visually-hidden"> znajomego {{ $friend->email }}</span>
-                                                                </button>
-                                                            </form>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @endif
-                            </div>
-                        </section>
-                    </div>
-                </div>
-
                 {{-- Expenses chart --}}
-                <section class="card mb-5" aria-labelledby="expenses-heading">
-                    <div class="card-body">
-                        <div class="rv-section-title" style="margin-bottom: 0;">
-                            <h2 id="expenses-heading">Wydatki w tygodniu</h2>
+                <section class="rv-section" aria-labelledby="expenses-heading">
+                        <div class="rv-section-title">
+                            <div>
+                                <h2 id="expenses-heading">Wydatki</h2>
+                                <p>Wypożyczenia z ostatnich 30 dni, według dnia rozpoczęcia.</p>
+                            </div>
+                            @if ($expensesData->count() > 7)
                             <div class="rv-cluster">
                                 <button id="prevWeek" type="button" class="btn btn-secondary"><i class="bi bi-chevron-left" aria-hidden="true"></i>Poprzedni</button>
                                 <button id="nextWeek" type="button" class="btn btn-secondary">Następny<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                             </div>
+                            @endif
                         </div>
 
+                    @if ($expensesData->isEmpty())
+                        <p class="rv-text-muted">W ostatnich 30 dniach nie było żadnego wypożyczenia.</p>
+                    @else
+                    <div class="card">
+                        <div class="card-body">
                         <div class="chart-container">
                             <canvas id="expensesChart"
                                     role="img"
-                                    aria-label="Wykres słupkowy wydatków w wybranym tygodniu. Dokładne wartości są dostępne w tabeli wypożyczeń poniżej."></canvas>
+                                    aria-label="Wykres słupkowy wydatków według dnia. Dokładne wartości są w tabeli wypożyczeń poniżej."></canvas>
                         </div>
 
                         <p class="visually-hidden" id="expensesStatus" aria-live="polite"></p>
+                        </div>
                     </div>
+                    @endif
                 </section>
 
                 {{-- Current loans --}}
                 <section class="rv-section" aria-labelledby="loans-heading">
                     <div class="rv-section-title">
-                        <h2 id="loans-heading">Aktualne wypożyczenia</h2>
+                        <h2 id="loans-heading">Twoje wypożyczenia</h2>
                     </div>
 
                     @if ($loans->isEmpty())
@@ -280,7 +237,7 @@
                     @else
                         <div class="table-responsive rv-table-stack" tabindex="0">
                             <table class="table">
-                                <caption>Twoje wypożyczenia wraz z okresem, kosztem i dostępnymi akcjami.</caption>
+                                <caption>Film obejrzysz w dniach wypożyczenia.</caption>
                                 <thead>
                                     <tr>
                                         <th scope="col">Film</th>
@@ -300,16 +257,11 @@
                                                 $existingOpinion = $opinionMovieIds->has($movie->id);
                                             @endphp
                                             <tr>
-                                                <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
-                                                    @if ($loan->status !== 'zwrócone')
-                                                        @if ($premiumMovie)
-                                                            <a href="{{ route('loans.premium', $movie->id) }}">{{ $movie->title }}</a>
-                                                        @else
-                                                            <a href="{{ route('loans.show', $movie->id) }}">{{ $movie->title }}</a>
-                                                        @endif
-                                                    @else
-                                                        <span class="disabled-link">{{ $movie->title }}</span>
-                                                    @endif
+                                                <th scope="row" class="rv-row-title">
+                                                    <span class="rv-who">
+                                                        <x-cover :movie="$movie" plain class="rv-thumb" />
+                                                        <a href="{{ route('movies.show', $movie->id) }}">{{ $movie->title }}</a>
+                                                    </span>
                                                 </th>
                                                 <td class="rv-num" data-label="Od">
                                                     <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
@@ -321,10 +273,14 @@
                                                         {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
                                                     </time>
                                                 </td>
-                                                <td class="rv-num" data-label="Koszt">{{ number_format($loan->price, 2) }} zł</td>
+                                                <td class="rv-num" data-label="Koszt">{{ \App\Support\Polish::price($loan->price) }}</td>
                                                 <td data-label="Status"><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
-                                                <td data-label="Akcje">
+                                                <td class="rv-row-actions">
                                                     <div class="rv-loan-actions">
+                                                        @if ($loan->isCurrent())
+                                                            <a href="{{ route($premiumMovie ? 'loans.premium' : 'loans.show', $movie->id) }}" class="btn btn-primary btn-sm">Oglądaj<span class="visually-hidden"> film {{ $movie->title }}</span></a>
+                                                        @endif
+
                                                         {{-- Opinion --}}
                                                         @if ($existingOpinion)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
@@ -352,7 +308,7 @@
                                                         {{-- Premium --}}
                                                         @if ($premiumMovie)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Jakość premium odblokowana.</p>
-                                                        @elseif ($loan->status !== 'zwrócone')
+                                                        @elseif ($loan->isCurrent())
                                                             <button type="button" class="btn btn-secondary btn-sm"
                                                                     aria-expanded="false" aria-controls="payment-form-{{ $loan->id }}"
                                                                     onclick="togglePaymentForm({{ $loan->id }}, this)">
@@ -372,6 +328,7 @@
                                                             <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
                                                                   id="payment-form-{{ $loan->id }}" hidden>
                                                                 @csrf
+                                                                <input type="hidden" name="payment" value="card">
                                                                 <fieldset>
                                                                     <legend style="font-size: var(--rv-text-base);">
                                                                         {{ config('demo.enabled') ? 'Płatność' : 'Dane karty kredytowej' }}
@@ -383,7 +340,7 @@
                                                                         @else
                                                                         <div>
                                                                             <label for="cardNumber-{{ $loan->id }}" class="form-label">Numer karty</label>
-                                                                            <input type="text" id="cardNumber-{{ $loan->id }}" name="cardNumber"
+                                                                            <input type="text" id="cardNumber-{{ $loan->id }}"
                                                                                    class="form-control" pattern="\d{16}" inputmode="numeric"
                                                                                    autocomplete="cc-number" required
                                                                                    aria-describedby="cardNumber-hint-{{ $loan->id }}">
@@ -392,13 +349,13 @@
 
                                                                         <div>
                                                                             <label for="expiryDate-{{ $loan->id }}" class="form-label">Data ważności</label>
-                                                                            <input type="month" id="expiryDate-{{ $loan->id }}" name="expiryDate"
+                                                                            <input type="month" id="expiryDate-{{ $loan->id }}"
                                                                                    class="form-control" autocomplete="cc-exp" required>
                                                                         </div>
 
                                                                         <div>
                                                                             <label for="cvv-{{ $loan->id }}" class="form-label">Kod CVV</label>
-                                                                            <input type="text" id="cvv-{{ $loan->id }}" name="cvv"
+                                                                            <input type="text" id="cvv-{{ $loan->id }}"
                                                                                    class="form-control" pattern="\d{3}" inputmode="numeric"
                                                                                    autocomplete="cc-csc" required
                                                                                    aria-describedby="cvv-hint-{{ $loan->id }}">
@@ -472,7 +429,6 @@
                                 <caption>Filmy polecone Ci przez znajomych.</caption>
                                 <thead>
                                     <tr>
-                                        <th scope="col"><span class="visually-hidden">Kadr</span></th>
                                         <th scope="col">Film</th>
                                         <th scope="col">Polecający</th>
                                         <th scope="col">Status</th>
@@ -482,16 +438,17 @@
                                 <tbody>
                                     @foreach ($recommendations as $recommendation)
                                         <tr>
-                                            <td>
-                                                <img src="{{ asset('storage/' . $recommendation->movie->img_path) }}"
-                                                     class="rv-thumb" alt="" width="80" height="50" loading="lazy">
-                                            </td>
-                                            <th scope="row" data-label="Film" style="font-weight: var(--rv-weight-semibold);">
-                                                {{ $recommendation->movie->title }}
+                                            <th scope="row" class="rv-row-title">
+                                                <span class="rv-who">
+                                                    <x-cover :movie="$recommendation->movie" plain class="rv-thumb" />
+                                                    {{ $recommendation->movie->title }}
+                                                </span>
                                             </th>
-                                            <td data-label="Polecający">{{ $recommendation->user->email }}</td>
+                                            <td data-label="Polecający" class="rv-row-wide">
+                                                <span class="rv-who"><x-avatar :user="$recommendation->user" size="sm" />{{ $recommendation->user?->fullName() ?? 'Konto usunięte' }}</span>
+                                            </td>
                                             <td data-label="Status">{{ $recommendation->status }}</td>
-                                            <td data-label="Akcje">
+                                            <td class="rv-row-actions">
                                                 <a href="{{ route('movies.show', $recommendation->movie->id) }}" class="btn btn-primary btn-sm">
                                                     Zobacz film<span class="visually-hidden"> {{ $recommendation->movie->title }}</span>
                                                 </a>

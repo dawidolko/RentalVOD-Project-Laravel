@@ -53,16 +53,12 @@
         @if ($rvFeatured)
             <section class="rv-marquee" aria-labelledby="marquee-heading">
                 <div class="rv-marquee__sign">
-                    <p class="rv-marquee__kicker">
-                        @if ($rvFeaturedIsTop)
-                            <i class="bi bi-trophy-fill" aria-hidden="true"></i> Najczęściej wypożyczany
-                        @else
-                            <i class="bi bi-camera-reels-fill" aria-hidden="true"></i> Dziś na ekranie
-                        @endif
-                    </p>
                     <h2 class="rv-marquee__title" id="marquee-heading">{{ $rvFeatured->title }}</h2>
                     <p class="rv-marquee__facts">
-                        reż. {{ $rvFeatured->director }}, {{ $rvFeatured->release_year }}, {{ $rvFeatured->duration }}&nbsp;min
+                        @if ($rvFeaturedIsTop)
+                            Najczęściej wypożyczany film w serwisie.
+                        @endif
+                        Reż. {{ $rvFeatured->director }}, {{ $rvFeatured->release_year }}, {{ $rvFeatured->duration }}&nbsp;min.
                         <span class="rv-rating"><i class="bi bi-star-fill" aria-hidden="true"></i>{{ $rvFeatured->rate }}<span class="visually-hidden"> na 10</span></span>
                     </p>
                     <div class="rv-cluster">
@@ -73,7 +69,7 @@
                     </div>
                 </div>
                 <div class="rv-marquee__screen">
-                    <img src="{{ asset('storage/' . $rvFeatured->img_path) }}" alt="" width="1280" height="800" fetchpriority="high">
+                    <x-cover :movie="$rvFeatured" plain eager />
                 </div>
             </section>
         @endif
@@ -109,18 +105,14 @@
                 <div class="rv-section-title">
                     <div>
                         <h2 id="recommended-heading">Polecane przez widzów</h2>
-                        <p>Filmy, które spełniają zasadę rekomendacji ustawioną w panelu.</p>
+                        <p>Dobrze oceniane filmy, które widzowie polecają znajomym.</p>
                     </div>
                 </div>
 
                 <div class="product-grid">
                     @foreach ($topRecommendedMovies as $movie)
                         <article class="rv-film-card rv-film-card--compact">
-                            <div class="rv-still showcase-banner">
-                                <img src="{{ asset('storage/' . $movie->img_path) }}"
-                                     alt="Kadr z filmu {{ $movie->title }}"
-                                     class="product-img" loading="lazy" decoding="async" width="640" height="400">
-                            </div>
+                            <div class="rv-still"><x-cover :movie="$movie" /></div>
                             <div class="rv-film-card__body">
                                 <h3 class="rv-film-card__title">
                                     <a href="{{ route('movies.show', ['id' => $movie->id]) }}">{{ $movie->title }}</a>
@@ -137,11 +129,7 @@
         @endif
     </main>
 
-    {{-- Lightbox for the still magnifier. --}}
-    <div id="imageOverlay" class="image-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Powiększony kadr">
-        <button type="button" class="close-btn" aria-label="Zamknij powiększenie">&times;</button>
-        <img class="overlay-image" src="" alt="Powiększony kadr z filmu">
-    </div>
+    @include('layouts.lightbox')
 
     @include('layouts.footer', ['fixedBottom' => false])
 </body>

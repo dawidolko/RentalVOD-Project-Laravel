@@ -17,6 +17,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -35,10 +36,7 @@
                     <caption>Lista zarejestrowanych użytkowników z możliwością edycji i usunięcia konta.</caption>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Awatar</th>
-                            <th scope="col">Imię</th>
-                            <th scope="col">Nazwisko</th>
+                            <th scope="col">Użytkownik</th>
                             <th scope="col">E-mail</th>
                             <th scope="col">Adres</th>
                             <th scope="col">Akcje</th>
@@ -47,18 +45,12 @@
                     <tbody>
                         @foreach ($users as $user)
                             <tr>
-                                <th scope="row">{{ $user->id }}</th>
-                                <td>
-                                    <img src="{{ asset($user->avatar) }}"
-                                         alt="Awatar użytkownika {{ $user->first_name }} {{ $user->last_name }}"
-                                         width="40" height="40"
-                                         class="rv-avatar" loading="lazy">
-                                </td>
-                                <td>{{ $user->first_name }}</td>
-                                <td>{{ $user->last_name }}</td>
-                                <td>{{ $user->email }}</td>
-                                <td>{{ $user->address }}</td>
-                                <td>
+                                <th scope="row" class="rv-row-title">
+                                    <span class="rv-who"><x-avatar :user="$user" />{{ $user->fullName() }}</span>
+                                </th>
+                                <td data-label="E-mail" class="rv-row-wide">{{ $user->email }}</td>
+                                <td data-label="Adres" class="rv-row-wide">{{ $user->address }}</td>
+                                <td class="rv-row-actions">
                                     <div class="rv-cluster">
                                         <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false"
@@ -71,11 +63,10 @@
                                             Zamówienia<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
                                         </a>
 
-                                        <form action="{{ route('admin.deleteUser', $user->id) }}" method="POST">
+                                        <form action="{{ route('admin.deleteUser', $user->id) }}" method="POST" data-confirm="Czy na pewno chcesz usunąć użytkownika {{ $user->fullName() }}?">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('Czy na pewno chcesz usunąć użytkownika {{ $user->first_name }} {{ $user->last_name }}?')">
+                                            <button type="submit" class="btn btn-danger btn-sm">
                                                 Usuń<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
                                             </button>
                                         </form>
@@ -84,7 +75,7 @@
                             </tr>
 
                             <tr id="edit-panel-{{ $user->id }}" hidden>
-                                <td colspan="7">
+                                <td colspan="4">
                                     <form action="{{ route('admin.updateUser', ['id' => $user->id]) }}" method="POST">
                                         @csrf
                                         <fieldset>
@@ -142,6 +133,7 @@
     </main>
 
     @include('layouts.footer', ['fixedBottom' => false])
+    <script defer src="{{ asset('js/admin.js') }}"></script>
 
     <script>
         // Toggles the inline edit row and keeps aria-expanded in sync with it.

@@ -19,7 +19,7 @@ class RecommendationService
     public function getTopRecommendedMovies()
     {
         $rule = $this->getRule();
-        $movies = Movie::withCount('recommendations')->get();
+        $movies = Movie::with('category')->withCount('recommendations')->get();
         $recommendedMovies = [];
 
         foreach ($movies as $movie) {
@@ -35,7 +35,7 @@ class RecommendationService
             return $b->recommendations_count <=> $a->recommendations_count;
         });
 
-        return array_slice($recommendedMovies, 0, 5);
+        return array_slice($recommendedMovies, 0, 6);
     }
 
     public function setRule($rate, $recommendationsCount)

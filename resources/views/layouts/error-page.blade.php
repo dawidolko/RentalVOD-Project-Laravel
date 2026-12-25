@@ -10,7 +10,7 @@
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => $code . ' - ' . $heading . ' - RentalVOD',
-    'metaDescription' => $heading . ' Wróć na stronę główną RentalVOD lub przejrzyj katalog filmów.',
+    'metaDescription' => $heading . '. Wróć na stronę główną RentalVOD lub przejrzyj katalog filmów.',
     // Error pages must never be indexed.
     'robots' => 'noindex, nofollow',
 ])

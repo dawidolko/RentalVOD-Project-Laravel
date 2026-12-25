@@ -19,14 +19,17 @@ class RegisterRequest extends FormRequest
             'email' => 'required|email|max:255|unique:users,email',
             'password' => [
                 'required',
+                'string',
                 'confirmed',
                 'min:8',
+                'max:72',
                 'regex:/[a-z]/',
                 'regex:/[A-Z]/', 
                 'regex:/[0-9]/',
                 'regex:/[@$!%*#?&]/'
             ],
             'address' => 'required|string|max:255',
+            'referral_code' => 'nullable|string|max:40',
         ];
     }
 

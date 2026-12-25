@@ -10,14 +10,14 @@ use App\Http\Requests\AuthenticateRequest;
 use App\Http\Requests\RegisterRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
     public function login()
     {
         if (Auth::check()) {
-            logger('Użytkownik jest już zalogowany.');
-            return redirect()->route('home'); 
+            return redirect()->route('home');
         }
         return view('auth.login');
     }
@@ -26,11 +26,11 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        $remember = $request->has('remember'); 
+        $remember = $request->boolean('remember');
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-            return redirect()->intended('home');
+            return redirect()->intended(route('home'));
         } else {
             return back()->withErrors(['email' => 'Nieprawidłowe dane logowania.'])->onlyInput('email');
         }
@@ -53,18 +53,19 @@ class AuthController extends Controller
     {
         $validatedData = $request->validated();
 
-        $user = User::create([
+        $user = new User([
             'first_name' => $validatedData['first_name'],
             'last_name' => $validatedData['last_name'],
             'email' => $validatedData['email'],
-            'password' => bcrypt($validatedData['password']),
+            'password' => $validatedData['password'],
             'address' => $validatedData['address'],
-            'role_id' => 2
         ]);
+        $user->role_id = 2;
+        $user->save();
 
         ReferralCode::create([
             'user_id' => $user->id,
-            'code' => substr(md5($user->id . microtime()), 0, 8) 
+            'code' => Str::lower(Str::random(10))
         ]);
 
         LoyaltyPoint::create([

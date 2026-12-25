@@ -12,7 +12,7 @@ services:
             - ../../:/var/www/html
             - ./php.ini:/usr/local/etc/php/conf.d/custom.ini
         ports:
-            - "8000:80"
+            - "127.0.0.1:8000:80"
         networks:
             - rentalvod
         depends_on:
@@ -35,7 +35,7 @@ services:
         container_name: rentalvod_db
         restart: unless-stopped
         ports:
-            - "3307:3306"
+            - "127.0.0.1:3307:3306"
         environment:
             MYSQL_DATABASE: rentalvod
             MYSQL_USER: rentalvod
@@ -51,7 +51,7 @@ services:
         container_name: rentalvod_redis
         restart: unless-stopped
         ports:
-            - "6379:6379"
+            - "127.0.0.1:6379:6379"
         networks:
             - rentalvod
 
@@ -60,7 +60,7 @@ services:
         container_name: rentalvod_phpmyadmin
         restart: unless-stopped
         ports:
-            - "8080:80"
+            - "127.0.0.1:8080:80"
         environment:
             PMA_HOST: db
             PMA_PORT: 3306

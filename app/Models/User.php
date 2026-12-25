@@ -11,14 +11,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     public $timestamps = false;
+    /* The id and the role are set by the code, never from a form. */
     protected $fillable = [
-        'id',
         'first_name',
         'last_name',
         'email',
         'address',
         'password',
-        'role_id',
     ];
 
     protected $hidden = [
@@ -31,6 +30,17 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
     
+
+    /** The person uploaded a picture; the column's default is a shared drawing that nobody chose. */
+    public function hasOwnAvatar(): bool
+    {
+        return str_starts_with((string) $this->avatar, 'storage/avatars/');
+    }
+
+    public function fullName(): string
+    {
+        return trim($this->first_name.' '.$this->last_name);
+    }
 
     /** Orders (loans) the user placed. */
     public function loans()

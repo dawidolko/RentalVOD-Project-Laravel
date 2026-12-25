@@ -16,6 +16,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -23,7 +24,7 @@
             <p>Skonfiguruj zasady rekomendacji filmów oraz globalne promocje.</p>
         </header>
 
-        <div class="row g-4 g-lg-5">
+        <div class="row g-4">
             <div class="col-lg-7">
                 <section class="card h-100" aria-labelledby="recommendations-heading">
                     <div class="card-body">

@@ -16,6 +16,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -90,7 +91,7 @@
 
                         <div class="col-md-6">
                             <label for="new_img_path" class="form-label">Plakat</label>
-                            <input type="file" class="form-control" id="new_img_path" name="img_path" accept="image/*" required>
+                            <input type="file" class="form-control" id="new_img_path" name="img_path" accept="image/jpeg,image/png,image/webp" required>
                         </div>
 
                         <div class="col-md-6">
@@ -149,15 +150,10 @@
                     <caption>Katalog filmów z możliwością edycji, usunięcia i ustawienia ceny promocyjnej.</caption>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col"><span class="visually-hidden">Kadr</span></th>
-                            <th scope="col">Tytuł</th>
-                            <th scope="col">Kategoria</th>
-                            <th scope="col">Reżyser</th>
-                            <th scope="col">Rok</th>
-                            <th scope="col">Czas</th>
+                            <th scope="col">Film</th>
+                            <th scope="col">Gatunek</th>
                             <th scope="col">Ocena</th>
-                            <th scope="col">Cena/dzień</th>
+                            <th scope="col">Cena za dzień</th>
                             <th scope="col">Dostępność</th>
                             <th scope="col">Akcje</th>
                         </tr>
@@ -165,34 +161,26 @@
                     <tbody>
                         @foreach ($movies as $movie)
                             <tr>
-                                <th scope="row">{{ $movie->id }}</th>
-                                <td>
-                                    <img src="{{ asset('storage/' . $movie->img_path) }}" class="rv-thumb" alt="" width="80" height="50" loading="lazy">
-                                </td>
-                                <td><a href="{{ route('admin.editMovie', $movie->id) }}">{{ $movie->title }}<span class="visually-hidden"> (strona edycji)</span></a></td>
-                                <td>{{ $movie->category->species ?? $movie->category_id }}</td>
-                                <td>{{ $movie->director }}</td>
-                                <td><time datetime="{{ $movie->release_year }}">{{ $movie->release_year }}</time></td>
-                                <td>{{ $movie->duration }} min</td>
-                                <td>{{ $movie->rate }}</td>
-                                <td>{{ $movie->price_day }} zł</td>
-                                <td>{{ $movie->available }}</td>
-                                <td>
-                                    <div class="rv-stack" style="gap: var(--rv-space-2);">
+                                <th scope="row" class="rv-row-title">
+                                    <span class="rv-who">
+                                        <x-cover :movie="$movie" plain class="rv-thumb" />
+                                        <span>
+                                            <a href="{{ route('admin.editMovie', $movie->id) }}">{{ $movie->title }}<span class="visually-hidden"> (strona edycji)</span></a>
+                                            <span class="rv-who__note">{{ $movie->director }}, {{ $movie->release_year }}, {{ $movie->duration }}&nbsp;min</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <td data-label="Gatunek">{{ $movie->category->species ?? $movie->category_id }}</td>
+                                <td data-label="Ocena" class="rv-num">{{ $movie->rate }}</td>
+                                <td data-label="Cena za dzień" class="rv-num">{{ \App\Support\Polish::price($movie->price_day) }}</td>
+                                <td data-label="Dostępność"><span class="rv-status {{ $movie->available === 'dostępny' ? 'rv-status--live' : '' }}">{{ $movie->available }}</span></td>
+                                <td class="rv-row-actions">
+                                    <div class="rv-cluster">
                                         <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="edit-panel-{{ $movie->id }}"
                                                 onclick="openEditPanel({{ $movie->id }}, this)">
                                             Edytuj<span class="visually-hidden"> film {{ $movie->title }}</span>
                                         </button>
-
-                                        <form action="{{ route('admin.deleteMovie', ['id' => $movie->id]) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm w-100"
-                                                    onclick="return confirm('Czy na pewno chcesz usunąć film {{ $movie->title }}?')">
-                                                Usuń<span class="visually-hidden"> film {{ $movie->title }}</span>
-                                            </button>
-                                        </form>
 
                                         <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="promo-slider-{{ $movie->id }}"
@@ -200,32 +188,40 @@
                                             Promocja<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
                                         </button>
 
-                                        <div id="promo-slider-{{ $movie->id }}" hidden>
-                                            <form action="{{ route('movies.setSuperPromoPrice', ['id' => $movie->id]) }}" method="POST" class="rv-stack" style="gap: var(--rv-space-2);">
-                                                @csrf
-                                                <label for="promo-input-{{ $movie->id }}" class="form-label">
-                                                    Cena promocyjna filmu {{ $movie->title }} (zł)
-                                                </label>
-                                                {{-- A number input rather than a bare range: it is keyboard
-                                                     operable, announces its value, and still posts the same
-                                                     super_promo_price field. --}}
-                                                <input type="number" id="promo-input-{{ $movie->id }}"
-                                                       name="super_promo_price" class="form-control"
-                                                       min="0" max="{{ $movie->price_day }}" step="0.01"
-                                                       value="{{ $movie->super_promo_price ?? $movie->price_day }}"
-                                                       aria-describedby="promo-hint-{{ $movie->id }}">
-                                                <span class="rv-field-hint" id="promo-hint-{{ $movie->id }}">
-                                                    Maksymalnie {{ $movie->price_day }} zł.
-                                                </span>
-                                                <button type="submit" class="btn btn-primary btn-sm">Zapisz</button>
-                                            </form>
-                                        </div>
+                                        <form action="{{ route('admin.deleteMovie', ['id' => $movie->id]) }}" method="POST" data-confirm="Czy na pewno chcesz usunąć film {{ $movie->title }}?">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                Usuń<span class="visually-hidden"> film {{ $movie->title }}</span>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <div id="promo-slider-{{ $movie->id }}" hidden>
+                                        <form action="{{ route('movies.setSuperPromoPrice', ['id' => $movie->id]) }}" method="POST" class="rv-stack" style="gap: var(--rv-space-2);">
+                                            @csrf
+                                            <label for="promo-input-{{ $movie->id }}" class="form-label">
+                                                Cena promocyjna filmu {{ $movie->title }} (zł)
+                                            </label>
+                                            {{-- A number input rather than a bare range: it is keyboard
+                                                 operable, announces its value, and still posts the same
+                                                 super_promo_price field. --}}
+                                            <input type="number" id="promo-input-{{ $movie->id }}"
+                                                   name="super_promo_price" class="form-control"
+                                                   min="0" max="{{ $movie->price_day }}" step="0.01"
+                                                   value="{{ $movie->super_promo_price ?? $movie->price_day }}"
+                                                   aria-describedby="promo-hint-{{ $movie->id }}">
+                                            <span class="rv-field-hint" id="promo-hint-{{ $movie->id }}">
+                                                Maksymalnie {{ \App\Support\Polish::price($movie->price_day) }}.
+                                            </span>
+                                            <button type="submit" class="btn btn-primary btn-sm">Zapisz</button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
 
                             <tr id="edit-panel-{{ $movie->id }}" hidden>
-                                <td colspan="11">
+                                <td colspan="6">
                                     <form id="edit-form-{{ $movie->id }}" method="POST"
                                           action="{{ route('admin.updateMovie', ['id' => $movie->id]) }}"
                                           enctype="multipart/form-data">
@@ -311,7 +307,7 @@
                                                 <div class="col-md-6">
                                                     <label for="img_path-{{ $movie->id }}" class="form-label">Nowy plakat (opcjonalnie)</label>
                                                     <input type="file" class="form-control @error('img_path') is-invalid @enderror"
-                                                           id="img_path-{{ $movie->id }}" name="img_path" accept="image/*"
+                                                           id="img_path-{{ $movie->id }}" name="img_path" accept="image/jpeg,image/png,image/webp"
                                                            @error('img_path') aria-invalid="true" aria-describedby="img_path-error" @enderror>
                                                     @include('layouts.field-error', ['field' => 'img_path'])
                                                 </div>

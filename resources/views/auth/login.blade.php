@@ -10,7 +10,8 @@
     @include('layouts.navbar')
 
     <main id="main-content" class="rv-page" tabindex="-1">
-        <div class="rv-auth">
+        <div class="rv-auth {{ config('demo.enabled') ? 'rv-auth--split' : '' }}">
+            <div class="rv-stack">
                 <header>
                     <h1>Zaloguj się</h1>
                     <p>Twoje wypożyczenia, punkty i koszyk czekają na koncie.</p>
@@ -28,7 +29,9 @@
                         </div>
                     </form>
                 @endif
+            </div>
 
+            <div class="rv-stack">
                 <div class="card">
                     <div class="card-body">
                         <form method="POST" action="{{ route('login.authenticate') }}" class="rv-stack">
@@ -68,6 +71,7 @@
                 @unless (config('demo.enabled'))
                     <p class="rv-auth__switch">Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a></p>
                 @endunless
+            </div>
         </div>
     </main>
 

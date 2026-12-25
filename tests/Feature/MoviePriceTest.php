@@ -32,7 +32,7 @@ class MoviePriceTest extends TestCase
 
     private function customer(): User
     {
-        return User::create([
+        return User::forceCreate([
             'first_name' => 'Ola',
             'last_name' => 'Testowa',
             'email' => uniqid('u').'@example.com',
@@ -80,9 +80,9 @@ class MoviePriceTest extends TestCase
         $cartPrice = session('cart')[$movie->id]['price'];
 
         $this->get(route('cart.show'))->assertOk()
-            ->assertSee(number_format($cartPrice, 2, '.', '').' zł');
+            ->assertSee(\App\Support\Polish::price($cartPrice));
 
-        $this->post(route('cart.update', $movie->id), ['start' => '2026-12-10', 'end' => '2026-12-11']);
+        $this->post(route('cart.update', $movie->id), ['start' => now()->toDateString(), 'end' => now()->addDay()->toDateString()]);
         $this->post(route('checkout'))->assertRedirect(route('user.profile'));
 
         return [$cartPrice, (float) Loan::sole()->price];

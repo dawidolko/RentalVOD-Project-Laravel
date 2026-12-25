@@ -17,8 +17,8 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         <article class="rv-stack" style="gap: 0;">
-                <p><span class="rv-premium-tag"><i class="bi bi-gem" aria-hidden="true"></i>Jakość premium</span></p>
                 <h1>{{ $movie->title }}</h1>
+                <p class="mb-0"><span class="rv-premium-tag"><i class="bi bi-gem" aria-hidden="true"></i>Jakość premium</span></p>
 
                 <div class="video-container">
                     @if ($movie->video_path)

@@ -30,7 +30,7 @@
             @include('layouts.success')
             @include('layouts.errors')
 
-            <div class="row g-4 g-lg-5">
+            <div class="row g-4">
                 <div class="col-lg-6">
                     <section class="card h-100" aria-labelledby="address-heading">
                         <div class="card-body">
@@ -66,13 +66,16 @@
                                 @csrf
                                 @method('PUT')
 
-                                <div>
+                                <div class="rv-who">
+                                    <x-avatar :user="Auth::user()" size="lg" />
+                                    <div>
                                     <label for="avatar" class="form-label">Wybierz nowy plik</label>
-                                    <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/*"
+                                    <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"
                                            class="form-control @error('avatar') is-invalid @enderror" required
                                            aria-describedby="avatar-hint @error('avatar') avatar-error @enderror">
-                                    <span class="rv-field-hint" id="avatar-hint">Obraz w formacie JPG, PNG lub WEBP.</span>
+                                    <span class="rv-field-hint" id="avatar-hint">Obraz JPG, PNG lub WEBP, do 2 MB. Bez obrazu pokazujemy inicjały.</span>
                                     @include('layouts.field-error', ['field' => 'avatar'])
+                                    </div>
                                 </div>
 
                                 <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zaktualizuj awatar</button>

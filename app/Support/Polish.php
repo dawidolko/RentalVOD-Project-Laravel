@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Polish plural forms for the Blade views.
+ * Polish plural forms and prices for the Blade views.
  *
  * Polish has three forms: one (1 film), few (2-4, 22-24... filmy) and many
  * (0, 5-21, 25... filmów). The copy is written in Polish in the views, and
@@ -25,5 +25,11 @@ final class Polish
         }
 
         return $many;
+    }
+
+    /** An amount the way it is written in Polish: 1 234,50 zł. */
+    public static function price(float|string|null $amount): string
+    {
+        return number_format((float) $amount, 2, ',', ' ').' zł';
     }
 }

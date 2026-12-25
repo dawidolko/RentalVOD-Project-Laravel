@@ -1,4 +1,7 @@
 {
+    "account_sign_in": "Zaloguj się",
+    "account_sign_out": "Wyloguj się",
+    "account_menu": "menu konta",
     "demo_notice": "Wersja pokazowa. Wszystkie dane są zmyślone i co noc wracają do początku. Nie wpisuj prawdziwych danych.",
     "demo_refused": "Ta czynność jest wyłączona w wersji pokazowej.",
     "demo_login_text": "W wersji pokazowej nie zakłada się kont. Wejdź jednym kliknięciem jako przykładowa klientka.",

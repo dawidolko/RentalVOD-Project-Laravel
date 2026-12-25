@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Movie;
 use App\Services\MovieService;
-use File;
 use Illuminate\Http\Request;
-use Response;
+use Illuminate\Support\Facades\Storage;
 
 class MoviesController extends Controller
 {
@@ -20,22 +19,23 @@ class MoviesController extends Controller
     public function index(Request $request)
     {
         $query = Movie::with('category');
+        [$species, $category, $min, $max] = array_map(
+            fn ($key) => filled($request->query($key)) ? $request->query($key) : null, ['species', 'category', 'price_min', 'price_max']
+        );
 
-        if ($request->has('species') && $request->species != '') {
-            $query->whereHas('category', function ($q) use ($request) {
-                $q->where('species', $request->species);
-            });
+        if ($species !== null) {
+            $query->whereRelation('category', 'species', '=', $species);
         }
 
-        if ($request->has('category')) {
-            $query->where('category_id', $request->category);
+        if ($category !== null) {
+            $query->where('category_id', (int) $category);
         }
 
-        if ($request->has('price_min') && $request->has('price_max')) {
-            $query->whereBetween('price_day', [$request->price_min, $request->price_max]);
+        if (is_numeric($min) && is_numeric($max)) {
+            $query->whereBetween('price_day', [(float) $min, (float) $max]);
         }
 
-        switch ($request->sort_by) {
+        switch ($request->query('sort_by')) {
             case 'release1':
                 $query->orderBy('release_year', 'asc');
                 break;
@@ -76,7 +76,7 @@ class MoviesController extends Controller
 
     public function search(Request $request)
     {
-        $query = $request->input('query');
+        $query = str_replace(['%', '_', '\\'], '', mb_substr((string) $request->query('query'), 0, 100));
         $movies = Movie::with('category')
                     ->where('available', 'dostępny')
                     ->where(function($queryBuilder) use ($query) {
@@ -87,7 +87,7 @@ class MoviesController extends Controller
                                             $queryBuilder->where('species', 'LIKE', '%' . $query . '%');
                                         });
                     })
-                    ->paginate(10)
+                    ->paginate(12)
                     ->withQueryString();
 
         // The shared movies.index view reads $promotionsEnabled, so it must be
@@ -101,17 +101,8 @@ class MoviesController extends Controller
     public function image($id)
     {
         $movie = Movie::findOrFail($id);
-        $path = storage_path('app/public/' . $movie->img_path);
-        if (!File::exists($path)) {
-            abort(404);
-        }
+        abort_unless(Storage::disk('public')->exists((string) $movie->img_path), 404);
 
-        $file = File::get($path);
-        $type = File::mimeType($path);
-
-        $response = Response::make($file, 200);
-        $response->header("Content-Type", $type);
-
-        return $response;
+        return Storage::disk('public')->response($movie->img_path);
     }
 }

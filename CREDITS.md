@@ -24,7 +24,8 @@ Third-party and generated material in this repository. The MIT licence in `LICEN
 
 ## Images
 
-- Film covers in `storage/app/public/img/` and `public/storage/img/` are neutral placeholders generated for this project: a colour gradient, a film strip border and the film title as text. They contain no studio artwork. Film titles are named only to identify the catalogue entries; the titles and the films belong to their owners.
+- The covers and genre tiles on the pages are drawn in code (`app/Support/Cover.php`) from plain shapes and the film title. They contain no studio artwork.
+- The older cover files in `storage/app/public/img/` and `public/storage/img/` stay in the repository and serve as share pictures: neutral placeholders generated for this project: a colour gradient, a film strip border and the film title as text. They contain no studio artwork. Film titles are named only to identify the catalogue entries; the titles and the films belong to their owners.
 - `default.jpg`, `errors.webp`, `logo.webp`, `user.png` and the images in `img/categories/` are project assets. Their original source is not recorded in this repository, so they are not covered by any licence statement here.
 
 This project is a university demo. It is not affiliated with any film studio or distributor.

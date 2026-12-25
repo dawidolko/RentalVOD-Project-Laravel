@@ -3,6 +3,7 @@
 /public/build
 /public/hot
 /storage/*.key
+/public/storage/avatars
 /vendor
 .env
 .env.backup

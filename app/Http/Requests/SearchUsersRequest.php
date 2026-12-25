@@ -14,7 +14,7 @@ class SearchUsersRequest extends FormRequest
     public function rules()
     {
         return [
-            'q' => 'required|string',
+            'q' => 'required|string|min:3|max:100',
         ];
     }
 
@@ -22,6 +22,7 @@ class SearchUsersRequest extends FormRequest
     {
         return [
             'q.required' => 'Pole q jest wymagane.',
+            'q.min' => 'Wpisz co najmniej trzy znaki.',
             'q.string' => 'Pole q musi być ciągiem znaków.',
         ];
     }

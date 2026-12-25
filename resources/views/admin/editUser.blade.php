@@ -25,11 +25,12 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
             <h1>Edycja użytkownika</h1>
-            <p>{{ $user->first_name }} {{ $user->last_name }}, {{ $user->email }}</p>
+            <div class="rv-who"><x-avatar :user="$user" /><p>{{ $user->fullName() }}, {{ $user->email }}</p></div>
         </header>
 
         <div class="rv-admin-form">

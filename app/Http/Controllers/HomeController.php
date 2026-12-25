@@ -30,6 +30,7 @@ class HomeController extends Controller
             ->groupBy('movies.id', 'movies.title', 'movies.img_path', 'movies.available', 'movies.description', 'movies.category_id', 'movies.director', 'movies.release_year', 'movies.duration', 'movies.rate', 'movies.video_path', 'movies.price_day')
             ->orderByDesc('loans_count')
             ->limit(10)
+            ->with('category')
             ->get();
 
         $topRecommendedMovies = $this->recommendationService->getTopRecommendedMovies();

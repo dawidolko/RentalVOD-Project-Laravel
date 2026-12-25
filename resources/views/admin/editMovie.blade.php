@@ -33,6 +33,7 @@
 
     <main id="main-content" class="rv-page" tabindex="-1">
         @include('layouts.success')
+        @include('layouts.error')
         @include('layouts.errors')
 
         <header class="rv-page-header">
@@ -132,7 +133,7 @@
                             <div class="col-md-6">
                                 <label for="img_path" class="form-label">Nowy kadr (opcjonalnie)</label>
                                 <input type="file" class="form-control @error('img_path') is-invalid @enderror"
-                                       id="img_path" name="img_path" accept="image/jpeg,image/png,image/gif" {!! $rvInvalid('img_path') !!}>
+                                       id="img_path" name="img_path" accept="image/jpeg,image/png,image/webp" {!! $rvInvalid('img_path') !!}>
                                 @include('layouts.field-error', ['field' => 'img_path'])
                             </div>
 
@@ -147,8 +148,7 @@
 
             <aside class="rv-stack" aria-label="Kadr i cena filmu">
                 <div class="card">
-                    <img src="{{ asset('storage/' . $movie->img_path) }}" class="card-img-top"
-                         alt="Obecny kadr filmu {{ $movie->title }}" width="640" height="400" loading="lazy">
+                    <x-cover :movie="$movie" class="card-img-top" />
                     <div class="card-body rv-stack">
                         <h2 class="h5 mb-0">Cena dla klientów</h2>
                         <p class="rv-price {{ $moviePrice->isPromo() ? 'rv-price--promo' : '' }} mb-0">

@@ -3,6 +3,8 @@
 
     Every control on the right (search, theme, points, account) is one
     .rv-hctl: the same 44px height, radius and border, so the row lines up.
+    A visitor who is not signed in gets a plain sign-in link; a signed-in
+    person gets their avatar and the account menu.
     The admin links live in one dropdown that works the same in the
     desktop bar and in the collapsed mobile menu.
 --}}
@@ -64,7 +66,7 @@
                                 Administracja
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="adminDropdown">
-                                <li><a class="dropdown-item" href="{{ route('admin.index') }}"><i class="bi bi-speedometer2" aria-hidden="true"></i>Panel</a></li>
+                                <li><a class="dropdown-item" href="{{ route('admin.index') }}"><i class="bi bi-house" aria-hidden="true"></i>Panel</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.orders') }}"><i class="bi bi-receipt" aria-hidden="true"></i>Wypożyczenia</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.users') }}"><i class="bi bi-people" aria-hidden="true"></i>Użytkownicy</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.movies') }}"><i class="bi bi-film" aria-hidden="true"></i>Filmy</a></li>
@@ -98,35 +100,36 @@
                         </span>
                     @endif
 
+                    @guest
+                        <a class="rv-hctl" href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif>
+                            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{{ __('account_sign_in') }}
+                        </a>
+                    @endguest
+
+                    @auth
                     <div class="dropdown" id="navbar-user">
-                        <button class="rv-hctl dropdown-toggle" type="button" id="navbarDropdownMenuAvatar" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ url($rvUser ? ($rvUser->avatar ?: 'storage/img/user.png') : 'storage/img/user.png') }}"
-                                 width="28" height="28" alt="">
-                            @if ($rvUser)
-                                <span>{{ $rvUser->first_name }}</span>
-                                <span class="visually-hidden">, menu konta</span>
-                            @else
-                                <span>Konto</span>
-                            @endif
+                        <button class="rv-hctl rv-hctl--account dropdown-toggle" type="button" id="navbarDropdownMenuAvatar" data-bs-toggle="dropdown" aria-expanded="false">
+                            <x-avatar :user="$rvUser" size="sm" />
+                            <span class="rv-hctl__name">{{ $rvUser->first_name }}</span>
+                            <span class="visually-hidden">, {{ __('account_menu') }}</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuAvatar">
-                            @if ($rvUser)
-                                <li><h2 class="dropdown-header">{{ $rvUser->first_name }} {{ $rvUser->last_name }}</h2></li>
-                                <li><a class="dropdown-item" href="{{ route('user.profile') }}"><i class="bi bi-person" aria-hidden="true"></i>Mój profil</a></li>
-                                @unless ($rvIsAdmin)
-                                    <li><a class="dropdown-item" href="{{ route('cart.show') }}"><i class="bi bi-bag" aria-hidden="true"></i>Koszyk</a></li>
-                                @endunless
-                                <li><a class="dropdown-item" href="{{ route('settings') }}"><i class="bi bi-gear" aria-hidden="true"></i>Ustawienia</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="{{ route('logout') }}"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Wyloguj się</a></li>
-                            @else
-                                <li><a class="dropdown-item" href="{{ route('login') }}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Zaloguj się</a></li>
-                                @unless (config('demo.enabled'))
-                                    <li><a class="dropdown-item" href="{{ route('register') }}"><i class="bi bi-person-plus" aria-hidden="true"></i>Załóż konto</a></li>
-                                @endunless
-                            @endif
+                            <li class="dropdown-header">{{ $rvUser->fullName() }}</li>
+                            <li><a class="dropdown-item" href="{{ route('user.profile') }}"><i class="bi bi-person" aria-hidden="true"></i>Mój profil</a></li>
+                            @unless ($rvIsAdmin)
+                                <li><a class="dropdown-item" href="{{ route('cart.show') }}"><i class="bi bi-bag" aria-hidden="true"></i>Koszyk</a></li>
+                            @endunless
+                            <li><a class="dropdown-item" href="{{ route('settings') }}"><i class="bi bi-gear" aria-hidden="true"></i>Ustawienia</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ __('account_sign_out') }}</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
+                    @endauth
                 </div>
             </div>
         </div>

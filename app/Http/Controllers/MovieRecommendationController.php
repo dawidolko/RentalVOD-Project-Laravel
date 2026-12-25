@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\RecommendMovieRequest;
+use App\Models\Movie;
 use App\Models\Recommendation;
 use App\Models\Friendship;
 use App\Enums\RecommendationStatus;
@@ -11,8 +12,9 @@ use Illuminate\Support\Facades\Auth;
 
 class MovieRecommendationController extends Controller
 {
-    public function recommendMovie(RecommendMovieRequest $request, $movieId)
+    public function recommendMovie(RecommendMovieRequest $request, Movie $movie)
     {
+        $movieId = $movie->id;
         $friendId = $request->input('friend_id');
         $userId = Auth::id();
 

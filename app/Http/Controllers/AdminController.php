@@ -92,18 +92,11 @@ class AdminController extends Controller
 
     public function movies()
     {
-        $movies = Movie::paginate(10);
+        $movies = Movie::with('category')->paginate(10);
 
         return view('admin.editMovies', compact('movies'));
     }
 
-    public function showUsers()
-    {
-        $users = User::with('loans')->paginate(10);
-
-        return view('admin.users', compact('users'));
-    }
-    
     public function updateMovie(UpdateMovieRequest $request, $id, Movie $movie)
     {
         Gate::authorize('update', $movie);
@@ -112,10 +105,11 @@ class AdminController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('img_path')) {
-            Storage::delete($movie->img_path);
-            $imagePath = $request->file('img_path')->store('public/img'); 
-            $imagePath = $request->file('img_path')->store('img'); 
-            $data['img_path'] = 'img/' . basename($imagePath);
+            $previous = $movie->hasOwnPicture() ? $movie->img_path : null;
+            $data['img_path'] = $request->file('img_path')->store('img', 'public');
+            if ($previous) {
+                Storage::disk('public')->delete($previous);
+            }
         }
 
         $movie->update($data);
@@ -128,11 +122,9 @@ class AdminController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('img_path')) {
-            $imagePath = $request->file('img_path')->store('public/img'); 
-            $imagePath = $request->file('img_path')->store('img'); 
-            $data['img_path'] = 'img/' . basename($imagePath);
+            $data['img_path'] = $request->file('img_path')->store('img', 'public');
         } else {
-            $data['img_path'] = 'default.jpg';
+            $data['img_path'] = 'img/default.jpg';
         }
 
         Movie::create($data);
@@ -157,8 +149,10 @@ class AdminController extends Controller
         Gate::authorize('update', $user);
         $validatedData = $request->validated();
         $user = User::findOrFail($id);
-        $user->update($validatedData);
-
+        if ($user->is($request->user()) && ! $request->has('admin')) {
+            return back()->with('error', 'Nie możesz odebrać uprawnień administratora własnemu kontu.');
+        }
+        $user->fill($validatedData);
         $user->role_id = $request->has('admin') ? 1 : 2;
         $user->save();
 
@@ -167,6 +161,10 @@ class AdminController extends Controller
 
     public function deleteUser($id, User $user) {
         Gate::authorize('delete', $user);
+
+        if ((int) $id === auth()->id()) {
+            return redirect()->route('admin.users')->with('error', 'Nie możesz usunąć konta, na którym jesteś zalogowany.');
+        }
 
         try {
             User::destroy($id);
@@ -184,7 +182,7 @@ class AdminController extends Controller
     }
 
     public function orders() {
-        $loans = Loan::with(['user', 'movies'])->paginate(10);
+        $loans = Loan::with(['user', 'movies.category'])->paginate(10);
         return view('admin.orders', compact('loans'));
     }
 

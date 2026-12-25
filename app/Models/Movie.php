@@ -20,6 +20,16 @@ class Movie extends Model
         'id', 'title', 'description', 'category_id', 'director', 'release_year', 'duration', 'rate', 'img_path', 'video_path', 'price_day', 'old_price', 'super_promo_price', 'last_promo_update', 'available'
     ];
 
+    /**
+     * A picture that an administrator uploaded. Laravel gives an upload a name
+     * of forty random characters; the other files are the project's title
+     * cards, which the drawn cover (App\Support\Cover) replaces on screen.
+     */
+    public function hasOwnPicture(): bool
+    {
+        return (bool) preg_match('#^img/[A-Za-z0-9]{40}\.\w+$#', (string) $this->img_path);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');

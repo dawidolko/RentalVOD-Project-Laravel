@@ -10,6 +10,9 @@ use App\Models\PremiumMovie;
 use DateTime;
 use Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use App\Enums\StatusLoan;
 use App\Http\Requests\UpdateAddressRequest;
 use App\Http\Requests\ChangePasswordRequest;
@@ -24,7 +27,7 @@ class UsersController extends Controller
     public function showProfile()
     {
         $user_id = Auth::id();
-        $loans = Loan::with('movies')->where('user_id', $user_id)->paginate(3);
+        $loans = Loan::with('movies.category')->where('user_id', $user_id)->paginate(3);
 
         // Premium unlocks and opinions for the films on this page, fetched in
         // two queries instead of two per table row.
@@ -63,42 +66,44 @@ class UsersController extends Controller
         })->unique('id');
     
         $pendingRequests = Friendship::with('friend')->where('user_id', $user_id)->where('status', FriendshipStatus::Pending)->get();
-        $recommendations = Recommendation::with(['movie', 'user'])->where('friend_id', $user_id)->get();
+        $recommendations = Recommendation::with(['movie.category', 'user'])->where('friend_id', $user_id)->get();
     
         return view('user.profile', compact('loans', 'premiumMovieIds', 'opinionMovieIds', 'referralCode', 'expensesData', 'friendRequests', 'friends', 'pendingRequests', 'recommendations'));
     }
     
     public function showMovie($movie_id)
     {
-        $user_id = Auth::id();
-        $movie = Movie::with(['loans' => function($query) use ($user_id) {
-            $query->where('user_id', $user_id);
-        }])->findOrFail($movie_id);
-
-        $userHasAccess = $movie->loans->contains(function ($loan) {
-            return $loan->status !== StatusLoan::ZWROCONE;
-        });
-
-        if ($userHasAccess) {
-            return view('loans.show', compact('movie'));
-        } else {
-            return back()->with('error', 'Nie masz dostępu do tego filmu lub status wypożyczenia to "zwrócone".');
+        $movie = Movie::findOrFail($movie_id);
+        if (! $this->isRentedNow($movie->id)) {
+            return $this->noAccess('Film obejrzysz w dniach swojego wypożyczenia. Teraz nie masz do niego dostępu.');
         }
+
+        return view('loans.show', compact('movie'));
+    }
+
+    /** The signed-in customer has a rental of the film that runs today. */
+    private function isRentedNow(int $movieId): bool
+    {
+        return Loan::current()->where('user_id', Auth::id())
+            ->whereHas('movies', fn ($query) => $query->whereKey($movieId))
+            ->exists();
+    }
+
+    /** Back to the page the visitor came from, or to the profile when the address was typed in. */
+    private function noAccess(string $message)
+    {
+        return redirect()->back(fallback: route('user.profile'))->with('error', $message);
     }
 
     public function showPremiumMovie($movie_id)
     {
-        $user_id = Auth::id();
-        $premiumMovie = PremiumMovie::where('movie_id', $movie_id)
-                                    ->where('user_id', $user_id)
-                                    ->first();
-
-        if ($premiumMovie) {
-            $movie = Movie::findOrFail($movie_id);
-            return view('loans.premium', compact('movie'));
-        } else {
-            return back()->with('error', 'Nie masz dostępu do wersji premium tego filmu.');
+        $movie = Movie::findOrFail($movie_id);
+        $unlocked = PremiumMovie::where('movie_id', $movie->id)->where('user_id', Auth::id())->exists();
+        if (! $unlocked || ! $this->isRentedNow($movie->id)) {
+            return $this->noAccess('Nie masz teraz dostępu do wersji premium tego filmu.');
         }
+
+        return view('loans.premium', compact('movie'));
     }
 
     public function showCart()
@@ -138,17 +143,23 @@ class UsersController extends Controller
             return back()->withErrors(['current_password' => 'Obecne hasło jest nieprawidłowe']);
         }
 
+        /* A new remember token and session: whoever was signed in elsewhere has to sign in again. */
         $user->password = Hash::make($request->validated()['new_password']);
+        $user->setRememberToken(Str::random(60));
         $user->save();
+        Auth::login($user);
         return back()->with('success', 'Hasło zostało zmienione.');
     }
 
     public function updateAvatar(UpdateAvatarRequest $request)
     {
         $user = Auth::user();
-        $avatarPath = $request->file('avatar')->store('avatars', 'public'); 
-        $user->avatar = 'storage/' . $avatarPath;
+        $previous = $user->hasOwnAvatar() ? substr($user->avatar, strlen('storage/')) : null;
+        $user->avatar = 'storage/' . $request->file('avatar')->store('avatars', 'public');
         $user->save();
+        if ($previous) {
+            Storage::disk('public')->delete($previous);
+        }
 
         return back()->with('success', 'Awatar został zaktualizowany.');
     }
@@ -161,6 +172,9 @@ class UsersController extends Controller
         }
     
         $movie = Movie::findOrFail($movie_id);
+        if ($movie->available !== 'dostępny') {
+            return back()->with('error', 'Tego filmu nie można teraz wypożyczyć.');
+        }
         $cart = session()->get('cart', []);
         // The price the film card and page show (MovieService::priceFor).
         $price = $movie->currentPrice()->price;
@@ -169,9 +183,10 @@ class UsersController extends Controller
             $cart[$movie_id] = [
                 "name" => $movie->title,
                 "price" => $price,
-                "image" => asset('storage/' . $movie->img_path),
                 "quantity" => 1,
-                "totalCost" => $price
+                "totalCost" => $price,
+                "start" => now()->toDateString(),
+                "end" => now()->toDateString(),
             ];
         } else {
             $cart[$movie_id]['price'] = $price;
@@ -208,20 +223,27 @@ class UsersController extends Controller
             return redirect()->route('cart.show')->with('error', 'Filmy z koszyka nie są już dostępne.');
         }
 
+        return DB::transaction(fn () => $this->placeOrder($cart));
+    }
+
+    /** Stores the rentals and settles the points; the row of points is locked, so two clicks cannot spend them twice. */
+    private function placeOrder(array $cart)
+    {
         $user = Auth::user();
+        $user->setRelation('loyaltyPoints', $user->loyaltyPoints()->lockForUpdate()->first());
         $loyaltyPoints = $user->loyaltyPoints->points ?? 0;
+        $today = now()->toDateString();
+
+        foreach ($cart as $details) {
+            if (empty($details['start']) || empty($details['end']) || $details['start'] < $today) {
+                return redirect()->route('cart.show')->with('error', 'Sprawdź daty wypożyczenia każdego z filmów.');
+            }
+        }
     
         foreach ($cart as $id => $details) {
-            if (empty($details['start']) || empty($details['end'])) {
-                return back()->with('error', 'Niepoprawne daty wypożyczenia dla jednego z filmów.');
-            }
-    
             $startDate = new DateTime($details['start']);
             $endDate = new DateTime($details['end']);
-            if ($endDate < $startDate) {
-                return back()->with('error', 'Data zakończenia nie może być wcześniejsza niż data rozpoczęcia.');
-            }
-    
+
             $loan = new Loan();
             $loan->user_id = $user->id;
             $loan->start = $startDate->format('Y-m-d');
@@ -258,7 +280,7 @@ class UsersController extends Controller
 
     /**
      * Sets each cart line to the film's current price and drops films that
-     * no longer exist. Returns the refreshed cart.
+     * no longer exist or cannot be rented. Returns the refreshed cart.
      */
     private function refreshCartPrices(): array
     {
@@ -267,7 +289,7 @@ class UsersController extends Controller
             return $cart;
         }
 
-        $movies = Movie::whereIn('id', array_keys($cart))->get()->keyBy('id');
+        $movies = Movie::whereIn('id', array_keys($cart))->where('available', 'dostępny')->get()->keyBy('id');
         foreach ($cart as $id => $details) {
             if (! $movies->has($id)) {
                 unset($cart[$id]);
@@ -291,12 +313,6 @@ class UsersController extends Controller
             $cart[$movie_id]['start'] = $validatedData['start'];
             $cart[$movie_id]['end'] = $validatedData['end'];
 
-            $startDate = new DateTime($cart[$movie_id]['start']);
-            $endDate = new DateTime($cart[$movie_id]['end']);
-            if ($endDate < $startDate) {
-                return back()->with('error', 'Data zakończenia nie może być wcześniejsza niż data rozpoczęcia.');
-            }
-
             session()->put('cart', $cart);
             return back()->with('success', 'Daty wypożyczenia zaktualizowane.');
         }
@@ -306,30 +322,28 @@ class UsersController extends Controller
 
     public function upgradeToPremium(Request $request, Movie $movie)
     {
-        $user = Auth::user();
-        $premiumPrice = 10;
-        $loyaltyPoints = $user->loyaltyPoints->points ?? 0;
+        if (! $this->isRentedNow($movie->id)) {
+            return $this->noAccess('Jakość premium kupisz tylko do filmu, który masz teraz wypożyczony.');
+        }
 
-        if ($loyaltyPoints >= 50) {
-            $user->loyaltyPoints->points -= 50;
-            $user->loyaltyPoints->save();
+        return DB::transaction(function () use ($request, $movie) {
+            $user = Auth::user();
+            $points = $user->loyaltyPoints()->lockForUpdate()->first();
+            $enough = ($points->points ?? 0) >= 50;
 
-            PremiumMovie::create([
-                'user_id' => $user->id,
-                'movie_id' => $movie->id,
-            ]);
-
-            return back()->with('success', 'Jakość premium została odblokowana za punkty.');
-        } elseif (config('demo.enabled') || $request->has('cardNumber') && $request->has('expiryDate') && $request->has('cvv')) {
-
-            PremiumMovie::create([
-                'user_id' => $user->id,
-                'movie_id' => $movie->id,
-            ]);
+            if (PremiumMovie::where('user_id', $user->id)->where('movie_id', $movie->id)->exists()) {
+                return back()->with('success', 'Ten film masz już w jakości premium.');
+            }
+            /* The card form is a simulation: the numbers stay in the browser and only the choice arrives here. */
+            if (! $enough && ! config('demo.enabled') && $request->input('payment') !== 'card') {
+                return back()->with('error', 'Masz za mało punktów. Wybierz płatność kartą.');
+            }
+            if ($enough && $request->input('payment') !== 'card') {
+                $points->decrement('points', 50);
+            }
+            PremiumMovie::create(['user_id' => $user->id, 'movie_id' => $movie->id]);
 
             return back()->with('success', 'Jakość premium została odblokowana.');
-        } else {
-            return back()->with('error', 'Nie masz wystarczających punktów ani nie podałeś danych karty kredytowej.');
-        }
+        });
     }
 }

@@ -15,6 +15,7 @@ return [
     'writes' => [
         'login.authenticate',
         'demo.login',
+        'logout',
         'cart.*',
         'checkout',
         'user.upgradeToPremium',

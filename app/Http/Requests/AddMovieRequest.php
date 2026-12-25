@@ -15,16 +15,16 @@ class AddMovieRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:5000',
             'category_id' => 'required|integer|exists:categories,id',
             'director' => 'required|string|max:255',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
-            'video_path' => 'required|string|max:255',
+            'video_path' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
             'price_day' => 'required|numeric|min:0',
             'available' => 'required|in:dostępny,niedostępny',
-            'img_path' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img_path' => 'nullable|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
     }
 
@@ -56,14 +56,14 @@ class AddMovieRequest extends FormRequest
             'rate.max' => 'Pole ocena musi być mniejsze lub równe 10.',
             'video_path.required' => 'Pole ścieżka wideo jest wymagane.',
             'video_path.string' => 'Pole ścieżka wideo musi być ciągiem znaków.',
-            'video_path.max' => 'Pole ścieżka wideo nie może przekraczać 255 znaków.',
+            'video_path.regex' => 'Podaj sam identyfikator filmu w YouTube, na przykład YoHD9XEInc0.',
             'price_day.required' => 'Pole cena za dzień jest wymagane.',
             'price_day.numeric' => 'Pole cena za dzień musi być liczbą.',
             'price_day.min' => 'Pole cena za dzień musi być większe lub równe 0.',
             'available.required' => 'Pole dostępność jest wymagane.',
             'available.in' => 'Pole dostępność musi być jedną z wartości: dostępny, niedostępny.',
             'img_path.image' => 'Pole obraz musi być obrazem.',
-            'img_path.mimes' => 'Pole obraz musi być jednym z typów: jpeg, png, jpg, gif.',
+            'img_path.mimes' => 'Pole obraz musi być plikiem JPG, PNG albo WEBP.',
             'img_path.max' => 'Pole obraz nie może przekraczać 2048 kilobajtów.',
         ];
     }

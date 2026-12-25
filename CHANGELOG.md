@@ -8,15 +8,36 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
 - Demo mode: a one-click sample account, no registration, no card data, and no visitor's text or file is stored.
 - Sign-in is limited to five tries a minute for one account.
+- Film covers and genre tiles drawn in code: every genre has its own colours and figure, every title its own layout. An uploaded picture still wins.
+- One avatar everywhere: your own picture, or your initials on a colour that comes from your name.
+- `SecurityHeaders`: the content security policy and the other security headers also without the demo's web server.
 
 ### Changed
 - Chart.js and noUiSlider are served from the project instead of a CDN, and films play from youtube-nocookie.com.
 - With SQLite, search ignores the case of Polish letters, as it does with MySQL.
 - Corrected genres and descriptions of six sample films.
+- Visitors who are not signed in see a plain "Zaloguj się" link instead of a drawn face.
+- On phones and tablets, tables become short blocks: title, facts in two columns, actions.
+- The catalogue shows full rows of two or three films, the film page keeps its facts next to the price, and friends are lists with names.
+- The cart starts with today's date, allows at most 14 days and asks you to save changed dates before paying.
+- Laravel, Symfony, axios and Vite updated to versions without known vulnerabilities.
 
 ### Fixed
 - The menu button was invisible on a phone with the dark theme.
 - Notices about old syntax in the hoa packages no longer fill the log in production.
+- The arrows of the header menus and the code on error pages were not visible.
+
+### Security
+- Only the person who was invited can accept or decline a friend invitation.
+- The friend search no longer lists every customer's address: it needs three letters, matches the beginning and gives at most five.
+- A film plays only for the person who rented it, on the days of the rental, and points for premium quality are taken once.
+- Signing out is a POST with a CSRF token.
+- A new password signs out every other device; signing up, changing a password, invitations and the search have limits.
+- Uploads: JPG, PNG or WEBP, 2 MB, 4000 pixels, no SVG; replacing a picture deletes the previous upload.
+- Card numbers typed into the simulated payment form stay in the browser.
+- Names and titles are no longer placed inside inline scripts.
+- An administrator cannot delete or demote their own account by mistake.
+- The Docker setup for development listens on this computer only.
 
 ### Removed
 - Old log files that had been committed to `storage/logs`.

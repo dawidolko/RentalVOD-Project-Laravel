@@ -1,73 +1,34 @@
 /**
- * Poster lightbox.
+ * Lightbox for uploaded film pictures.
  *
- * Accessibility notes:
- *  - focus moves into the dialog on open and returns to the trigger on close
- *  - Escape closes the dialog (WCAG 2.1.2, no keyboard trap)
- *  - the alt text of the enlarged image follows the poster that was opened
+ * A native modal dialog: it holds the focus, closes with Escape and gives the
+ * focus back to the button that opened it. A click beside the picture closes
+ * it too. The picture element is made on opening, so nothing is requested
+ * before somebody asks for it.
  */
 document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById("imageOverlay");
-    if (!overlay) {
+    if (!overlay || typeof overlay.showModal !== "function") {
         return;
     }
 
-    const overlayImage = overlay.querySelector(".overlay-image");
-    const closeButton = overlay.querySelector(".close-btn");
-    let lastFocused = null;
-
-    function openOverlay(imageSource, altText) {
-        lastFocused = document.activeElement;
-        overlayImage.src = imageSource;
-        overlayImage.alt = altText || "Powiększony plakat filmu";
-        overlay.style.display = "flex";
-        if (closeButton) {
-            closeButton.focus();
-        }
-    }
-
-    function closeOverlay() {
-        overlay.style.display = "none";
-        overlayImage.src = "";
-        if (lastFocused) {
-            lastFocused.focus();
-            lastFocused = null;
-        }
-    }
-
-    // Clicking a poster opens it.
-    document.querySelectorAll(".product-img").forEach(function (image) {
-        image.addEventListener("click", function () {
-            openOverlay(this.src, this.alt);
-        });
-    });
-
-    // The dedicated magnifier button on each card.
-    document
-        .querySelectorAll(".btn-action.magnification")
-        .forEach(function (button) {
-            button.addEventListener("click", function () {
-                const banner = this.closest(".showcase-banner");
-                const img = banner && banner.querySelector(".product-img");
-                if (img) {
-                    openOverlay(img.src, img.alt);
-                }
+    document.querySelectorAll(".magnification").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const picture = new Image();
+            picture.className = "overlay-image";
+            picture.alt = "Kadr z filmu " + button.dataset.title;
+            picture.src = button.dataset.picture;
+            overlay.querySelectorAll("img").forEach(function (old) {
+                old.remove();
             });
+            overlay.append(picture);
+            overlay.showModal();
         });
-
-    if (closeButton) {
-        closeButton.addEventListener("click", closeOverlay);
-    }
-
-    overlay.addEventListener("click", function (e) {
-        if (e.target === overlay) {
-            closeOverlay();
-        }
     });
 
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && overlay.style.display === "flex") {
-            closeOverlay();
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+            overlay.close();
         }
     });
 });
