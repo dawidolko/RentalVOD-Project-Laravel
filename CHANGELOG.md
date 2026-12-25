@@ -4,6 +4,18 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Added
+- `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
+- Demo mode: a one-click sample account, no registration, no card data, and no visitor's text or file is stored.
+- Sign-in is limited to five tries a minute for one account.
+
+### Changed
+- Chart.js and noUiSlider are served from the project instead of a CDN, and films play from youtube-nocookie.com.
+- With SQLite, search ignores the case of Polish letters, as it does with MySQL.
+
+### Removed
+- Old log files that had been committed to `storage/logs`.
+
 ## 3.1 (2026-12-07)
 
 RentalVOD gets a cinema-themed redesign, admin pages, one consistent promotion price and Laravel 12.

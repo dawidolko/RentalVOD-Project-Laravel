@@ -1,4 +1,11 @@
 {
+    "demo_notice": "Wersja pokazowa. Wszystkie dane są zmyślone i co noc wracają do początku. Nie wpisuj prawdziwych danych.",
+    "demo_refused": "Ta czynność jest wyłączona w wersji pokazowej.",
+    "demo_login_text": "W wersji pokazowej nie zakłada się kont. Wejdź jednym kliknięciem jako przykładowa klientka.",
+    "demo_login_button": "Wejdź na konto pokazowe",
+    "demo_settings": "W wersji pokazowej danych konta nie można zmieniać.",
+    "demo_payment": "Wersja pokazowa: nie pytamy o kartę i nic nie zostanie pobrane.",
+    "login_throttled": "Za dużo prób logowania. Odczekaj minutę i spróbuj ponownie.",
     "name_page": "Wypożyczalnia filmów VOD",
     "(and :count more error)": "(i jeszcze :count błąd)",
     "(and :count more errors)": "(i jeszcze :count błąd)|(i jeszcze :count błędów)|(i jeszcze :count błędów)",

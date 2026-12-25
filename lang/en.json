@@ -1,4 +1,11 @@
 {
+    "demo_notice": "This is a demo. All data is made up and resets every night. Do not enter real data.",
+    "demo_refused": "This action is switched off in the demo.",
+    "demo_login_text": "The demo has no sign-up. Enter with one click as a sample customer.",
+    "demo_login_button": "Enter the demo account",
+    "demo_settings": "Account data cannot be changed in the demo.",
+    "demo_payment": "Demo: we do not ask for a card and nothing is charged.",
+    "login_throttled": "Too many sign-in attempts. Wait a minute and try again.",
     "name_page": "RentalVOD",
     "(and :count more error)": "(and :count more error)",
     "(and :count more errors)": "(and :count more error)|(and :count more errors)|(and :count more errors)",

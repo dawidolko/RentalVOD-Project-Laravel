@@ -320,7 +320,7 @@ class UsersController extends Controller
             ]);
 
             return back()->with('success', 'Jakość premium została odblokowana za punkty.');
-        } elseif ($request->has('cardNumber') && $request->has('expiryDate') && $request->has('cvv')) {
+        } elseif (config('demo.enabled') || $request->has('cardNumber') && $request->has('expiryDate') && $request->has('cvv')) {
 
             PremiumMovie::create([
                 'user_id' => $user->id,

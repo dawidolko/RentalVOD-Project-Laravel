@@ -22,6 +22,10 @@
                 <p>Zaktualizuj swoje dane. Każdą sekcję zapisujesz osobno.</p>
             </header>
 
+            @if (config('demo.enabled'))
+                <div class="alert alert-info">{{ __('demo_settings') }}</div>
+            @endif
+
             @include('layouts.session-error')
             @include('layouts.success')
             @include('layouts.errors')
@@ -38,7 +42,7 @@
 
                                 <div>
                                     <label for="address" class="form-label">Ulica i numer</label>
-                                    <input id="address" name="address" type="text"
+                                    <input @disabled(config('demo.enabled')) id="address" name="address" type="text"
                                            class="form-control @error('address') is-invalid @enderror"
                                            value="{{ old('address', Auth::user()->address) }}"
                                            autocomplete="street-address" required
@@ -46,7 +50,7 @@
                                     @include('layouts.field-error', ['field' => 'address'])
                                 </div>
 
-                                <button type="submit" class="btn custom-btn">Zapisz zmiany adresu</button>
+                                <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zapisz zmiany adresu</button>
                             </form>
                         </div>
                     </section>
@@ -64,14 +68,14 @@
 
                                 <div>
                                     <label for="avatar" class="form-label">Wybierz nowy plik</label>
-                                    <input id="avatar" name="avatar" type="file" accept="image/*"
+                                    <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/*"
                                            class="form-control @error('avatar') is-invalid @enderror" required
                                            aria-describedby="avatar-hint @error('avatar') avatar-error @enderror">
                                     <span class="rv-field-hint" id="avatar-hint">Obraz w formacie JPG, PNG lub WEBP.</span>
                                     @include('layouts.field-error', ['field' => 'avatar'])
                                 </div>
 
-                                <button type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
+                                <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
                             </form>
                         </div>
                     </section>
@@ -89,7 +93,7 @@
                                 <div class="row g-4">
                                     <div class="col-md-4">
                                         <label for="current_password" class="form-label">Obecne hasło</label>
-                                        <input id="current_password" name="current_password" type="password"
+                                        <input @disabled(config('demo.enabled')) id="current_password" name="current_password" type="password"
                                                class="form-control @error('current_password') is-invalid @enderror"
                                                autocomplete="current-password" required
                                                @error('current_password') aria-invalid="true" aria-describedby="current_password-error" @enderror>
@@ -98,7 +102,7 @@
 
                                     <div class="col-md-4">
                                         <label for="new_password" class="form-label">Nowe hasło</label>
-                                        <input id="new_password" name="new_password" type="password"
+                                        <input @disabled(config('demo.enabled')) id="new_password" name="new_password" type="password"
                                                class="form-control @error('new_password') is-invalid @enderror"
                                                autocomplete="new-password" required
                                                aria-describedby="new_password-hint @error('new_password') new_password-error @enderror">
@@ -108,12 +112,12 @@
 
                                     <div class="col-md-4">
                                         <label for="new_password_confirmation" class="form-label">Potwierdź nowe hasło</label>
-                                        <input id="new_password_confirmation" name="new_password_confirmation" type="password"
+                                        <input @disabled(config('demo.enabled')) id="new_password_confirmation" name="new_password_confirmation" type="password"
                                                class="form-control" autocomplete="new-password" required>
                                     </div>
                                 </div>
 
-                                <button type="submit" class="btn custom-btn align-self-start">Zmień hasło</button>
+                                <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn align-self-start">Zmień hasło</button>
                             </form>
                         </div>
                     </section>

@@ -22,7 +22,7 @@
     $rvCanonical = $canonical ?? url()->current();
     $rvImage = $ogImage ?? asset('storage/img/logo.webp');
     $rvOgType = $ogType ?? 'website';
-    $rvRobots = $robots ?? 'index, follow';
+    $rvRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp
 <head>
     <meta charset="utf-8">
@@ -84,14 +84,14 @@
         {!! \App\Support\Seo::jsonLd([
             '@context' => 'https://schema.org',
             '@graph' => [
-                [
+                array_filter([
                     '@type' => 'Organization',
                     '@id' => url('/') . '#organization',
                     'name' => 'RentalVOD',
                     'url' => url('/'),
                     'logo' => asset('storage/img/logo.webp'),
-                    'email' => 'rentalVOD@contact.com',
-                ],
+                    'email' => config('demo.enabled') ? null : 'rentalVOD@contact.com',
+                ]),
                 [
                     '@type' => 'WebSite',
                     '@id' => url('/') . '#website',

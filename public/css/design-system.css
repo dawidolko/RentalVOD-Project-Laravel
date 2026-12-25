@@ -1278,6 +1278,17 @@ legend {
     max-width: none;
 }
 
+/* One quiet line under the header that says the site is a demo. */
+.rv-demo-notice {
+    margin: 0;
+    padding: var(--rv-space-2) var(--rv-gutter);
+    background: var(--rv-info-bg);
+    color: var(--rv-info);
+    font-size: var(--rv-text-sm);
+    text-align: center;
+    text-wrap: balance;
+}
+
 .alert-success { background: var(--rv-success-bg); border-color: var(--rv-success); color: var(--rv-success); }
 .alert-danger  { background: var(--rv-danger-bg);  border-color: var(--rv-danger);  color: var(--rv-danger); }
 .alert-info    { background: var(--rv-info-bg);    border-color: var(--rv-info);    color: var(--rv-info); }

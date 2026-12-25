@@ -19,6 +19,16 @@
                 @include('layouts.success')
                 @include('layouts.errors')
 
+                @if (config('demo.enabled'))
+                    <form method="POST" action="{{ route('demo.login') }}" class="card">
+                        @csrf
+                        <div class="card-body rv-stack">
+                            <p class="mb-0">{{ __('demo_login_text') }}</p>
+                            <button class="btn custom-btn w-100" type="submit">{{ __('demo_login_button') }}</button>
+                        </div>
+                    </form>
+                @endif
+
                 <div class="card">
                     <div class="card-body">
                         <form method="POST" action="{{ route('login.authenticate') }}" class="rv-stack">
@@ -55,7 +65,9 @@
                     </div>
                 </div>
 
-                <p class="rv-auth__switch">Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a></p>
+                @unless (config('demo.enabled'))
+                    <p class="rv-auth__switch">Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a></p>
+                @endunless
         </div>
     </main>
 

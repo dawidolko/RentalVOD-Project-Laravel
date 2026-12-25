@@ -419,6 +419,8 @@ php artisan serve
 
 A Docker setup (application on port 8000, MySQL on 3307) is described in [.tools/docker](.tools/docker/README.md).
 
+The public demo, one small container with SQLite that is reset every night, is described in [deploy](deploy/README.md).
+
 ### Steps for Subsequent Runs
 
 1. **Navigate to the Project Directory:**

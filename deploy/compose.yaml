@@ -1,0 +1,36 @@
+# compose.yaml: the public demo of RentalVOD as one container, a compose project of its own. It publishes no port: it
+# joins the external network of the server's nginx (DEMO_NETWORK) under the name rentalvod and listens on port 3000. The
+# volume holds one SQLite file that is rebuilt from the sample data at every start and every night, so there is nothing
+# to back up. Settings come from DEMO_ENV, a file written once by deploy/init-env.sh; the image from DEMO_IMAGE in
+# deploy/.env, which deploy/release.sh writes.
+name: demo-rentalvod
+
+services:
+  web:
+    image: ${DEMO_IMAGE:?set DEMO_IMAGE in deploy/.env}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: ${DEMO_ENV:-/etc/demos/rentalvod.env}
+        required: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: 1.0
+    mem_limit: 160m
+    memswap_limit: 160m
+    volumes: ["data:/data"]
+    networks:
+      edge: {aliases: [rentalvod]}
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+networks:
+  edge:
+    external: true
+    name: ${DEMO_NETWORK:-skribly_edge}
+
+volumes:
+  data:

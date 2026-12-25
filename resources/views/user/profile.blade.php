@@ -326,7 +326,7 @@
                                                         {{-- Opinion --}}
                                                         @if ($existingOpinion)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
-                                                        @else
+                                                        @elseif (! config('demo.enabled'))
                                                             <button type="button" class="btn btn-secondary btn-sm"
                                                                     aria-expanded="false" aria-controls="review-form-{{ $loan->id }}"
                                                                     onclick="toggleReviewForm({{ $loan->id }}, this)">
@@ -372,10 +372,13 @@
                                                                 @csrf
                                                                 <fieldset>
                                                                     <legend style="font-size: var(--rv-text-base);">
-                                                                        Dane karty kredytowej
+                                                                        {{ config('demo.enabled') ? 'Płatność' : 'Dane karty kredytowej' }}
                                                                     </legend>
 
                                                                     <div class="rv-stack" style="gap: var(--rv-space-3);">
+                                                                        @if (config('demo.enabled'))
+                                                                            <p class="rv-field-hint mt-0">{{ __('demo_payment') }}</p>
+                                                                        @else
                                                                         <div>
                                                                             <label for="cardNumber-{{ $loan->id }}" class="form-label">Numer karty</label>
                                                                             <input type="text" id="cardNumber-{{ $loan->id }}" name="cardNumber"
@@ -399,6 +402,7 @@
                                                                                    aria-describedby="cvv-hint-{{ $loan->id }}">
                                                                             <span class="rv-field-hint" id="cvv-hint-{{ $loan->id }}">3 cyfry z tyłu karty.</span>
                                                                         </div>
+                                                                        @endif
 
                                                                         <button type="submit" class="btn btn-primary btn-sm">Zapłać</button>
                                                                     </div>
@@ -511,7 +515,7 @@
 
     @auth
         @if (Auth::user()->role_id != 1)
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script src="{{ asset('vendor/chart.js/chart.umd.min.js') }}"></script>
             <script>
                 // Server-supplied data for profile.js.
                 window.rvProfileData = {

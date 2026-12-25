@@ -45,10 +45,12 @@
                     <i class="bi bi-film" aria-hidden="true"></i>
                     Przeglądaj filmy
                 </a>
+                @unless (config('demo.enabled'))
                 <a href="mailto:rentalVOD@contact.com" class="btn btn-secondary">
                     <i class="bi bi-envelope" aria-hidden="true"></i>
                     Skontaktuj się z nami
                 </a>
+                @endunless
             </div>
         </div>
 

@@ -48,9 +48,9 @@
     'robots' => ($rvIsSearch || $rvFiltered) ? 'noindex, follow' : 'index, follow',
     'canonical' => $rvCanonical,
     'jsonLd' => $rvSchema,
-    'styles' => $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.css'],
+    'styles' => $rvIsSearch ? [] : [asset('vendor/nouislider/nouislider.min.css')],
     'scripts' => array_merge(
-        $rvIsSearch ? [] : ['https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.js', asset('js/priceSlider.js')],
+        $rvIsSearch ? [] : [asset('vendor/nouislider/nouislider.min.js'), asset('js/priceSlider.js')],
         [asset('js/magnification.js')]
     ),
 ])

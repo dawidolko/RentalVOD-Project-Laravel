@@ -121,7 +121,9 @@
                                 <li><a class="dropdown-item" href="{{ route('logout') }}"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Wyloguj się</a></li>
                             @else
                                 <li><a class="dropdown-item" href="{{ route('login') }}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Zaloguj się</a></li>
-                                <li><a class="dropdown-item" href="{{ route('register') }}"><i class="bi bi-person-plus" aria-hidden="true"></i>Załóż konto</a></li>
+                                @unless (config('demo.enabled'))
+                                    <li><a class="dropdown-item" href="{{ route('register') }}"><i class="bi bi-person-plus" aria-hidden="true"></i>Załóż konto</a></li>
+                                @endunless
                             @endif
                         </ul>
                     </div>
@@ -131,4 +133,5 @@
     </nav>
 </header>
 
+@include('layouts.demo-notice')
 @include('layouts.success-toast')

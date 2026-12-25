@@ -1,8 +1,6 @@
 <?php
 
-use App\Http\Middleware\LogActivity;
-use App\Http\Middleware\RedirectIfAuthenticated;
-use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\DemoMode;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-            //
+        $middleware->web(append: [DemoMode::class]);
     })
     
     ->withExceptions(function (Exceptions $exceptions) {

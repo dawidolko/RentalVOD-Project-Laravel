@@ -17,12 +17,14 @@
             <ul>
                 <li><a class="rv-hctl" href="{{ route('movies.index') }}">Katalog</a></li>
                 <li><a class="rv-hctl" href="{{ route('regulamin') }}">Regulamin</a></li>
+                @unless (config('demo.enabled'))
                 <li>
                     <a class="rv-hctl" href="mailto:rentalVOD@contact.com">
                         <i class="bi bi-envelope" aria-hidden="true"></i>
                         rentalVOD@contact.com
                     </a>
                 </li>
+                @endunless
             </ul>
         </nav>
     </div>

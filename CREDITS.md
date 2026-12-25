@@ -15,6 +15,13 @@ Third-party and generated material in this repository. The MIT licence in `LICEN
 | --- | --- | --- |
 | `public/vendor/bootstrap-icons/` | Bootstrap Icons 1.11.3, copyright The Bootstrap Authors | MIT, see `public/vendor/bootstrap-icons/LICENSE` |
 
+## Scripts
+
+| Files | Library | Licence |
+| --- | --- | --- |
+| `public/vendor/chart.js/` | Chart.js 4.5.1, copyright Chart.js Contributors | MIT, see `public/vendor/chart.js/LICENSE.md` |
+| `public/vendor/nouislider/` | noUiSlider 15.5.1, copyright Léon Gersen | MIT, see `public/vendor/nouislider/LICENSE.md` |
+
 ## Images
 
 - Film covers in `storage/app/public/img/` and `public/storage/img/` are neutral placeholders generated for this project: a colour gradient, a film strip border and the film title as text. They contain no studio artwork. Film titles are named only to identify the catalogue entries; the titles and the films belong to their owners.

@@ -21,7 +21,7 @@
 
                 <div class="video-container">
                     @if ($movie->video_path)
-                        <iframe src="https://www.youtube.com/embed/{{ $movie->video_path }}?rel=0"
+                        <iframe src="https://www.youtube-nocookie.com/embed/{{ $movie->video_path }}?rel=0"
                                 title="Odtwarzacz filmu {{ $movie->title }}"
                                 allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen></iframe>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\MoviesController;
@@ -30,11 +31,13 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
 
     Route::controller(AuthController::class)->group(function () {
         Route::get('/auth/login', 'login')->name('login');
-        Route::post('/auth/login', 'authenticate')->name('login.authenticate');
+        Route::post('/auth/login', 'authenticate')->middleware('throttle:login')->name('login.authenticate');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
         Route::post('/register', [AuthController::class, 'register']);
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
     });
+
+    Route::post('/demo/login', [DemoController::class, 'login'])->name('demo.login');
 
     Route::middleware(['auth'])->group(function () {
         Route::get('/profile', [UsersController::class, 'showProfile'])->name('user.profile');
