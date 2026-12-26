@@ -18,7 +18,7 @@ class CategoriesSeeder extends Seeder
             ['species' => 'Romans'],
             ['species' => 'Przygodowy'],
             ['species' => 'Thriller'],
-            ['species' => 'Naukowa-fikcja'],
+            ['species' => 'Science fiction'],
             ['species' => 'Dokumentalny'],
             ['species' => 'Animacja'],
             ['species' => 'Biograficzny'],
@@ -28,7 +28,7 @@ class CategoriesSeeder extends Seeder
             ['species' => 'Western'],
             ['species' => 'Sportowy'],
             ['species' => 'Kryminał'],
-            ['species' => 'Mystery'],
+            ['species' => 'Tajemnica'],
             ['species' => 'Rodzinny']
         ]);
     }

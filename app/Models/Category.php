@@ -14,4 +14,9 @@ class Category extends Model
         'id',
         'species',
     ];
+
+    public function movies()
+    {
+        return $this->hasMany(Movie::class, 'category_id');
+    }
 }

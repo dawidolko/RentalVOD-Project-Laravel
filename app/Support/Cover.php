@@ -3,13 +3,13 @@
 namespace App\Support;
 
 /**
- * The covers of the catalogue, drawn in code: a flat plate in two inks of the
+ * The cover of a film that has no picture, drawn in code: a flat plate in two inks of the
  * genre, one figure cut from plain shapes, and the title set over it
  * (resources/views/components/cover.blade.php). No studio artwork is used.
  *
  * A genre decides the inks and the figure; the title decides how the figure is
  * placed, so two films of one genre are relatives and not copies. The same
- * plate with the genre's name is the tile of that genre. The type is cream
+ * plate with the genre's name is the tile of a genre without pictures. The type is cream
  * (TYPE) and passes 4.5:1 on "ground" and on "shade"; the third ink, "light",
  * stays in the upper right corner, away from the type (tests/Unit/CoverTest.php).
  */
@@ -27,7 +27,7 @@ final class Cover
         'Romans' => ['#8a2a42', '#671d30', '#f4a7a0', 'pair'],
         'Przygodowy' => ['#5d4a12', '#43350b', '#f0a63c', 'ridges'],
         'Thriller' => ['#16393c', '#0d2628', '#e8663a', 'blinds'],
-        'Naukowa-fikcja' => ['#17323a', '#0e2127', '#8fd8c8', 'orbits'],
+        'Science fiction' => ['#17323a', '#0e2127', '#8fd8c8', 'orbits'],
         'Dokumentalny' => ['#454a38', '#31352a', '#d8d2b0', 'viewfinder'],
         'Animacja' => ['#0e5a54', '#0a423e', '#ff9a6b', 'bounce'],
         'Biograficzny' => ['#583a26', '#3f281a', '#e3b27a', 'print'],
@@ -37,9 +37,12 @@ final class Cover
         'Western' => ['#843b16', '#642a0d', '#f0c060', 'mesa'],
         'Sportowy' => ['#1f5c39', '#154429', '#f3ead2', 'track'],
         'Kryminał' => ['#2b2928', '#171515', '#f2c14e', 'tape'],
-        'Mystery' => ['#2d3237', '#1c2024', '#c9d66b', 'stairs'],
+        'Tajemnica' => ['#2d3237', '#1c2024', '#c9d66b', 'stairs'],
         'Rodzinny' => ['#1f566a', '#164050', '#ffc857', 'balls'],
     ];
+
+    /** The names two genres had in the first sample catalogue, which older databases still hold. */
+    private const FORMER = ['Naukowa-fikcja' => 'Science fiction', 'Mystery' => 'Tajemnica'];
 
     private function __construct(
         public readonly string $ground,
@@ -54,7 +57,7 @@ final class Cover
     public static function for(string $title, ?string $genre): self
     {
         $plates = array_values(self::PLATES);
-        $plate = self::PLATES[$genre] ?? $plates[crc32((string) $genre) % count($plates)];
+        $plate = self::PLATES[self::FORMER[$genre] ?? $genre] ?? $plates[crc32((string) $genre) % count($plates)];
 
         $seed = crc32($title);
         /* Every other title turns the two dark inks round. */

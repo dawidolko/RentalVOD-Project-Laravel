@@ -10,7 +10,6 @@ use Database\Seeders\MoviesSeeder;
 use Database\Seeders\UsersSeeder;
 use Database\Seeders\LoansSeeder;
 use Database\Seeders\OpinionsSeeder;
-use Database\Seeders\LoansMoviesSeeder;
 use Database\Seeders\CategoriesSeeder;
 
 class DatabaseSeeder extends Seeder
@@ -23,8 +22,8 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UsersSeeder::class,
             LoansSeeder::class,
-            LoansMoviesSeeder::class,
             OpinionsSeeder::class,
+            FriendsSeeder::class,
         ]);
         User::all()->each(function ($user) {
             if (!$user->referralCode) {
@@ -37,7 +36,8 @@ class DatabaseSeeder extends Seeder
             if (!$user->loyaltyPoints) {
                 LoyaltyPoint::create([
                     'user_id' => $user->id,
-                    'points' => 0
+                    /* Anna, the customer of the public demo, is one paid rental away from a free one. */
+                    'points' => $user->email === config('demo.account') ? 40 : 0
                 ]);
             }
         });

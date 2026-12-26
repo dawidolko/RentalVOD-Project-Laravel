@@ -1,0 +1,2274 @@
+{
+  "films": [
+    {
+      "slug": "safety-last",
+      "title": "Jeszcze wyżej!",
+      "original_title": "Safety Last!",
+      "description": "Sprzedawca z domu towarowego pisze narzeczonej, że zrobił karierę, a ona przyjeżdża to zobaczyć. Żeby zarobić tysiąc dolarów, obiecuje tłumowi człowieka, który wejdzie po ścianie wieżowca, i na koniec musi wspiąć się sam. Stąd pochodzi słynny kadr z zegarem wysoko nad ulicą.",
+      "genre": "Komedia",
+      "director": "Fred C. Newmeyer, Sam Taylor",
+      "starring": "Harold Lloyd, Mildred Davis, Bill Strother, Noah Young",
+      "country": "Stany Zjednoczone",
+      "year": 1923,
+      "minutes": 73,
+      "rate": 8.4,
+      "price_day": 9,
+      "focus": "50% 35%",
+      "article": "https://en.wikipedia.org/wiki/Safety_Last!",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Safety Last!”: Harold Lloyd w tłumie klientek domu towarowego",
+          "source": "https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna wisi na wskazówce wielkiego zegara na ścianie wieżowca, daleko w dole ulica",
+          "source": "https://commons.wikimedia.org/wiki/File:De_Amerikaanse_komiek_Harold_Lloyd_%281893-1971%29_in_een_beroemde_sc%C3%A8ne_uit_zijn_film_Safety_Last,_SFA002014420.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Tramwaj obwieszony pasażerami na ulicy",
+          "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+          "author": "Fred C. Newmeyer / Sam Taylor",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna w słomkowym kapeluszu wspina się po ścianie wysoko nad ulicą",
+          "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+          "author": "Fred C. Newmeyer / Sam Taylor",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Tłum klientek przy ladzie domu towarowego",
+          "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+          "author": "Fred C. Newmeyer / Sam Taylor",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm",
+        "author": "Fred C. Newmeyer / Sam Taylor",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "charade",
+      "title": "Szarada",
+      "original_title": "Charade",
+      "description": "Regina wraca do Paryża: mieszkanie jest puste, a mąż nie żyje. Trzej mężczyźni chcą od niej pieniędzy, o których nigdy nie słyszała, a czwarty, który co chwilę zmienia nazwisko, proponuje pomoc. Romans, żart i zagadka w jednym.",
+      "genre": "Romans",
+      "director": "Stanley Donen",
+      "starring": "Cary Grant, Audrey Hepburn, Walter Matthau, James Coburn, George Kennedy",
+      "country": "Stany Zjednoczone",
+      "year": 1963,
+      "minutes": 113,
+      "rate": 8.6,
+      "price_day": 14,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/Charade_%281963_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Charade” z rysunkami Cary’ego Granta i Audrey Hepburn",
+          "source": "https://commons.wikimedia.org/wiki/File:Charade_%281963_poster%29.jpg",
+          "author": "Universal Pictures Co., Inc",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna w garniturze i kobieta w czerwonym płaszczu jedzą lody nad Sekwaną",
+          "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+          "author": "Stanley Donen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Kobieta siedzi pod żółtym parasolem na tarasie w górach",
+          "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+          "author": "Stanley Donen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna i kobieta w czerni rozmawiają przy stoliku w bistro",
+          "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+          "author": "Stanley Donen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Kobieta w żółtym płaszczu czeka w parku",
+          "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+          "author": "Stanley Donen",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 33,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Charade_(Stanley_Donen,_1963).webm",
+        "author": "Stanley Donen",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "sintel",
+      "title": "Sintel",
+      "original_title": "Sintel",
+      "description": "Samotna dziewczyna opatrzyła kiedyś ranne smocze pisklę i nazwała je Łuska. Gdy porywa je dorosły smok, Sintel rusza za nim przez góry, lasy i pustynie. Szuka tak długo, że nie zauważa, ile lat minęło.",
+      "genre": "Fantasy",
+      "director": "Colin Levy",
+      "starring": "Halina Reijn, Thom Hoffman",
+      "country": "Holandia",
+      "year": 2010,
+      "minutes": 15,
+      "rate": 8.5,
+      "price_day": 6,
+      "focus": "75% 40%",
+      "article": "https://en.wikipedia.org/wiki/Sintel",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Sintel”: dziewczyna z włócznią, nad nią głowa smoka",
+          "source": "https://commons.wikimedia.org/wiki/File:Sintel_poster.jpg",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "still",
+          "alt": "Dziewczyna siedzi na krawędzi skały nad doliną we mgle",
+          "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Rudowłosa dziewczyna patrzy w górę na targowej uliczce",
+          "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dziewczyna stoi na dachu i patrzy na miasto o zachodzie słońca",
+          "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Wędrowczyni w kapturze wśród ośnieżonych skał",
+          "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        }
+      ],
+      "recording": {
+        "seconds": 30,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+        "author": "Blender Foundation",
+        "licence": "CC BY 3.0"
+      }
+    },
+    {
+      "slug": "the-general",
+      "title": "Generał",
+      "original_title": "The General",
+      "description": "Maszynista Johnnie kocha dwie rzeczy: swoją lokomotywę i Annabelle Lee. Gdy szpiedzy wroga porywają pierwszą razem z drugą na pokładzie, rusza w pościg sam: pieszo, drezyną i parowozem. Keaton robił wszystkie te sztuczki na prawdziwych, jadących pociągach.",
+      "genre": "Akcja",
+      "director": "Buster Keaton, Clyde Bruckman",
+      "starring": "Buster Keaton, Marion Mack, Glen Cavender, Jim Farley",
+      "country": "Stany Zjednoczone",
+      "year": 1926,
+      "minutes": 79,
+      "rate": 8.8,
+      "price_day": 10,
+      "focus": "50% 45%",
+      "article": "https://en.wikipedia.org/wiki/The_General_%281926_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The General”: rysowany Buster Keaton przy armacie",
+          "source": "https://commons.wikimedia.org/wiki/File:The_General_%281926%29_-_Movie_Poster_2.png",
+          "author": "United Artists Corporation",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna siedzi na zderzaku jadącej lokomotywy i trzyma ciężką belkę",
+          "source": "https://commons.wikimedia.org/wiki/File:Buster_Keaton_on_the_cow-catcher_in_The_General.jpg",
+          "author": "Buster Keaton Productions",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Armata toczy się na wagonie za parowozem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+          "author": "Clyde Bruckman, Buster Keaton",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dym nad rzeką i zawalonym mostem kolejowym",
+          "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+          "author": "Clyde Bruckman, Buster Keaton",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Kobieta z warkoczem i mężczyzna w mundurze w ciemnym pokoju",
+          "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+          "author": "Clyde Bruckman, Buster Keaton",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926).webm",
+        "author": "Clyde Bruckman, Buster Keaton",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-phantom-of-the-opera",
+      "title": "Upiór w operze",
+      "original_title": "The Phantom of the Opera",
+      "description": "Pod Operą Paryską mieszka człowiek w masce. Chce, żeby młoda śpiewaczka Christine dostała główną rolę, i nie cofnie się przed niczym: ani przed dyrekcją, ani przed żyrandolem nad widownią.",
+      "genre": "Horror",
+      "director": "Rupert Julian",
+      "starring": "Lon Chaney, Mary Philbin, Norman Kerry, Arthur Edmund Carewe",
+      "country": "Stany Zjednoczone",
+      "year": 1925,
+      "minutes": 107,
+      "rate": 7.9,
+      "price_day": 10,
+      "focus": "50% 60%",
+      "article": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_%281925_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Phantom of the Opera”: postać w czerwieni nad Paryżem",
+          "source": "https://commons.wikimedia.org/wiki/File:Phantom_of_the_opera_1925_poster.jpg",
+          "author": "Universal Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Goście w strojach balowych na wielkich schodach Opery Paryskiej",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_%28SAYRE_14381%29.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Baletnice przy dekoracji w kształcie paszczy potwora",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+          "author": "Rupert Julian",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Postać w pelerynie w łodzi pod kamiennym łukiem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+          "author": "Rupert Julian",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Upiór w czerwonym stroju schodzi po schodach balu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+          "author": "Rupert Julian",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 35,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).webm",
+        "author": "Rupert Julian",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "big-buck-bunny",
+      "title": "Wielki królik Bunny",
+      "original_title": "Big Buck Bunny",
+      "description": "Ogromny, łagodny królik wychodzi z nory, wącha kwiaty i podziwia motyle. Trzy gryzonie rzucają w niego orzechami i psują mu poranek. Królik długo to znosi, a potem zaczyna szykować pułapki. Film bez jednego słowa.",
+      "genre": "Animacja",
+      "director": "Sacha Goedegebure",
+      "starring": null,
+      "country": "Holandia",
+      "year": 2008,
+      "minutes": 10,
+      "rate": 8.2,
+      "price_day": 4,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/Big_Buck_Bunny",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Big Buck Bunny”: królik i trzy gryzonie nad niebieskim tytułem",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "still",
+          "alt": "Wielki królik uśmiecha się na leśnej polanie",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Latająca wiewiórka chwyta różowego motyla",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Królik przeciąga się przed swoją norą",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Królik stoi na łące i patrzy w bok",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        }
+      ],
+      "recording": {
+        "seconds": 30,
+        "whole": false,
+        "sound": "wordless",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+        "author": "Blender Foundation",
+        "licence": "CC BY 3.0"
+      }
+    },
+    {
+      "slug": "night-of-the-living-dead",
+      "title": "Noc żywych trupów",
+      "original_title": "Night of the Living Dead",
+      "description": "Siedem osób zabija deskami okna domu na wsi w Pensylwanii, bo zmarli zaczęli chodzić. Radio nie pomaga, a zamknięci w środku nie pomagają sobie nawzajem. Od tego filmu zaczyna się nowoczesne kino o zombie.",
+      "genre": "Horror",
+      "director": "George A. Romero",
+      "starring": "Duane Jones, Judith O’Dea, Karl Hardman, Marilyn Eastman",
+      "country": "Stany Zjednoczone",
+      "year": 1968,
+      "minutes": 96,
+      "rate": 8.2,
+      "price_day": 11,
+      "focus": "50% 35%",
+      "article": "https://en.wikipedia.org/wiki/Night_of_the_Living_Dead",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Night of the Living Dead” złożony z czarno-białych kadrów",
+          "source": "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Grupa zombie idzie nocą przez trawę",
+          "source": "https://commons.wikimedia.org/wiki/File:Zombies_NightoftheLivingDead.jpg",
+          "author": "George A. Romero",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Samochód jedzie krętą drogą przez cmentarz",
+          "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+          "author": "George A. Romero",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna w jasnej koszuli siedzi przy pianinie",
+          "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+          "author": "George A. Romero",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Stary telewizor na krześle między strzelbami",
+          "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+          "author": "George A. Romero",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 34,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1968).webm",
+        "author": "George A. Romero",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "a-trip-to-the-moon",
+      "title": "Podróż na Księżyc",
+      "original_title": "Le Voyage dans la Lune",
+      "description": "Astronomowie każą się wystrzelić na Księżyc w pocisku z armaty, spotykają Selenitów mieszkających pod jego powierzchnią i muszą szybko uciekać do domu. Méliès film wyreżyserował, zagrał w nim profesora i zbudował wszystkie dekoracje.",
+      "genre": "Science fiction",
+      "director": "Georges Méliès",
+      "starring": "Georges Méliès, Bleuette Bernon, François Lallement, Henri Delannoy",
+      "country": "Francja",
+      "year": 1902,
+      "minutes": 14,
+      "rate": 8.9,
+      "price_day": 5,
+      "focus": "45% 45%",
+      "article": "https://en.wikipedia.org/wiki/A_Trip_to_the_Moon",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Szkic Georgesa Mélièsa do filmu: Księżyc z rakietą w oku",
+          "source": "https://commons.wikimedia.org/wiki/File:Voyage_dans_la_Lune_affiche.jpg",
+          "author": "Georges Méliès",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Księżyc z ludzką twarzą i rakietą wbitą w oko",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Trip_to_the_Moon_%28Le_Voyage_dans_la_Lune%29.jpg",
+          "author": "Breve Storia del Cinema",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Robotnicy budują pocisk w warsztacie",
+          "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+          "author": "Georges Méliès",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Załoga w mundurach stoi przy wielkiej armacie",
+          "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+          "author": "Georges Méliès",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Astronomowie w jaskini wśród ogromnych grzybów",
+          "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+          "author": "Georges Méliès",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 766,
+        "whole": true,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+        "author": "Georges Méliès",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-stranger",
+      "title": "Intruz",
+      "original_title": "The Stranger",
+      "description": "Śledczy jedzie za tropem do miasteczka w Connecticut. Mieszka tam człowiek, który ukrył swoją przeszłość, uczy w szkole i ma się ożenić z córką sędziego. Jego jedyna słabość to stary zegar na wieży kościoła.",
+      "genre": "Thriller",
+      "director": "Orson Welles",
+      "starring": "Orson Welles, Edward G. Robinson, Loretta Young, Philip Merivale",
+      "country": "Stany Zjednoczone",
+      "year": 1946,
+      "minutes": 95,
+      "rate": 7.8,
+      "price_day": 10,
+      "focus": "45% 25%",
+      "article": "https://en.wikipedia.org/wiki/The_Stranger_%281946_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Stranger” z twarzami trojga głównych aktorów",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Stranger_%281946_film_poster%29.jpg",
+          "author": "RKO Radio Pictures, Inc",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna stoi przy tarczy wieżowego zegara obok rzeźby anioła z mieczem",
+          "source": "https://commons.wikimedia.org/wiki/File:Franz_Kindler_%28The_Stranger%29.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Pan młody i panna młoda w welonie na weselu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Stranger_(Orson_Welles,_1946).webm",
+          "author": "Orson Welles",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dwaj mężczyźni siedzą w łodzi na jeziorze",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Stranger_(Orson_Welles,_1946).webm",
+          "author": "Orson Welles",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Mężczyzna stoi pod szkolnym zegarem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Stranger_(Orson_Welles,_1946).webm",
+          "author": "Orson Welles",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "muted",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Stranger_(Orson_Welles,_1946).webm",
+        "author": "Orson Welles",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "sprite-fright",
+      "title": "Leśne skrzaty",
+      "original_title": "Sprite Fright",
+      "description": "Nastolatki rozbijają obóz w starym lesie, puszczają głośną muzykę i nie sprzątają po sobie. Mieszkające tam skrzaty w kapeluszach grzybów częstują gości herbatą z mięty. Są urocze, dopóki ktoś nie skrzywdzi lasu.",
+      "genre": "Komedia",
+      "director": "Matthew Luhn, Hjalti Hjálmarsson",
+      "starring": null,
+      "country": "Holandia",
+      "year": 2021,
+      "minutes": 10,
+      "rate": 8.0,
+      "price_day": 6,
+      "focus": "50% 45%",
+      "article": "https://studio.blender.org/projects/sprite-fright/",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Sprite Fright”: przestraszone nastolatki, wokół nich skrzaty",
+          "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright-movie_poster.jpg",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "still",
+          "alt": "Trzy zielone skrzaty w czerwonych kapeluszach grzybów i rząd biedronek",
+          "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Nastolatki z radiem rozmawiają ze skrzatem",
+          "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Skrzat z włócznią, za nim w ciemności dziesiątki świecących oczu",
+          "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Rozzłoszczony skrzat z nożem",
+          "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "recording": {
+        "seconds": 29,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+        "author": "Blender Studio",
+        "licence": "CC BY 4.0"
+      }
+    },
+    {
+      "slug": "sherlock-jr",
+      "title": "Młody Sherlock Holmes",
+      "original_title": "Sherlock Jr.",
+      "description": "Kinooperator, który uczy się na detektywa, zostaje oskarżony o kradzież zegarka. Zasypia przy projektorze i we śnie wchodzi w film na ekranie, gdzie jest najlepszym detektywem świata.",
+      "genre": "Komedia",
+      "director": "Buster Keaton",
+      "starring": "Buster Keaton, Kathryn McGuire, Joe Keaton, Ward Crane",
+      "country": "Stany Zjednoczone",
+      "year": 1924,
+      "minutes": 45,
+      "rate": 8.6,
+      "price_day": 7,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/Sherlock_Jr.",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Sherlock, Jr.”: Buster Keaton z lupą i książką o detektywach",
+          "source": "https://commons.wikimedia.org/wiki/File:Sherlock_jr_poster.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Widownia małego kina patrzy na ekran, na którym widać mężczyznę z cylindrem",
+          "source": "https://commons.wikimedia.org/wiki/File:Silent_film_theater_in_Sherlock_Jr.,_1924,_with_Buster_Keaton.png",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Buster Keaton ogląda lupą własną dłoń",
+          "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+          "author": "Buster Keaton",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Kinooperator śpi przy projektorze, a jego sen wstaje obok",
+          "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+          "author": "Buster Keaton",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Mężczyzna jedzie na kierownicy motocykla bez kierowcy",
+          "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+          "author": "Buster Keaton",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Jr._(1924).webm",
+        "author": "Buster Keaton",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "metropolis",
+      "title": "Metropolis",
+      "original_title": "Metropolis",
+      "description": "Bogaci mieszkają w wieżach, a robotnicy pod maszynami, które utrzymują miasto w ruchu. Syn władcy miasta idzie za młodą kobietą pod ziemię, a wynalazca nadaje jej twarz maszynie.",
+      "genre": "Science fiction",
+      "director": "Fritz Lang",
+      "starring": "Brigitte Helm, Gustav Fröhlich, Alfred Abel, Rudolf Klein-Rogge",
+      "country": "Niemcy",
+      "year": 1927,
+      "minutes": 153,
+      "rate": 8.7,
+      "price_day": 12,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/Metropolis_%281927_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Metropolis”: miasto z piętrzących się wieżowców",
+          "source": "https://commons.wikimedia.org/wiki/File:Boris_Bilinski_%281900-1948%29_Plakat_f%C3%BCr_den_Film_Metropolis_%281%29.jpg",
+          "author": "Boris Bilinsky",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Wynalazca pokazuje eleganckiemu mężczyźnie robota o kobiecej sylwetce",
+          "source": "https://commons.wikimedia.org/wiki/File:Metropolis_Joh_Fredersen,_Rotwang_and_Maschinenmensch_by_Horst_von_Harbou.jpg",
+          "author": "Horst von Harbou",
+          "licence": "domena publiczna"
+        }
+      ]
+    },
+    {
+      "slug": "nosferatu",
+      "title": "Nosferatu",
+      "original_title": "Nosferatu: Eine Symphonie des Grauens",
+      "description": "Młody pośrednik jedzie w Karpaty, żeby sprzedać dom hrabiemu Orlokowi. Hrabia płynie za nim do Wisborga, a statek przywozi do portu szczury i zarazę. Jeden z pierwszych filmów o wampirze.",
+      "genre": "Horror",
+      "director": "F. W. Murnau",
+      "starring": "Max Schreck, Gustav von Wangenheim, Greta Schröder, Alexander Granach",
+      "country": "Niemcy",
+      "year": 1922,
+      "minutes": 94,
+      "rate": 8.5,
+      "price_day": 9,
+      "focus": "50% 35%",
+      "article": "https://en.wikipedia.org/wiki/Nosferatu",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Hrabia Orlok na pokładzie statku, sfotografowany od dołu",
+          "source": "https://commons.wikimedia.org/wiki/File:Film_Nosferatu_%28van_F,_SFA008003709.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Hrabia Orlok stoi w wąskich, łukowych drzwiach zamku",
+          "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_%281922%29_-_Count_Orlok_Standing_In_A_Wooden_Doorway_%28Greyscale%29.png",
+          "author": "F. W. Murnau / Henrik Galeen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Dwie postacie wchodzą nocą w ciemną bramę",
+          "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+          "author": "F. W. Murnau / Henrik Galeen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Żaglowiec na spokojnym morzu",
+          "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+          "author": "F. W. Murnau / Henrik Galeen",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Dłoń wysuwa się zza zasłony obok łóżka",
+          "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+          "author": "F. W. Murnau / Henrik Galeen",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm",
+        "author": "F. W. Murnau / Henrik Galeen",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "spring",
+      "title": "Wiosna",
+      "original_title": "Spring",
+      "description": "Wysoko nad chmurami mieszka pasterka ze swoim psem. Zima nie skończy się sama: oboje schodzą do zamarzniętego lasu, żeby obudzić stare duchy i sprowadzić wiosnę. Film bez dialogów.",
+      "genre": "Animacja",
+      "director": "Andreas Goralczyk",
+      "starring": null,
+      "country": "Holandia",
+      "year": 2019,
+      "minutes": 8,
+      "rate": 8.3,
+      "price_day": 5,
+      "focus": "50% 35%",
+      "article": "https://en.wikipedia.org/wiki/Spring_(2019_film)",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Spring”: mała postać z kosturem przed ogromnym rogatym duchem",
+          "source": "https://commons.wikimedia.org/wiki/File:Spring2019AlphaPosterBlender.jpg",
+          "author": "Blender Foundation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "still",
+          "alt": "Pasterka z kosturem i pies na skale, w tle ośnieżone góry",
+          "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+          "author": "Andy Goralczyk / Blender Foundation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Pasterka klęczy przy swoim psie",
+          "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+          "author": "Andy Goralczyk / Blender Foundation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Pasterka w mroku przed ogromnym rogatym stworzeniem",
+          "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+          "author": "Andy Goralczyk / Blender Foundation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Pasterka trzyma świecący kawałek drewna",
+          "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+          "author": "Andy Goralczyk / Blender Foundation",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "recording": {
+        "seconds": 30,
+        "whole": false,
+        "sound": "wordless",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+        "author": "Andy Goralczyk / Blender Foundation",
+        "licence": "CC BY 4.0"
+      }
+    },
+    {
+      "slug": "his-girl-friday",
+      "title": "Dziewczyna Piętaszek",
+      "original_title": "His Girl Friday",
+      "description": "Redaktor naczelny dowiaduje się, że jego najlepsza reporterka i była żona wychodzi za mąż i rzuca zawód. Żeby ją zatrzymać, ma jeden dzień, jedną egzekucję i żadnych skrupułów. Film słynie z bardzo szybkich dialogów.",
+      "genre": "Komedia",
+      "director": "Howard Hawks",
+      "starring": "Cary Grant, Rosalind Russell, Ralph Bellamy, Gene Lockhart",
+      "country": "Stany Zjednoczone",
+      "year": 1940,
+      "minutes": 92,
+      "rate": 8.3,
+      "price_day": 11,
+      "focus": "50% 15%",
+      "article": "https://en.wikipedia.org/wiki/His_Girl_Friday",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „His Girl Friday” z Carym Grantem i Rosalind Russell",
+          "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_%281940_poster%29_crop.jpg",
+          "author": "Columbia Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna i kobieta w kapeluszu mierzą się wzrokiem w redakcji gazety",
+          "source": "https://commons.wikimedia.org/wiki/File:His-Girl-Friday-Grant-Russell.jpg",
+          "author": "Columbia Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Redaktor w garniturze siedzi za biurkiem z telefonami",
+          "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+          "author": "Howard Hawks",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Kobieta zasłania usta, wokół niej dziennikarze w kapeluszach",
+          "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+          "author": "Howard Hawks",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Redaktor rozmawia przez telefon, obok stoi reporterka",
+          "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+          "author": "Howard Hawks",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 35,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940,_SDR).webm",
+        "author": "Howard Hawks",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-cabinet-of-dr-caligari",
+      "title": "Gabinet doktora Caligari",
+      "original_title": "Das Cabinet des Dr. Caligari",
+      "description": "Na jarmark w Holstenwall przyjeżdża doktor z lunatykiem, który przepowiada przyszłość, i w miasteczku zaczynają ginąć ludzie. Ulice, okna i cienie są tu namalowane i ani jedna ściana nie stoi prosto.",
+      "genre": "Horror",
+      "director": "Robert Wiene",
+      "starring": "Werner Krauss, Conrad Veidt, Lil Dagover, Friedrich Feher",
+      "country": "Niemcy",
+      "year": 1920,
+      "minutes": 74,
+      "rate": 8.4,
+      "price_day": 8,
+      "focus": "50% 40%",
+      "article": "https://en.wikipedia.org/wiki/The_Cabinet_of_Dr._Caligari",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Das Cabinet des Dr. Caligari” z lunatykiem niosącym kobietę",
+          "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.JPG",
+          "author": "Rudolf Ledl / Fritz Bernhard",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Malowane miasteczko z krzywymi domami na wzgórzu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr_Caligari_Holstenwall.jpg",
+          "author": "Robert Wiene",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Mężczyzna w cylindrze, lunatyk i przestraszona kobieta",
+          "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+          "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna w czerni idzie krzywą ścieżką",
+          "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+          "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Napisy „Caligari” pojawiają się w powietrzu wokół mężczyzny",
+          "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+          "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm",
+        "author": "Robert Wiene / Carl Mayer / Hans Janowitz",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-thief-of-bagdad",
+      "title": "Złodziej z Bagdadu",
+      "original_title": "The Thief of Bagdad",
+      "description": "Złodziej zakochuje się w córce kalifa i rusza po najrzadszy skarb świata: przez dolinę ognia, jaskinię drzew i dno morza. Trzej książęta próbują zdobyć jej rękę przed nim. Latający dywan i skrzydlaty koń w dekoracjach wysokich na kilka pięter.",
+      "genre": "Fantasy",
+      "director": "Raoul Walsh",
+      "starring": "Douglas Fairbanks, Julanne Johnston, Anna May Wong, Snitz Edwards",
+      "country": "Stany Zjednoczone",
+      "year": 1924,
+      "minutes": 140,
+      "rate": 7.9,
+      "price_day": 9,
+      "focus": "50% 40%",
+      "article": "https://en.wikipedia.org/wiki/The_Thief_of_Bagdad_%281924_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Thief of Bagdad”: jeździec na skrzydlatym koniu nad miastem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Thief_of_Bagdad_%281924%29_-_film_poster.jpg",
+          "author": "Anton Grot",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Księżniczka na łożu w wielkiej sali pałacu, wokół dworzanie",
+          "source": "https://commons.wikimedia.org/wiki/File:Le_Voleur_de_Bagdad_1924_Julanne_Johnston_la_princesse.jpg",
+          "author": "Raoul Walsh",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Dwie osoby siedzą przy łożu pod wysokim baldachimem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Thief_of_Bagdad_(1924).webm",
+          "author": "Douglas Fairbanks / Raoul Walsh",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Tłum pod wysoką bramą pałacu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Thief_of_Bagdad_(1924).webm",
+          "author": "Douglas Fairbanks / Raoul Walsh",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Złodziej wśród kłębów magicznego dymu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Thief_of_Bagdad_(1924).webm",
+          "author": "Douglas Fairbanks / Raoul Walsh",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Thief_of_Bagdad_(1924).webm",
+        "author": "Douglas Fairbanks / Raoul Walsh",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "tears-of-steel",
+      "title": "Łzy ze stali",
+      "original_title": "Tears of Steel",
+      "description": "Thom rzuca dziewczynę, bo boi się jej mechanicznej ręki. Czterdzieści lat później Amsterdam niszczą roboty. Naukowcy i żołnierze zbierają się w kościele Oude Kerk i odgrywają tamto rozstanie od nowa, żeby ocalić świat.",
+      "genre": "Science fiction",
+      "director": "Ian Hubert",
+      "starring": "Derek de Lint, Sergio Hasselbaink, Rogier Schippers, Vanja Rukavina, Denise Rebergen",
+      "country": "Holandia",
+      "year": 2012,
+      "minutes": 12,
+      "rate": 7.6,
+      "price_day": 6,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/Tears_of_Steel",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Tears of Steel”: ogromna mechaniczna dłoń nad miastem",
+          "source": "https://commons.wikimedia.org/wiki/File:Tos-poster.png",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna stoi na moście naprzeciw wielkiego robota",
+          "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Para rozmawia na moście nad kanałem w Amsterdamie",
+          "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Troje naukowców patrzy z napięciem w jedną stronę",
+          "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Robot z bliska przy barierce mostu",
+          "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+          "author": "Blender Foundation",
+          "licence": "CC BY 3.0"
+        }
+      ],
+      "recording": {
+        "seconds": 30,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+        "author": "Blender Foundation",
+        "licence": "CC BY 3.0"
+      }
+    },
+    {
+      "slug": "my-man-godfrey",
+      "title": "Mój pan mąż",
+      "original_title": "My Man Godfrey",
+      "description": "W grze towarzyskiej bogata panna musi znaleźć „zapomnianego człowieka” i przywozi Godfreya z miejskiego wysypiska. Zatrudnia go jako kamerdynera, a on okazuje się jedyną rozsądną osobą w domu.",
+      "genre": "Komedia",
+      "director": "Gregory La Cava",
+      "starring": "William Powell, Carole Lombard, Alice Brady, Gail Patrick",
+      "country": "Stany Zjednoczone",
+      "year": 1936,
+      "minutes": 94,
+      "rate": 8.0,
+      "price_day": 9,
+      "focus": "50% 20%",
+      "article": "https://en.wikipedia.org/wiki/My_Man_Godfrey",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „My Man Godfrey” z rysunkiem pary głównych bohaterów",
+          "source": "https://commons.wikimedia.org/wiki/File:My_Man_Godfrey_%281936_poster_-_Style_C%29.jpg",
+          "author": "Karoly Grosz",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Dwie kobiety w wieczorowych sukniach i mężczyzna we fraku między nimi",
+          "source": "https://commons.wikimedia.org/wiki/File:Carole_Lombard,_William_Powell_and_Gail_Patrick_My_Man_Godfrey_still.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Kobieta w białym futrze i mężczyzna we fraku w tłumie gości",
+          "source": "https://archive.org/details/MyManGodfrey1936",
+          "author": "Gregory La Cava",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Kobieta wyciera naczynia, obok stoi lokaj w fartuchu",
+          "source": "https://archive.org/details/MyManGodfrey1936",
+          "author": "Gregory La Cava",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Goście przed nocnym lokalem „The Dump” pod mostem",
+          "source": "https://archive.org/details/MyManGodfrey1936",
+          "author": "Gregory La Cava",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "muted",
+        "captions": false,
+        "source": "https://archive.org/details/MyManGodfrey1936",
+        "author": "Gregory La Cava",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-kid",
+      "title": "Brzdąc",
+      "original_title": "The Kid",
+      "description": "Włóczęga znajduje porzucone niemowlę, próbuje je komuś oddać, a w końcu wychowuje sam na poddaszu. Pięć lat później prowadzą razem mały interes: chłopiec wybija szyby, a włóczęga je wstawia.",
+      "genre": "Rodzinny",
+      "director": "Charlie Chaplin",
+      "starring": "Charlie Chaplin, Jackie Coogan, Edna Purviance, Carl Miller",
+      "country": "Stany Zjednoczone",
+      "year": 1921,
+      "minutes": 68,
+      "rate": 8.8,
+      "price_day": 9,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/The_Kid_%281921_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Kid”: Charlie Chaplin przytula chłopca",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Kid_%281921%29_poster.jpg",
+          "author": "First National",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mały chłopiec w za dużej czapce siedzi na krawężniku",
+          "source": "https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2424.jpg",
+          "author": "Charles Chaplin Productions (US)",
+          "licence": "domena publiczna"
+        }
+      ]
+    },
+    {
+      "slug": "the-gold-rush",
+      "title": "Gorączka złota",
+      "original_title": "The Gold Rush",
+      "description": "Samotny poszukiwacz szuka złota w Klondike, dzieli chatę z głodnym olbrzymem i gotuje na obiad własny but. Zakochuje się w dziewczynie z sali tanecznej, która prawie go nie zauważa.",
+      "genre": "Przygodowy",
+      "director": "Charlie Chaplin",
+      "starring": "Charlie Chaplin, Mack Swain, Georgia Hale, Tom Murray",
+      "country": "Stany Zjednoczone",
+      "year": 1925,
+      "minutes": 95,
+      "rate": 8.6,
+      "price_day": 9,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/The_Gold_Rush",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Gold Rush”: Chaplin siedzi na progu chaty",
+          "source": "https://commons.wikimedia.org/wiki/File:Gold_rush_poster.jpg",
+          "author": "Charles Chaplin Productions / United Artists",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Trzej mężczyźni w zatłoczonej sali tanecznej",
+          "source": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin,_Mack_Swain_and_Tiny_Sandford_in_The_Gold_Rush.jpg",
+          "author": "Charles Chaplin Productions",
+          "licence": "domena publiczna"
+        }
+      ]
+    },
+    {
+      "slug": "charge",
+      "title": "Ładunek",
+      "original_title": "Charge",
+      "description": "W zimnym świecie bez prądu stary człowiek włamuje się do fabryki baterii. Pilnuje jej robot, który nie zamierza go wypuścić. Krótka, gęsta walka na klucz francuski i farbę w spreju, bez jednego słowa.",
+      "genre": "Akcja",
+      "director": "Hjalti Hjálmarsson",
+      "starring": null,
+      "country": "Holandia",
+      "year": 2022,
+      "minutes": 4,
+      "rate": 7.7,
+      "price_day": 4,
+      "focus": "60% 30%",
+      "article": "https://studio.blender.org/projects/charge/",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Charge”: starzec z mechaniczną ręką i robot nad nim",
+          "source": "https://commons.wikimedia.org/wiki/File:Charge-movie_poster.jpg",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "still",
+          "alt": "Brodaty mężczyzna z kluczem kuca wśród iskier i dymu",
+          "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Mężczyzna patrzy na świecącą na zielono baterię",
+          "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Robot z głową zachlapaną różową farbą",
+          "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Mężczyzna wkłada baterię do piersi małego robota przy ogniu",
+          "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+          "author": "Blender Studio",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "recording": {
+        "seconds": 30,
+        "whole": false,
+        "sound": "wordless",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+        "author": "Blender Studio",
+        "licence": "CC BY 4.0"
+      }
+    },
+    {
+      "slug": "sunrise",
+      "title": "Wschód słońca",
+      "original_title": "Sunrise: A Song of Two Humans",
+      "description": "Kobieta z miasta namawia rolnika, żeby utopił żonę. On nie potrafi tego zrobić, ona ucieka, a potem spędzają razem dzień w wielkim mieście i sprawdzają, czy jeszcze mogą być małżeństwem.",
+      "genre": "Romans",
+      "director": "F. W. Murnau",
+      "starring": "George O’Brien, Janet Gaynor, Margaret Livingston, Bodil Rosing",
+      "country": "Stany Zjednoczone",
+      "year": 1927,
+      "minutes": 94,
+      "rate": 8.7,
+      "price_day": 9,
+      "focus": "55% 30%",
+      "article": "https://en.wikipedia.org/wiki/Sunrise:_A_Song_of_Two_Humans",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Sunrise”: para na tle promieni i sylwetek miasta",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans.jpg",
+          "author": "Breve Storia del Cinema",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Kobieta w czarnym kapeluszu pochyla się nad mężczyzną leżącym w trawie",
+          "source": "https://commons.wikimedia.org/wiki/File:George_O%27Brien_and_Margaret_Livingston_in_Sunrise.jpeg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Kobieta w kapeluszu siedzi w łodzi na jeziorze",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans_(1927).webm",
+          "author": "F. W. Murnau / Carl Mayer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Para całuje się na środku ruchliwej ulicy",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans_(1927).webm",
+          "author": "F. W. Murnau / Carl Mayer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Para tańczy na środku sali, wokół tłum",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans_(1927).webm",
+          "author": "F. W. Murnau / Carl Mayer",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans_(1927).webm",
+        "author": "F. W. Murnau / Carl Mayer",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "battleship-potemkin",
+      "title": "Pancernik Potiomkin",
+      "original_title": "Броненосец «Потёмкин»",
+      "description": "Rok 1905. Załoga rosyjskiego pancernika nie chce jeść zepsutego mięsa i przejmuje okręt. Mieszkańcy Odessy wychodzą ją powitać, a po schodach schodzi wojsko.",
+      "genre": "Historyczny",
+      "director": "Sergei Eisenstein",
+      "starring": "Aleksandr Antonow, Władimir Barski, Grigorij Aleksandrow",
+      "country": "Związek Radziecki",
+      "year": 1925,
+      "minutes": 74,
+      "rate": 8.5,
+      "price_day": 8,
+      "focus": "50% 45%",
+      "article": "https://en.wikipedia.org/wiki/Battleship_Potemkin",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Pancernik Potiomkin”: okręt z załogą na pomarańczowym tle",
+          "source": "https://commons.wikimedia.org/wiki/File:Vintage_Potemkin.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Marynarze stoją w szeregach na pokładzie pancernika",
+          "source": "https://commons.wikimedia.org/wiki/File:History_of_Battleship_Potemkin_by_mos.ru_03.jpg",
+          "author": "Главархив Москвы",
+          "licence": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "slug": "the-hunchback-of-notre-dame",
+      "title": "Dzwonnik z Notre Dame",
+      "original_title": "The Hunchback of Notre Dame",
+      "description": "Paryż w piętnastym wieku. Dzwonnik katedry, z którego śmieje się całe miasto, daje schronienie tancerce Esmeraldzie, skazanej za zabójstwo, którego nie popełniła. Dekoracje Paryża zbudowano na terenie wytwórni w Kalifornii.",
+      "genre": "Historyczny",
+      "director": "Wallace Worsley",
+      "starring": "Lon Chaney, Patsy Ruth Miller, Norman Kerry, Ernest Torrence",
+      "country": "Stany Zjednoczone",
+      "year": 1923,
+      "minutes": 102,
+      "rate": 7.6,
+      "price_day": 8,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/The_Hunchback_of_Notre_Dame_%281923_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Hunchback of Notre Dame” z tańczącą Esmeraldą",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_%28theatrical_poster,_1923%29.jpg",
+          "author": "Universal Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Kobieta podaje wodę garbatemu mężczyźnie przykutemu do pręgierza przed katedrą",
+          "source": "https://commons.wikimedia.org/wiki/File:Hunchback_of_Notre_Dame.jpg",
+          "author": "Universal Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Garbaty dzwonnik w koronie króla błaznów",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_(Wallace_Worsley,_1923).webm",
+          "author": "Wallace Worsley",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Tłum na placu przed katedrą",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_(Wallace_Worsley,_1923).webm",
+          "author": "Wallace Worsley",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Tłum z pochodniami szturmuje katedrę",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_(Wallace_Worsley,_1923).webm",
+          "author": "Wallace Worsley",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_(Wallace_Worsley,_1923).webm",
+        "author": "Wallace Worsley",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "wings",
+      "title": "Skrzydła",
+      "original_title": "Wings",
+      "description": "Dwaj chłopcy z jednego miasteczka kochają tę samą dziewczynę i uczą się latać na pierwszej wojnie światowej, a sąsiadka jednego z nich prowadzi karetkę we Francji. Pierwszy zdobywca Oscara za najlepszy film; sceny w powietrzu kręcono w prawdziwych samolotach.",
+      "genre": "Wojenny",
+      "director": "William A. Wellman",
+      "starring": "Clara Bow, Charles Rogers, Richard Arlen, Gary Cooper",
+      "country": "Stany Zjednoczone",
+      "year": 1927,
+      "minutes": 111,
+      "rate": 8.1,
+      "price_day": 10,
+      "focus": "50% 50%",
+      "article": "https://en.wikipedia.org/wiki/Wings_%281927_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Wings” z Clarą Bow w mundurze",
+          "source": "https://commons.wikimedia.org/wiki/File:Wings_%281927%29_poster.jpg",
+          "author": "Paramount Famous Lasky Corp",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Dwupłatowce w walce nad chmurami",
+          "source": "https://commons.wikimedia.org/wiki/File:1927_Wings_Dogfight_1-35-49.png",
+          "author": "William A. Wellman, John Monk Saunders, Hope Loring, Louis D. Lighton i inni",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Pilot w goglach w otwartej kabinie",
+          "source": "https://commons.wikimedia.org/wiki/File:Wings_(1927).webm",
+          "author": "William A. Wellman / John Monk Saunders / Hope Loring / Louis D. Lighton / Julian Johnson",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Goście przy stolikach paryskiej kawiarni",
+          "source": "https://commons.wikimedia.org/wiki/File:Wings_(1927).webm",
+          "author": "William A. Wellman / John Monk Saunders / Hope Loring / Louis D. Lighton / Julian Johnson",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Żołnierz macha do trzech nadlatujących dwupłatowców",
+          "source": "https://commons.wikimedia.org/wiki/File:Wings_(1927).webm",
+          "author": "William A. Wellman / John Monk Saunders / Hope Loring / Louis D. Lighton / Julian Johnson",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Wings_(1927).webm",
+        "author": "William A. Wellman / John Monk Saunders / Hope Loring / Louis D. Lighton / Julian Johnson",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "carnival-of-souls",
+      "title": "Karnawał dusz",
+      "original_title": "Carnival of Souls",
+      "description": "Mary wychodzi z rzeki po wypadku samochodowym, w którym zginęły jej koleżanki, i zaczyna pracę organistki w innym mieście. Patrzy na nią blady mężczyzna, a pusty pawilon nad jeziorem nie daje jej spokoju.",
+      "genre": "Tajemnica",
+      "director": "Herk Harvey",
+      "starring": "Candace Hilligoss, Herk Harvey, Frances Feist, Sidney Berger",
+      "country": "Stany Zjednoczone",
+      "year": 1962,
+      "minutes": 80,
+      "rate": 7.4,
+      "price_day": 8,
+      "focus": "50% 20%",
+      "article": "https://en.wikipedia.org/wiki/Carnival_of_Souls",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Carnival of Souls” z tańczącą kobietą i bladą twarzą",
+          "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_%281962_pressbook_cover%29.jpg",
+          "author": "F. Germain / Herts-Lion International Corp",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Kobieta w jasnej chustce patrzy w dół",
+          "source": "https://commons.wikimedia.org/wiki/File:COS_05.JPG",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Samochód tonie w rzece",
+          "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+          "author": "Herk Harvey",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Kobieta zjeżdża pustymi ruchomymi schodami",
+          "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+          "author": "Herk Harvey",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Opuszczony pawilon na brzegu słonego jeziora",
+          "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+          "author": "Herk Harvey",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 32,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962)_by_Herk_Harvey.webm",
+        "author": "Herk Harvey",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-mark-of-zorro",
+      "title": "Znak Zorro",
+      "original_title": "The Mark of Zorro",
+      "description": "W hiszpańskiej Kalifornii zamaskowany jeździec broni ludzi przed nieuczciwym gubernatorem. Za dnia jest don Diego Vegą, który ziewa podczas każdej rozmowy i pokazuje sztuczki z chusteczką.",
+      "genre": "Przygodowy",
+      "director": "Fred Niblo",
+      "starring": "Douglas Fairbanks, Marguerite De La Motte, Noah Beery",
+      "country": "Stany Zjednoczone",
+      "year": 1920,
+      "minutes": 101,
+      "rate": 7.7,
+      "price_day": 7,
+      "focus": "50% 40%",
+      "article": "https://en.wikipedia.org/wiki/The_Mark_of_Zorro_%281920_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Mark of Zorro”: zamaskowany mężczyzna przy portrecie",
+          "source": "https://commons.wikimedia.org/wiki/File:FairbanksMarkofZorro.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Pojedynek na szpady w salonie hacjendy",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_Fairbanks_in_the_film,_%22The_Mask_of_Zorro%22_%281920%29.jpg",
+          "author": "Orange County Archives",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Mężczyzna w kapeluszu pod wielkim parasolem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Mark_of_Zorro_1920.webm",
+          "author": "Douglas Fairbanks / Fred Niblo",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Tłum mieszkańców przed niskim budynkiem",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Mark_of_Zorro_1920.webm",
+          "author": "Douglas Fairbanks / Fred Niblo",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Jeźdźcy galopują wzdłuż drzew",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Mark_of_Zorro_1920.webm",
+          "author": "Douglas Fairbanks / Fred Niblo",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 22,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Mark_of_Zorro_1920.webm",
+        "author": "Douglas Fairbanks / Fred Niblo",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "gullivers-travels",
+      "title": "Podróże Guliwera",
+      "original_title": "Gulliver’s Travels",
+      "description": "Morze wyrzuca Guliwera na brzeg Liliputu akurat wtedy, gdy dwaj królowie zaczynają wojnę o to, która pieśń zabrzmi na ślubie ich dzieci. Pełnometrażowa animacja w Technicolorze ze studia braci Fleischerów.",
+      "genre": "Animacja",
+      "director": "Dave Fleischer",
+      "starring": "Sam Parker, Pinto Colvig, Jack Mercer, Tedd Pierce (głosy)",
+      "country": "Stany Zjednoczone",
+      "year": 1939,
+      "minutes": 76,
+      "rate": 7.3,
+      "price_day": 8,
+      "focus": "50% 45%",
+      "article": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels_%281939_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Gulliver’s Travels”: liliputki na dłoni Guliwera",
+          "source": "https://commons.wikimedia.org/wiki/File:Gullivers_travel_poster_1.jpg",
+          "author": "Paramount Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Związany Guliwer patrzy na maleńkiego człowieczka trzymanego w palcach",
+          "source": "https://commons.wikimedia.org/wiki/File:GulliversTravelsFleisherStudios001.jpg",
+          "author": "Fleischer Studios",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Król ogląda wielopiętrowy tort weselny",
+          "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+          "author": "Max Fleischer / Dave Fleischer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dwaj królowie ucztują przy zastawionym stole",
+          "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+          "author": "Max Fleischer / Dave Fleischer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Guliwer brodzi w morzu i trzyma splątane okręty",
+          "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+          "author": "Max Fleischer / Dave Fleischer",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "muted",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_(1939).webm",
+        "author": "Max Fleischer / Dave Fleischer",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "steamboat-bill-jr",
+      "title": "Marynarz słodkich wód",
+      "original_title": "Steamboat Bill, Jr.",
+      "description": "Kapitan starego parowca czeka na syna, którego nie widział od lat, a przyjeżdża student z ukulele. Potem kapitan trafia do aresztu, a w miasteczko uderza cyklon i na Keatona przewraca się cała ściana domu.",
+      "genre": "Komedia",
+      "director": "Charles Reisner, Buster Keaton",
+      "starring": "Buster Keaton, Ernest Torrence, Marion Byron, Tom McGuire",
+      "country": "Stany Zjednoczone",
+      "year": 1928,
+      "minutes": 70,
+      "rate": 8.3,
+      "price_day": 8,
+      "focus": "50% 40%",
+      "article": "https://en.wikipedia.org/wiki/Steamboat_Bill,_Jr.",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Steamboat Bill, Jr.” z rysowanym Busterem Keatonem",
+          "source": "https://commons.wikimedia.org/wiki/File:Steamboat_bill_poster.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Buster Keaton stoi w miejscu, w którym otworem okna przeszła przewracająca się ściana domu",
+          "source": "https://commons.wikimedia.org/wiki/File:Keaton_Steamboat_Bill_Jr_1928.jpg",
+          "author": "United Artists",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Marynarz na pokładzie parowca „Stonewall Jackson”",
+          "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+          "author": "Charles Riesner",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Więzień za kratami rozmawia z szeryfem",
+          "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+          "author": "Charles Riesner",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Mężczyzna stoi podczas burzy przed domem, którego ściana zaraz runie",
+          "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+          "author": "Charles Riesner",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_Jr._(1928)_by_Charles_Riesner.webm",
+        "author": "Charles Riesner",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "pandoras-box",
+      "title": "Puszka Pandory",
+      "original_title": "Die Büchse der Pandora",
+      "description": "Lulu zachwyca każdego, kogo spotka, i nikomu nie chce zrobić krzywdy. Ludzie wokół niej tracą wszystko jeden po drugim, a ona sama trafia z eleganckiego mieszkania w Berlinie na statek i w końcu do Londynu we mgle.",
+      "genre": "Dramat",
+      "director": "G. W. Pabst",
+      "starring": "Louise Brooks, Fritz Kortner, Francis Lederer, Alice Roberts",
+      "country": "Niemcy",
+      "year": 1929,
+      "minutes": 133,
+      "rate": 8.1,
+      "price_day": 8,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/Pandora%27s_Box_%281929_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Loulou”: Louise Brooks w kostiumie z piórami",
+          "source": "https://commons.wikimedia.org/wiki/File:LB_Pandora%27s_Box_Belgium,_1929.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Kobieta w sukni ślubnej między dwojgiem gości wesela",
+          "source": "https://commons.wikimedia.org/wiki/File:Still_from_the_1929_film_%22Pandora%27s_Box%22.webp",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        }
+      ]
+    },
+    {
+      "slug": "detour",
+      "title": "Bezdroże",
+      "original_title": "Detour",
+      "description": "Pianista jedzie autostopem z Nowego Jorku do dziewczyny w Los Angeles. Kierowca, który go zabrał, umiera w drodze. Al bierze jego samochód i nazwisko, a potem podwozi kobietę, która znała zmarłego.",
+      "genre": "Kryminał",
+      "director": "Edgar G. Ulmer",
+      "starring": "Tom Neal, Ann Savage, Claudia Drake, Edmund MacDonald",
+      "country": "Stany Zjednoczone",
+      "year": 1945,
+      "minutes": 68,
+      "rate": 7.7,
+      "price_day": 7,
+      "focus": "50% 20%",
+      "article": "https://en.wikipedia.org/wiki/Detour_%281945_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Detour” w czarno-białe pasy",
+          "source": "https://commons.wikimedia.org/wiki/File:Detour_%28poster%29.jpg",
+          "author": "Producers Releasing Corporation",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Kobieta i mężczyzna w kapeluszu stoją przy słupie",
+          "source": "https://commons.wikimedia.org/wiki/File:Ann_Savage_and_Tom_Neal_in_Detour.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Piosenkarka w czarnej sukni śpiewa z zespołem",
+          "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+          "author": "Edgar G. Ulmer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Policjant zagląda do samochodu",
+          "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+          "author": "Edgar G. Ulmer",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Kobieta i mężczyzna w kapeluszu jadą kabrioletem",
+          "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+          "author": "Edgar G. Ulmer",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 34,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm",
+        "author": "Edgar G. Ulmer",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "doa",
+      "title": "Zmarły w chwili przybycia",
+      "original_title": "D.O.A.",
+      "description": "Mężczyzna wchodzi na komisariat, żeby zgłosić morderstwo: swoje własne. Podano mu wolno działającą truciznę, na którą nie ma lekarstwa. Zostało mu kilka dni, żeby się dowiedzieć, kto to zrobił i dlaczego.",
+      "genre": "Kryminał",
+      "director": "Rudolph Maté",
+      "starring": "Edmond O’Brien, Pamela Britton, Luther Adler, Neville Brand",
+      "country": "Stany Zjednoczone",
+      "year": 1949,
+      "minutes": 84,
+      "rate": 7.6,
+      "price_day": 7,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/D.O.A._%281949_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „D.O.A.”: mężczyzna w czerwonym garniturze",
+          "source": "https://commons.wikimedia.org/wiki/File:D.O.A._%281950_poster%29.jpg",
+          "author": "United Artists Corporation",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna w jasnej marynarce patrzy z niedowierzaniem",
+          "source": "https://commons.wikimedia.org/wiki/File:Jess_Kirkpatrick_in_DOA.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Mężczyzna przed drzwiami z napisem „Homicide Division”",
+          "source": "https://archive.org/details/doa_1949",
+          "author": "Rudolph Maté",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna w ciemnym garniturze słucha z przerażeniem, za nim lekarz",
+          "source": "https://archive.org/details/doa_1949",
+          "author": "Rudolph Maté",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Kobieta i mężczyzna rozmawiają nocą na ulicy",
+          "source": "https://archive.org/details/doa_1949",
+          "author": "Rudolph Maté",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "muted",
+        "captions": false,
+        "source": "https://archive.org/details/doa_1949",
+        "author": "Rudolph Maté",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "a-star-is-born",
+      "title": "Narodziny gwiazdy",
+      "original_title": "A Star Is Born",
+      "description": "Esther wyjeżdża z farmy do Hollywood i poznaje Normana Maine’a, gwiazdora, który pije. Jej nazwisko pojawia się na afiszach coraz wyżej, jego coraz niżej. Pierwsza z kilku wersji tej historii, nakręcona w Technicolorze.",
+      "genre": "Dramat",
+      "director": "William A. Wellman",
+      "starring": "Janet Gaynor, Fredric March, Adolphe Menjou, May Robson",
+      "country": "Stany Zjednoczone",
+      "year": 1937,
+      "minutes": 111,
+      "rate": 7.8,
+      "price_day": 9,
+      "focus": "45% 25%",
+      "article": "https://en.wikipedia.org/wiki/A_Star_Is_Born_%281937_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „A Star Is Born” z wielką gwiazdą i parą głównych bohaterów",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_%281937_film_poster%29.jpg",
+          "author": "United Artists Corporation",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna przytula rudowłosą kobietę",
+          "source": "https://commons.wikimedia.org/wiki/File:Fredric_March_-_A_Star_Is_Born.jpg",
+          "author": "William A. Wellman",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Uśmiechnięta kobieta w żółtym kapeluszu z szerokim rondem",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_(1937).webm",
+          "author": "William A. Wellman / Dorothy Parker / Alan Campbell / Robert Carson",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dwaj mężczyźni w garniturach siedzą przy stoliku w ogrodzie",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_(1937).webm",
+          "author": "William A. Wellman / Dorothy Parker / Alan Campbell / Robert Carson",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Samochód z przyczepą stoi wśród drzew",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_(1937).webm",
+          "author": "William A. Wellman / Dorothy Parker / Alan Campbell / Robert Carson",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 34,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_(1937).webm",
+        "author": "William A. Wellman / Dorothy Parker / Alan Campbell / Robert Carson",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-little-shop-of-horrors",
+      "title": "Sklepik z horrorami",
+      "original_title": "The Little Shop of Horrors",
+      "description": "Seymour pracuje w kwiaciarni w biednej dzielnicy i hoduje dziwną roślinę, żeby nie stracić posady. Dzięki niej sklep staje się sławny. Roślina umie też mówić i domaga się jedzenia. Mała rola młodego Jacka Nicholsona.",
+      "genre": "Horror",
+      "director": "Roger Corman",
+      "starring": "Jonathan Haze, Jackie Joseph, Mel Welles, Jack Nicholson",
+      "country": "Stany Zjednoczone",
+      "year": 1960,
+      "minutes": 72,
+      "rate": 7.1,
+      "price_day": 6,
+      "focus": "50% 25%",
+      "article": "https://en.wikipedia.org/wiki/The_Little_Shop_of_Horrors",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Little Shop of Horrors” z rysunkiem mięsożernej rośliny",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_-_Half-Sheet_poster.webp",
+          "author": "International Screen Service Corp",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Mężczyzna w kaszkiecie i szaliku uśmiecha się w sklepie",
+          "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Haze_as_Seymour_Krelboyne.png",
+          "author": "Roger Corman",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Właściciel kwiaciarni wśród klientów z bukietami",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+          "author": "Roger Corman, Charles B. Griffith",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Mężczyzna w kaszkiecie udaje dentystę i zagląda pacjentowi w usta",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+          "author": "Roger Corman, Charles B. Griffith",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Ogromne mięsożerne rośliny z otwartymi pąkami",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+          "author": "Roger Corman, Charles B. Griffith",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 34,
+        "whole": false,
+        "sound": "sound",
+        "captions": true,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_(1960)_by_Roger_Corman.webm",
+        "author": "Roger Corman, Charles B. Griffith",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-passion-of-joan-of-arc",
+      "title": "Męczeństwo Joanny d’Arc",
+      "original_title": "La Passion de Jeanne d’Arc",
+      "description": "Proces i śmierć Joanny d’Arc według zachowanych akt sądowych, opowiedziane prawie wyłącznie twarzami. Falconetti gra bez makijażu, w wielkich zbliżeniach.",
+      "genre": "Biograficzny",
+      "director": "Carl Theodor Dreyer",
+      "starring": "Renée Jeanne Falconetti, Eugène Silvain, André Berley, Antonin Artaud",
+      "country": "Francja",
+      "year": 1928,
+      "minutes": 110,
+      "rate": 8.6,
+      "price_day": 8,
+      "focus": "50% 35%",
+      "article": "https://en.wikipedia.org/wiki/The_Passion_of_Joan_of_Arc",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Passion of Joan of Arc”: Joanna wśród płomieni",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Passion_of_Joan_of_Arc_%281928%29_English_Poster.png",
+          "author": "Eloquent Press, N. Morgillo",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Joanna d’Arc wśród płomieni i twarzy sędziów, fragment plakatu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Passion_of_Joan_of_Arc_%281928%29_English_Poster_%28cropped%29.png",
+          "author": "Eloquent Press, N. Morgillo",
+          "licence": "domena publiczna"
+        }
+      ]
+    },
+    {
+      "slug": "haxan",
+      "title": "Czarownica",
+      "original_title": "Häxan",
+      "description": "Trochę wykład, trochę zły sen: historia czarów zaczyna się od rycin i modeli, przechodzi w sceny procesów i sabatów, a kończy pytaniem, co z takimi kobietami robiono w latach dwudziestych.",
+      "genre": "Dokumentalny",
+      "director": "Benjamin Christensen",
+      "starring": "Benjamin Christensen, Maren Pedersen, Astrid Holm, Clara Pontoppidan",
+      "country": "Szwecja",
+      "year": 1922,
+      "minutes": 105,
+      "rate": 7.9,
+      "price_day": 8,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/Häxan",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Kadr z filmu „Häxan”: diabeł pochyla się nad kobietą",
+          "source": "https://commons.wikimedia.org/wiki/File:Heksen,_Benjamin_Christensen,_SE,_1922.tif",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Trzej mnisi przy stole z otwartą księgą",
+          "source": "https://commons.wikimedia.org/wiki/File:H%C3%A4xan_%281922_film%29_-_Justice_among_monks.jpg",
+          "author": "Svensk Filmindustri",
+          "licence": "CC0"
+        }
+      ]
+    },
+    {
+      "slug": "nanook-of-the-north",
+      "title": "Nanuk z Północy",
+      "original_title": "Nanook of the North",
+      "description": "Rok z życia inuickiego myśliwego i jego rodziny na półwyspie Ungava: handel, wędrówka, polowanie i budowa śnieżnego domu. Część scen Flaherty zainscenizował i do dziś trwa spór, na ile to dokument.",
+      "genre": "Dokumentalny",
+      "director": "Robert J. Flaherty",
+      "starring": "Allakariallak",
+      "country": "Stany Zjednoczone, Francja",
+      "year": 1922,
+      "minutes": 79,
+      "rate": 7.6,
+      "price_day": 6,
+      "focus": "50% 20%",
+      "article": "https://en.wikipedia.org/wiki/Nanook_of_the_North",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „Nanook of the North” z portretami rodziny",
+          "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_north.jpg",
+          "author": "Pathé Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Psi zaprzęg wspina się po zaśnieżonym zboczu, na szczycie stoi człowiek",
+          "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_North_(1922)_by_Robert_J._Flaherty_4K.webm",
+          "author": "Robert J. Flaherty",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Uśmiechnięta kobieta w futrzanym kapturze",
+          "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_North_(1922)_by_Robert_J._Flaherty_4K.webm",
+          "author": "Robert J. Flaherty",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Łowca w futrze stoi na szczycie zaspy z podniesioną ręką",
+          "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_North_(1922)_by_Robert_J._Flaherty_4K.webm",
+          "author": "Robert J. Flaherty",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Ludzie i psi zaprzęg na śniegu o zmroku",
+          "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_North_(1922)_by_Robert_J._Flaherty_4K.webm",
+          "author": "Robert J. Flaherty",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_North_(1922)_by_Robert_J._Flaherty_4K.webm",
+        "author": "Robert J. Flaherty",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "the-great-train-robbery",
+      "title": "Napad na ekspres",
+      "original_title": "The Great Train Robbery",
+      "description": "Bandyci wiążą telegrafistę, zatrzymują pociąg i go rabują, a za nimi rusza pościg. W osobnym ujęciu ich przywódca strzela prosto w kamerę. Dwanaście minut jednego z pierwszych westernów.",
+      "genre": "Western",
+      "director": "Edwin S. Porter",
+      "starring": "Justus D. Barnes, G. M. Anderson",
+      "country": "Stany Zjednoczone",
+      "year": 1903,
+      "minutes": 12,
+      "rate": 7.5,
+      "price_day": 4,
+      "focus": "50% 45%",
+      "article": "https://en.wikipedia.org/wiki/The_Great_Train_Robbery_%281903_film%29",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „The Great Train Robbery” z 1903 roku",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery,_Edwin_S._Porter,_Edison_Films,_1903_Poster.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Telegrafista przy biurku, z lewej zza drzwi celuje bandyta",
+          "source": "https://commons.wikimedia.org/wiki/File:The-Great-Train-Robbery-1903.jpg",
+          "author": "Paramount Pictures",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Pasażerowie z podniesionymi rękami stoją wzdłuż pociągu",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+          "author": "Edwin Stanton Porter",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Parowóz jedzie po torach przez las",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+          "author": "Edwin Stanton Porter",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Tańce w sali udekorowanej chorągiewkami",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+          "author": "Edwin Stanton Porter",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903).webm",
+        "author": "Edwin Stanton Porter",
+        "licence": "domena publiczna"
+      }
+    },
+    {
+      "slug": "linferno",
+      "title": "Piekło",
+      "original_title": "L’Inferno",
+      "description": "Dante schodzi z Wergiliuszem przez kolejne kręgi piekła i spotyka potępionych, tak jak w pierwszej części „Boskiej komedii”. Obrazy wzorowano na rycinach Gustave’a Dorégo.",
+      "genre": "Fantasy",
+      "director": "Francesco Bertolini, Adolfo Padovan, Giuseppe de Liguoro",
+      "starring": "Salvatore Papa, Arturo Pirovano, Giuseppe de Liguoro",
+      "country": "Włochy",
+      "year": 1911,
+      "minutes": 65,
+      "rate": 7.4,
+      "price_day": 6,
+      "focus": "50% 30%",
+      "article": "https://en.wikipedia.org/wiki/L%27Inferno",
+      "pictures": [
+        {
+          "file": "poster",
+          "alt": "Plakat filmu „L’Inferno”: Dante i Wergiliusz wśród potępionych",
+          "source": "https://commons.wikimedia.org/wiki/File:La_Comedia_Divina_%E2%80%9CInfierno%E2%80%9D_-_Milano_Films.jpg",
+          "author": "autor nieznany",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "still",
+          "alt": "Dante i Wergiliusz stoją na skalnym zboczu nad mgłą",
+          "source": "https://commons.wikimedia.org/wiki/File:L%27Inferno_(1911).webm",
+          "author": "Giuseppe de Liguoro / Adolfo Padovan / Francesco Bertolini",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-1",
+          "alt": "Beatrycze ukazuje się Wergiliuszowi w lesie",
+          "source": "https://commons.wikimedia.org/wiki/File:L%27Inferno_(1911).webm",
+          "author": "Giuseppe de Liguoro / Adolfo Padovan / Francesco Bertolini",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-2",
+          "alt": "Dante i Wergiliusz patrzą na pochód zakapturzonych postaci",
+          "source": "https://commons.wikimedia.org/wiki/File:L%27Inferno_(1911).webm",
+          "author": "Giuseppe de Liguoro / Adolfo Padovan / Francesco Bertolini",
+          "licence": "domena publiczna"
+        },
+        {
+          "file": "frame-3",
+          "alt": "Zamarznięte jezioro z głowami potępionych i Lucyfer w głębi",
+          "source": "https://commons.wikimedia.org/wiki/File:L%27Inferno_(1911).webm",
+          "author": "Giuseppe de Liguoro / Adolfo Padovan / Francesco Bertolini",
+          "licence": "domena publiczna"
+        }
+      ],
+      "recording": {
+        "seconds": 36,
+        "whole": false,
+        "sound": "silent",
+        "captions": false,
+        "source": "https://commons.wikimedia.org/wiki/File:L%27Inferno_(1911).webm",
+        "author": "Giuseppe de Liguoro / Adolfo Padovan / Francesco Bertolini",
+        "licence": "domena publiczna"
+      }
+    }
+  ]
+}
