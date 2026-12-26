@@ -17,12 +17,15 @@ class AddMovieRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:5000',
             'category_id' => 'required|integer|exists:categories,id',
-            'director' => 'required|string|max:255',
+            'director' => 'required|string|max:100',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
             'video_path' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
-            'price_day' => 'required|numeric|min:0',
+            'price_day' => 'required|numeric|min:0|max:999999',
+            'original_title' => 'nullable|string|max:255',
+            'country' => 'nullable|string|max:100',
+            'starring' => 'nullable|string|max:255',
             'available' => 'required|in:dostępny,niedostępny',
             'img_path' => 'nullable|file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000',
         ];
@@ -31,6 +34,9 @@ class AddMovieRequest extends FormRequest
     public function messages()
     {
         return [
+            'original_title.max' => 'Tytuł oryginalny nie może przekraczać 255 znaków.',
+            'country.max' => 'Pole kraj nie może przekraczać 100 znaków.',
+            'starring.max' => 'Pole obsada nie może przekraczać 255 znaków.',
             'title.required' => 'Pole tytuł jest wymagane.',
             'title.string' => 'Pole tytuł musi być ciągiem znaków.',
             'title.max' => 'Pole tytuł nie może przekraczać 255 znaków.',
@@ -41,7 +47,7 @@ class AddMovieRequest extends FormRequest
             'category_id.exists' => 'Wybrana kategoria nie istnieje.',
             'director.required' => 'Pole reżyser jest wymagane.',
             'director.string' => 'Pole reżyser musi być ciągiem znaków.',
-            'director.max' => 'Pole reżyser nie może przekraczać 255 znaków.',
+            'director.max' => 'Pole reżyser nie może przekraczać 100 znaków.',
             'release_year.required' => 'Pole rok premiery jest wymagane.',
             'release_year.integer' => 'Pole rok premiery musi być liczbą całkowitą.',
             'release_year.min' => 'Pole rok premiery musi być większe lub równe 1800.',

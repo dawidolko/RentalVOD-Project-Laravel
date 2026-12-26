@@ -65,7 +65,7 @@
 
                         <div class="col-md-6">
                             <label for="new_director" class="form-label">Reżyser</label>
-                            <input type="text" class="form-control" id="new_director" name="director" value="{{ old('director') }}" required>
+                            <input type="text" class="form-control" id="new_director" name="director" value="{{ old('director') }}" required maxlength="100">
                         </div>
 
                         <div class="col-md-6">
@@ -163,7 +163,7 @@
                             <tr>
                                 <th scope="row" class="rv-row-title">
                                     <span class="rv-who">
-                                        <x-cover :movie="$movie" plain class="rv-thumb" />
+                                        <x-cover :movie="$movie" plain sizes="thumb" class="rv-thumb" />
                                         <span>
                                             <a href="{{ route('admin.editMovie', $movie->id) }}">{{ $movie->title }}<span class="visually-hidden"> (strona edycji)</span></a>
                                             <span class="rv-who__note">{{ $movie->director }}, {{ $movie->release_year }}, {{ $movie->duration }}&nbsp;min</span>
@@ -179,21 +179,18 @@
                                         <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="edit-panel-{{ $movie->id }}"
                                                 onclick="openEditPanel({{ $movie->id }}, this)">
-                                            Edytuj<span class="visually-hidden"> film {{ $movie->title }}</span>
-                                        </button>
+                                            Edytuj<span class="visually-hidden"> film {{ $movie->title }}</span></button>
 
                                         <button type="button" class="btn btn-secondary btn-sm"
                                                 aria-expanded="false" aria-controls="promo-slider-{{ $movie->id }}"
                                                 onclick="togglePromoSlider({{ $movie->id }}, this)">
-                                            Promocja<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
-                                        </button>
+                                            Promocja<span class="visually-hidden"> dla filmu {{ $movie->title }}</span></button>
 
                                         <form action="{{ route('admin.deleteMovie', ['id' => $movie->id]) }}" method="POST" data-confirm="Czy na pewno chcesz usunąć film {{ $movie->title }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm">
-                                                Usuń<span class="visually-hidden"> film {{ $movie->title }}</span>
-                                            </button>
+                                                Usuń<span class="visually-hidden"> film {{ $movie->title }}</span></button>
                                         </form>
                                     </div>
 
@@ -261,7 +258,7 @@
                                                 <div class="col-md-6">
                                                     <label for="director-{{ $movie->id }}" class="form-label">Reżyser</label>
                                                     <input type="text" class="form-control" id="director-{{ $movie->id }}"
-                                                           name="director" value="{{ $movie->director }}" required>
+                                                           name="director" value="{{ $movie->director }}" required maxlength="100">
                                                 </div>
 
                                                 <div class="col-md-6">
@@ -286,7 +283,7 @@
                                                 <div class="col-md-6">
                                                     <label for="video_path-{{ $movie->id }}" class="form-label">Identyfikator filmu w YouTube</label>
                                                     <input type="text" class="form-control" id="video_path-{{ $movie->id }}"
-                                                           name="video_path" value="{{ $movie->video_path }}" required>
+                                                           name="video_path" value="{{ $movie->video_path }}" @required(! $movie->media())>
                                                 </div>
 
                                                 <div class="col-md-6">

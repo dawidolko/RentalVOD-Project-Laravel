@@ -102,7 +102,7 @@ class AdminController extends Controller
         Gate::authorize('update', $movie);
 
         $movie = Movie::findOrFail($id);
-        $data = $request->validated();
+        $data = ['video_path' => $request->validated('video_path') ?? ''] + $request->validated();
 
         if ($request->hasFile('img_path')) {
             $previous = $movie->hasOwnPicture() ? $movie->img_path : null;
@@ -182,7 +182,7 @@ class AdminController extends Controller
     }
 
     public function orders() {
-        $loans = Loan::with(['user', 'movies.category'])->paginate(10);
+        $loans = Loan::with(['user', 'movies.category'])->orderByDesc('id')->paginate(10);
         return view('admin.orders', compact('loans'));
     }
 

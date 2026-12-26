@@ -64,7 +64,7 @@
                                 @foreach ($loan->movies as $movie)
                                     <tr>
                                         <th scope="row" class="rv-row-title">
-                                            <span class="rv-who"><x-cover :movie="$movie" plain class="rv-thumb" />{{ $movie->title }}</span>
+                                            <span class="rv-who"><x-cover :movie="$movie" plain sizes="thumb" class="rv-thumb" />{{ $movie->title }}</span>
                                         </th>
                                         <td data-label="Klient" class="rv-row-wide">
                                             <span class="rv-who"><x-avatar :user="$loan->user" size="sm" />{{ $loan->user->email ?? 'Konto usunięte' }}</span>

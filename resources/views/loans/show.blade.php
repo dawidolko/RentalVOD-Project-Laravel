@@ -19,24 +19,7 @@
         <article class="rv-stack" style="gap: 0;">
                 <h1>{{ $movie->title }}</h1>
 
-                <div class="video-container">
-                    @if ($movie->video_path)
-                        <iframe src="https://www.youtube-nocookie.com/embed/{{ $movie->video_path }}?rel=0"
-                                title="Odtwarzacz filmu {{ $movie->title }}"
-                                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
-                    @else
-                        <div class="rv-empty" style="height: 100%;">
-                            <h2>Film niedostępny</h2>
-                            <p>Nagranie tego filmu nie jest w tej chwili dostępne. Skontaktuj się z obsługą, jeśli problem się powtarza.</p>
-                        </div>
-                    @endif
-                </div>
-
-                <section aria-labelledby="loan-description-heading">
-                    <h2 id="loan-description-heading">Opis</h2>
-                    <p class="rv-film__lead">{{ $movie->description }}</p>
-                </section>
+                @include('loans.player')
         </article>
     </main>
 

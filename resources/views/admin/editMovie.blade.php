@@ -78,10 +78,19 @@
                                 @include('layouts.field-error', ['field' => 'description'])
                             </div>
 
+                            @foreach (['original_title' => ['Tytuł oryginalny (opcjonalnie)', 255, 'col-md-6'], 'country' => ['Kraj (opcjonalnie)', 100, 'col-md-6'], 'starring' => ['Obsada (opcjonalnie)', 255, 'col-12']] as $rvField => [$rvLabel, $rvLimit, $rvWidth])
+                                <div class="{{ $rvWidth }}">
+                                    <label for="{{ $rvField }}" class="form-label">{{ $rvLabel }}</label>
+                                    <input type="text" class="form-control @error($rvField) is-invalid @enderror" id="{{ $rvField }}"
+                                           name="{{ $rvField }}" value="{{ $rvValue($rvField) }}" maxlength="{{ $rvLimit }}" {!! $rvInvalid($rvField) !!}>
+                                    @include('layouts.field-error', ['field' => $rvField])
+                                </div>
+                            @endforeach
+
                             <div class="col-md-6">
                                 <label for="director" class="form-label">Reżyser</label>
                                 <input type="text" class="form-control @error('director') is-invalid @enderror" id="director"
-                                       name="director" value="{{ $rvValue('director') }}" required maxlength="255" {!! $rvInvalid('director') !!}>
+                                       name="director" value="{{ $rvValue('director') }}" required maxlength="100" {!! $rvInvalid('director') !!}>
                                 @include('layouts.field-error', ['field' => 'director'])
                             </div>
 
@@ -109,7 +118,10 @@
                             <div class="col-md-6">
                                 <label for="video_path" class="form-label">Identyfikator filmu w YouTube</label>
                                 <input type="text" class="form-control @error('video_path') is-invalid @enderror" id="video_path"
-                                       name="video_path" value="{{ $rvValue('video_path') }}" required maxlength="255" {!! $rvInvalid('video_path') !!}>
+                                       name="video_path" value="{{ $rvValue('video_path') }}" @required(! $movie->media()) maxlength="255" {!! $rvInvalid('video_path') !!}>
+                                @if ($movie->media()?->recording())
+                                    <span class="rv-field-hint">Ten film ma własne nagranie. Pole może zostać puste.</span>
+                                @endif
                                 @include('layouts.field-error', ['field' => 'video_path'])
                             </div>
 

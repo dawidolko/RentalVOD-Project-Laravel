@@ -56,19 +56,16 @@
                                                 aria-expanded="false"
                                                 aria-controls="edit-panel-{{ $user->id }}"
                                                 onclick="toggleEditPanel('{{ $user->id }}', this)">
-                                            Edytuj<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
-                                        </button>
+                                            Edytuj<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span></button>
 
                                         <a href="{{ route('admin.userOrders', $user->id) }}" class="btn btn-secondary btn-sm">
-                                            Zamówienia<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
-                                        </a>
+                                            Zamówienia<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span></a>
 
                                         <form action="{{ route('admin.deleteUser', $user->id) }}" method="POST" data-confirm="Czy na pewno chcesz usunąć użytkownika {{ $user->fullName() }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm">
-                                                Usuń<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span>
-                                            </button>
+                                                Usuń<span class="visually-hidden"> użytkownika {{ $user->first_name }} {{ $user->last_name }}</span></button>
                                         </form>
                                     </div>
                                 </td>

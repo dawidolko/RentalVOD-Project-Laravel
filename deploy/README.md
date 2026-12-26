@@ -43,4 +43,6 @@ sudo deploy/release.sh origin/main
 - Search engines are kept out until `DEMO_INDEX=true`.
 - `php artisan app:reset-demo` puts the sample data back at any time.
 
+The recordings of the sample films are in the image, in `storage/app/films/`, outside the public folder. The application checks that the visitor has rented the film and then hands the file to nginx (`X-Accel-Redirect` to the internal address `/_films/`, switched on by `FILMS_ACCEL` in `nginx.conf`), so a film that somebody is watching does not hold a PHP worker.
+
 The administrator is the first account in `database/seeders/UsersSeeder.php`; its password on the server is `DEMO_ADMIN_PASSWORD` in `/etc/demos/rentalvod.env`, readable by root only.

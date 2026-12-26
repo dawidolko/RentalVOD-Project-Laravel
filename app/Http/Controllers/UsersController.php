@@ -27,7 +27,7 @@ class UsersController extends Controller
     public function showProfile()
     {
         $user_id = Auth::id();
-        $loans = Loan::with('movies.category')->where('user_id', $user_id)->paginate(3);
+        $loans = Loan::with('movies.category')->where('user_id', $user_id)->orderByDesc('start')->orderByDesc('id')->paginate(5);
 
         // Premium unlocks and opinions for the films on this page, fetched in
         // two queries instead of two per table row.
@@ -89,6 +89,33 @@ class UsersController extends Controller
         return Loan::current()->where('user_id', Auth::id())
             ->whereHas('movies', fn ($query) => $query->whereKey($movieId))
             ->exists();
+    }
+
+    /**
+     * The recording for the player. It never lies in the public folder: the same check as for the player's page stands
+     * before every request for it. In the demo container nginx sends the file (deploy/nginx.conf sets FILMS_ACCEL), so a
+     * long film does not hold one of the three PHP workers.
+     */
+    public function recording(Request $request, Movie $movie)
+    {
+        return $this->filmFile($request, $movie, $movie->media()?->recordingPath(), 'video/mp4');
+    }
+
+    public function captions(Request $request, Movie $movie)
+    {
+        return $this->filmFile($request, $movie, $movie->media()?->captionsPath(), 'text/vtt; charset=UTF-8');
+    }
+
+    private function filmFile(Request $request, Movie $movie, ?string $path, string $type)
+    {
+        abort_unless($this->isRentedNow($movie->id), 403);
+        abort_unless($path !== null && is_file($path), 404);
+
+        if ($prefix = $request->server('FILMS_ACCEL')) {
+            return response('', 200, ['Content-Type' => $type, 'X-Accel-Redirect' => $prefix.basename($path)]);
+        }
+
+        return response()->file($path, ['Content-Type' => $type]);
     }
 
     /** Back to the page the visitor came from, or to the profile when the address was typed in. */

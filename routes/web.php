@@ -20,6 +20,7 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
     /* One address for the home page: /home used to serve the same page. */
     Route::permanentRedirect('/home', '/');
     Route::get('/regulamin', [HomeController::class, 'regulamin'])->name('regulamin');
+    Route::get('/zrodla', [HomeController::class, 'credits'])->name('credits');
     Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
     Route::get('/robots.txt', [HomeController::class, 'robots'])->name('robots');
     Route::get('/search', [MoviesController::class, 'search'])->name('movies.search');
@@ -47,6 +48,8 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::get('/movies/image/{id}', [MoviesController::class, 'image'])->name('movies.image');
         Route::post('/opinions', [OpinionController::class, 'store'])->name('opinions.store');
         Route::get('/loans/{movie}', [UsersController::class, 'showMovie'])->name('loans.show');
+        Route::get('/loans/{movie}/recording', [UsersController::class, 'recording'])->name('loans.recording');
+        Route::get('/loans/{movie}/captions', [UsersController::class, 'captions'])->name('loans.captions');
         Route::post('/movies/{movie}/upgrade', [UsersController::class, 'upgradeToPremium'])->name('user.upgradeToPremium');
         Route::get('/loans/premium/{movie_id}', [UsersController::class, 'showPremiumMovie'])->name('loans.premium');
 
