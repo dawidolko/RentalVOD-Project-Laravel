@@ -42,6 +42,15 @@ class DemoModeTest extends TestCase
         $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertSee('content="index, follow"', false);
     }
 
+    public function test_sample_opinions_are_named_as_samples_and_not_given_to_search_engines(): void
+    {
+        $film = Movie::whereHas('opinions')->firstOrFail();
+        $this->get(route('movies.show', $film->id))->assertOk()->assertSee('opinie są przykładowe')->assertDontSee('"review"', false);
+
+        config(['demo.enabled' => false]);
+        $this->get(route('movies.show', $film->id))->assertOk()->assertDontSee('opinie są przykładowe')->assertSee('"review"', false);
+    }
+
     public function test_one_click_signs_in_the_sample_customer(): void
     {
         $this->get(route('login'))->assertSee(__('demo_login_button'));
@@ -134,7 +143,7 @@ class DemoModeTest extends TestCase
 
     public function test_search_ignores_the_case_of_polish_letters(): void
     {
-        $this->assertSame(1, DB::table('movies')->where('id', 1)->where('description', 'LIKE', '%ZŁODZIEJ%')->count());
+        $this->assertSame(1, DB::table('movies')->where('title', 'LIKE', '%ZŁODZIEJ%')->count());
         $this->assertSame(1, (int) DB::scalar("select 'Żółw' like 'ż_łw'"));
         $this->assertSame(0, (int) DB::scalar("select 'Żółw' like 'żół'"));
     }

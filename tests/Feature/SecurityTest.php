@@ -338,7 +338,7 @@ class SecurityTest extends TestCase
 
     public function test_odd_input_gives_an_answer_and_not_an_error(): void
     {
-        foreach (['/search?query[]=a', '/search', '/movies?species[]=a', '/movies?category[]=1', '/movies?price_min[]=1&price_max[]=2', '/movies?price_min=a&price_max=b', '/movies?sort_by[]=x', '/movies?page[]=2'] as $url) {
+        foreach (['/search?query[]=a', '/search', '/movies?species[]=a', '/movies?category[]=1', '/movies?price_min[]=1&price_max[]=2', '/movies?price_min=a&price_max=b', '/movies?sort_by[]=x', '/movies?page[]=2', '/movies?length[]=short&decade[]=1920', '/movies?length=x&decade=19200'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->actingAs($this->anna)->post(route('movies.recommend', 99999), ['friend_id' => $this->piotr->id])->assertNotFound();

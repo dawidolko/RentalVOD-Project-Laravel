@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Movie;
 use App\Models\User;
+use App\Support\FilmMedia;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -44,7 +45,7 @@ class ResetDemoTest extends TestCase
         $this->artisan('app:reset-demo')->assertSuccessful();
 
         $this->assertNotSame('changed', User::where('email', config('demo.account'))->value('address'));
-        $this->assertGreaterThan(40, Movie::count());
+        $this->assertSame(count(FilmMedia::films()), Movie::count());
         $this->assertFileDoesNotExist($this->file.'.next');
     }
 
