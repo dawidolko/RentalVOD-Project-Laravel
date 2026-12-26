@@ -20,7 +20,8 @@ An online film rental service in Laravel: a catalogue with filters, a cart with 
 **Author:** Dawid Olko  
 **Course and Year:** Computer Science, 2nd Year, Full-time (3.5-year)  
 **Project Topic:** VOD Movie Rental Platform (LARAVEL)  
-**Video:** [walkthrough on YouTube](https://www.youtube.com/watch?v=uPIp8MLDDec)  
+**Live demo:** [rentalvod.dawidolko.pl](https://rentalvod.dawidolko.pl)  
+**Video:** [walkthrough on YouTube](https://www.youtube.com/watch?v=uPIp8MLDDec), recorded before the new look of version 3.1 and the films of version 4  
 **Documentation:** [PDF](docs/Documentation.pdf) · [DOCX](docs/Documentation.docx) · [software engineering](docs/software-engineering/Documentation.pdf)
 
 ## Table of Contents

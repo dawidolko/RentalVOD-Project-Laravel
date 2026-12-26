@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 4.0.0 (2026-12-26)
+
+A new sample catalogue of forty films that may be shown, a player on the site, and a public demo.
 
 ### Added
 - `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
@@ -53,6 +55,10 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Removed
 - Old log files that had been committed to `storage/logs`.
+
+**Live demo:** https://rentalvod.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/RentalVOD-Project-Laravel/compare/ver3.1...v4.0.0
 
 ## 3.1 (2026-12-07)
 
