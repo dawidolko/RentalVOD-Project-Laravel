@@ -27,7 +27,6 @@ final class Polish
         return $many;
     }
 
-    /** An amount the way it is written in Polish: 1 234,50 zł. */
     public static function price(float|string|null $amount): string
     {
         return number_format((float) $amount, 2, ',', ' ').' zł';

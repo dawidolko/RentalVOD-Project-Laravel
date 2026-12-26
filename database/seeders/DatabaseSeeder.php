@@ -1,5 +1,7 @@
 <?php
 
+/* Anna, the customer of the public demo, is one paid rental away from a free one. */
+
 namespace Database\Seeders;
 
 use App\Models\LoyaltyPoint;
@@ -36,7 +38,6 @@ class DatabaseSeeder extends Seeder
             if (!$user->loyaltyPoints) {
                 LoyaltyPoint::create([
                     'user_id' => $user->id,
-                    /* Anna, the customer of the public demo, is one paid rental away from a free one. */
                     'points' => $user->email === config('demo.account') ? 40 : 0
                 ]);
             }

@@ -5,6 +5,7 @@
  * the accessible equivalent: they are keyboard operable, properly labelled,
  * and kept in sync with the slider in both directions. The hidden inputs
  * are what actually gets submitted, preserving the original query contract.
+ * Without the library the number inputs still drive the form.
  */
 document.addEventListener("DOMContentLoaded", function () {
     const priceSlider = document.getElementById("price-slider");
@@ -26,7 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Without the library the number inputs still drive the form.
     if (typeof noUiSlider === "undefined") {
         if (priceMinVisible && priceMaxVisible) {
             const handler = function () {
@@ -61,7 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Typing in the number inputs moves the slider.
     if (priceMinVisible && priceMaxVisible) {
         const push = function () {
             priceSlider.noUiSlider.set([

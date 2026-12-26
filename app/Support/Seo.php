@@ -9,6 +9,17 @@ namespace App\Support;
  * description, so both are built to land in that range instead of being cut
  * by the search engine: the page's own name first, the brand last, and a call
  * to action closing the description when one fits.
+ * title: A 50-60 character title: the label, then the first hint that lands the whole in range, then the
+ * brand. Without a fit, the longest candidate up to 60 characters wins; a label too long for anything else
+ * stands alone.
+ * description: A 140-160 character description that ends with a call to action. The text is cut at sentence
+ * ends only. Every combination with a call to action is tried before the bare texts, so one closes the
+ * description whenever it fits; failing that, the longest text under 160 characters is used, and only a
+ * single over-long sentence is shortened at a word.
+ * jsonLd: JSON for an inline <script type="application/ld+json">. Film titles, descriptions and opinions come
+ * from the database, and a plain json_encode leaves "</script>" intact, which would close the tag and run
+ * whatever follows. The HEX flags turn < > & ' " into \u escapes that JSON parsers read back as the same
+ * characters; U+2028 and U+2029 are escaped by json_encode already when unicode is left unescaped.
  */
 final class Seo
 {
@@ -22,7 +33,6 @@ final class Seo
 
     private const DESCRIPTION_MAX = 160;
 
-    /** Generic closing calls to action, short to long. */
     private const CALLS_TO_ACTION = [
         'Sprawdź.',
         'Zobacz ofertę.',
@@ -31,13 +41,6 @@ final class Seo
         'Wypożycz film online w RentalVOD.',
     ];
 
-    /**
-     * A 50-60 character title: the label, then the first hint that lands the
-     * whole in range, then the brand. Without a fit, the longest candidate up
-     * to 60 characters wins; a label too long for anything else stands alone.
-     *
-     * @param  string[]  $hints
-     */
     public static function title(string $label, array $hints = []): string
     {
         $brand = ' | '.self::BRAND;
@@ -59,16 +62,6 @@ final class Seo
         return $fitting[0] ?? $label;
     }
 
-    /**
-     * A 140-160 character description that ends with a call to action.
-     *
-     * The text is cut at sentence ends only. Every combination with a call to
-     * action is tried before the bare texts, so one closes the description
-     * whenever it fits; failing that, the longest text under 160 characters
-     * is used, and only a single over-long sentence is shortened at a word.
-     *
-     * @param  string[]  $cta  page-specific calls to action, tried first
-     */
     public static function description(string $text, string $extra = '', array $cta = []): string
     {
         $sentences = array_merge(self::sentences($text), self::sentences($extra));
@@ -106,15 +99,6 @@ final class Seo
         return preg_replace('/\s+\S*$/u', '', $cut).'...';
     }
 
-    /**
-     * JSON for an inline <script type="application/ld+json">.
-     *
-     * Film titles, descriptions and opinions come from the database, and a
-     * plain json_encode leaves "</script>" intact, which would close the tag
-     * and run whatever follows. The HEX flags turn < > & ' " into \u escapes
-     * that JSON parsers read back as the same characters; U+2028 and U+2029
-     * are escaped by json_encode already when unicode is left unescaped.
-     */
     public static function jsonLd(array $data): string
     {
         return json_encode(
@@ -124,7 +108,6 @@ final class Seo
         );
     }
 
-    /** @return string[] */
     private static function sentences(string $text): array
     {
         $clean = trim(preg_replace('/\s+/u', ' ', strip_tags($text)));

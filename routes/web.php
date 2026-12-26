@@ -1,5 +1,10 @@
 <?php
 
+/* Route: Both addresses take only a POST with the CSRF token, so no link or picture elsewhere can sign anybody
+   out.
+   Route: Was outside this group, so anyone could change a film's price.
+   Route: An unknown address goes through the session as well, so the 404 page knows who is signed in. */
+
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -17,7 +22,6 @@ use App\Http\Middleware\IsAdmin;
 
 Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
-    /* One address for the home page: /home used to serve the same page. */
     Route::permanentRedirect('/home', '/');
     Route::get('/regulamin', [HomeController::class, 'regulamin'])->name('regulamin');
     Route::get('/zrodla', [HomeController::class, 'credits'])->name('credits');
@@ -32,7 +36,6 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::post('/auth/login', 'authenticate')->middleware('throttle:login')->name('login.authenticate');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
-        /* Both addresses take only a POST with the CSRF token, so no link or picture elsewhere can sign anybody out. */
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::post('/auth/logout', [AuthController::class, 'logout']);
     });
@@ -81,7 +84,6 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::put('/admin/movies/update/{id}', [AdminController::class, 'updateMovie'])->name('admin.updateMovie');
         Route::delete('/admin/movies/delete/{id}', [AdminController::class, 'deleteMovie'])->name('admin.deleteMovie');
         Route::post('/admin/movies/add', [AdminController::class, 'addMovie'])->name('admin.addMovie');
-        /* Was outside this group, so anyone could change a film's price. */
         Route::post('/movies/{id}/setSuperPromoPrice', [AdminController::class, 'setSuperPromoPrice'])->name('movies.setSuperPromoPrice');
         Route::post('/admin/category/add', [AdminController::class, 'addCategory'])->name('admin.addCategory');
         Route::get('/admin/settings', [AdminController::class, 'settings'])->name('admin.settings');
@@ -89,6 +91,5 @@ Route::middleware([ShareDataToViews::class, EnsureUserHasLoyaltyPoints::class])-
         Route::post('/admin/settings/promotions', [AdminController::class, 'togglePromotions'])->name('admin.togglePromotions');
     });
 
-    /* An unknown address goes through the session as well, so the 404 page knows who is signed in. */
     Route::any('{path}', fn () => abort(404))->where('path', '.*')->fallback();
 });

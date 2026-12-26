@@ -61,7 +61,6 @@ class MoviePriceTest extends TestCase
         ], $overrides));
     }
 
-    /** The price block of the first film card or ticket in the HTML. */
     private function priceBlock(string $html): string
     {
         preg_match('#<span class="rv-price__amount">(.*?)</span>\s*<span class="rv-price__unit">#s', $html, $m);
@@ -69,10 +68,6 @@ class MoviePriceTest extends TestCase
         return trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('#<span class="visually-hidden">.*?</span>#s', '', $m[1] ?? ''))));
     }
 
-    /**
-     * Adds the film to the cart, sets a two-day rental and checks out.
-     * Returns [cart price, loan price].
-     */
     private function buy(Movie $movie): array
     {
         $this->actingAs($this->customer());
@@ -92,7 +87,6 @@ class MoviePriceTest extends TestCase
     {
         Cache::put('promotions_enabled', true);
         $movie = $this->movie(['price_day' => 12.00]);
-        // 12.00 is in the 11-13 band: 3.79 off.
         $expected = app(MovieService::class)->priceFor($movie);
         $this->assertSame(8.21, $expected->price);
         $this->assertSame(12.0, $expected->regular);
@@ -124,7 +118,6 @@ class MoviePriceTest extends TestCase
     public function test_with_a_super_promotion_everything_shows_the_promotion(): void
     {
         Cache::put('promotions_enabled', true);
-        // What AdminController::setSuperPromoPrice stores for 12.00 -> 6.00.
         $movie = $this->movie(['price_day' => 6.00, 'old_price' => 12.00, 'super_promo_price' => 6.00]);
 
         $card = $this->priceBlock($this->get(route('movies.index'))->getContent());
@@ -172,8 +165,6 @@ class MoviePriceTest extends TestCase
         $count = function () use ($user) {
             DB::flushQueryLog();
             DB::enableQueryLog();
-            // A fresh model each time, so relations cached on it by an earlier
-            // request do not hide queries.
             $this->actingAs($user->fresh())->get(route('user.profile'))->assertOk();
             $n = count(DB::getQueryLog());
             DB::disableQueryLog();
@@ -190,7 +181,7 @@ class MoviePriceTest extends TestCase
         };
 
         $addLoan(1);
-        $count(); // first visit creates the loyalty points row
+        $count();
         $withOne = $count();
         $addLoan(2);
         $addLoan(3);

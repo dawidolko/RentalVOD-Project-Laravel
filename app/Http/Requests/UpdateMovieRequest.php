@@ -1,5 +1,7 @@
 <?php
 
+/* needsYouTube: A film that can be rented needs something to play: its own recording or an address in YouTube. */
+
 namespace App\Http\Requests;
 
 use App\Models\Movie;
@@ -33,7 +35,6 @@ class UpdateMovieRequest extends FormRequest
         ];
     }
 
-    /** A film that can be rented needs something to play: its own recording or an address in YouTube. */
     private function needsYouTube(): bool
     {
         return $this->input('available') === 'dostępny' && ! Movie::find($this->route('id'))?->media()?->recording();

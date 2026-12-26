@@ -73,7 +73,6 @@ class AdminPagesTest extends TestCase
         return $loan;
     }
 
-    /** @return array<string, array{0: string}> */
     public static function adminPages(): array
     {
         return [

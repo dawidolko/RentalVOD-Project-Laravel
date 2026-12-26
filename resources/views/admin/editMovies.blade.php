@@ -1,3 +1,7 @@
+{{-- A number input rather than a bare range: it is keyboard operable, announces its value, and still posts the
+     same super_promo_price field.
+     Every id below is suffixed with the movie id: the panels are rendered once per row, so unshared ids would
+     collide and point every label at the first film's fields. --}}
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => 'Edycja filmów - panel administratora - RentalVOD',
@@ -35,7 +39,6 @@
             </button>
         </div>
 
-        {{-- Add movie --}}
         <section id="add-panel-movie" class="card mb-4" hidden aria-labelledby="add-movie-heading">
             <div class="card-body">
                 <h2 id="add-movie-heading" style="font-size: var(--rv-text-xl);">Nowy film</h2>
@@ -123,7 +126,6 @@
             </div>
         </section>
 
-        {{-- Add category --}}
         <section id="add-panel-category" class="card mb-4" hidden aria-labelledby="add-category-heading">
             <div class="card-body">
                 <h2 id="add-category-heading" style="font-size: var(--rv-text-xl);">Nowa kategoria</h2>
@@ -200,9 +202,6 @@
                                             <label for="promo-input-{{ $movie->id }}" class="form-label">
                                                 Cena promocyjna filmu {{ $movie->title }} (zł)
                                             </label>
-                                            {{-- A number input rather than a bare range: it is keyboard
-                                                 operable, announces its value, and still posts the same
-                                                 super_promo_price field. --}}
                                             <input type="number" id="promo-input-{{ $movie->id }}"
                                                    name="super_promo_price" class="form-control"
                                                    min="0" max="{{ $movie->price_day }}" step="0.01"
@@ -226,9 +225,6 @@
                                         @method('PUT')
 
                                         <fieldset>
-                                            {{-- Every id below is suffixed with the movie id: the panels are
-                                                 rendered once per row, so unshared ids would collide and
-                                                 point every label at the first film's fields. --}}
                                             <legend>Edycja filmu {{ $movie->title }}</legend>
 
                                             <div class="row g-4">

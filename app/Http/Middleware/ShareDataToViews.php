@@ -1,4 +1,7 @@
 <?php
+
+/* Every address of the site takes plain values; a list in the address (?query[]=x) is dropped. */
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -8,7 +11,6 @@ class ShareDataToViews
 {
     public function handle(Request $request, Closure $next)
     {
-        /* Every address of the site takes plain values; a list in the address (?query[]=x) is dropped. */
         $request->query->replace(array_filter($request->query->all(), 'is_string'));
 
         return $next($request);

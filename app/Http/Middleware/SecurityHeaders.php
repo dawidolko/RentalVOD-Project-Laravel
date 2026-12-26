@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
  * the only outside frame is the film player. In the demo container the same
  * headers cover the static files (deploy/nginx-headers.conf). Pages of a
  * signed-in person stay out of every cache.
+ * The debug page of Laravel, on a developer's machine only, needs more than this.
  */
 class SecurityHeaders
 {
@@ -30,7 +31,6 @@ class SecurityHeaders
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
         $headers->set('Cross-Origin-Opener-Policy', 'same-origin');
-        /* The debug page of Laravel, on a developer's machine only, needs more than this. */
         if (! config('app.debug') || $response->getStatusCode() < 500) {
             $headers->set('Content-Security-Policy', self::POLICY);
         }

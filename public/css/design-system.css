@@ -23,27 +23,54 @@
   Contrast: every text pair below was measured with the WCAG relative
   luminance formula; the ratio sits next to the token. Control borders
   are at least 3:1 against their surface (WCAG 1.4.11).
-\*-----------------------------------*/
-
-/*-----------------------------------*\
-  #TOKENS - PRIMITIVES
-\*-----------------------------------*/
+\*-----------------------------------
+  --rv-text-sm: 0.875rem: Type scale: six steps, a perfect fourth (1.333) from 16px, with the display sizes
+  fluid between 390px and 1440px viewports.
+  :root: Bootstrap reads its own variables; point them at ours so dropdowns, tables, toasts and the collapse
+  menu follow the theme too.
+  .rv-page:has(> .rv-breadcrumb): A breadcrumb wrapper is a .rv-page too; it only needs the top band.
+  .btn:focus-visible: Bootstrap resets .btn:focus-visible to outline 0 (0,2,0 beats the global
+  :focus-visible), so buttons and the toggler get the ring back here.
+  .btn-action: Square icon buttons sitting on a film still
+  .form-select: Selects: a real chevron with room for it, so no value is clipped.
+  input[type="date"]: Native pickers: the calendar icon follows the theme through color-scheme; the input
+  keeps its full width at 390px.
+  .rv-field-error: Errors carry an icon, so they lay out as icon + text.
+  .card.h-100 .card-body > form:last-child: A panel's form fills the panel; its button sits at the bottom so
+  the two panels side by side end on the same line.
+  position: relative: Positioned so the visually hidden labels inside a scrolled table are clipped by it
+  instead of widening the whole page.
+  .rv-avatar--neutral: Somebody we only know the address of.
+  .rv-status: Status pill: text plus a dot, never colour alone.
+  @media (max-width: 1139.98px): Stacked tables: below 1140px every row becomes a block. The title takes the
+  first line, the facts sit two in a line under their labels (data-label) and the actions close the block.
+  @media (min-width: 40em): The lists hold three, six or twelve films, so rows of three are always full.
+  .rv-film-card .rv-ticket: As high as a stub with a price, so the perforations of a row stay level.
+  .rv-film-card--compact .rv-film-card__body: Compact cards for the recommended row; on a phone the still
+  stands beside the title.
+  @media (max-width: 39.98em): A finger moves the row on a phone, so the buttons leave their place to the
+  heading.
+  .rv-filters .noUi-target: noUiSlider, themed (scoped so it wins over the library sheet that loads after this
+  one)
+  .rv-frames: The poster and the frames share one height, so the row ends in one line.
+  .rv-booking .rv-facts: The ticket of a film has four facts: two by two, so no cell stays empty.
+  @media (min-width: 992px): The booking panel comes first in the DOM (title, price, action), and on wide
+  screens moves to the right column without changing that order.
+  .video-container--film: Most of these films are almost square: the screen takes their height, not a wide
+  strip. */
 
 :root {
-    /* Velvet (crimson) */
     --rv-velvet-300: #ff8597;
     --rv-velvet-500: #c8183a;
     --rv-velvet-600: #b3122a;
     --rv-velvet-700: #a1102a;
     --rv-velvet-800: #7e0c20;
 
-    /* Marquee bulbs (gold) */
     --rv-bulb-300: #f6d27a;
     --rv-bulb-400: #f2c14e;
     --rv-bulb-500: #e0a82e;
     --rv-bulb-800: #7a5200;
 
-    /* House (plum-tinted neutrals) */
     --rv-house-50: #fbf9fb;
     --rv-house-100: #f6f3f6;
     --rv-house-200: #eee8ee;
@@ -56,18 +83,15 @@
     --rv-house-900: #140f18;
     --rv-house-950: #0e0a11;
 
-    /* Type */
     --rv-font-display: "Big Shoulders Display", "Big Shoulders Fallback", "Arial Narrow", sans-serif;
     --rv-font-sans: "Instrument Sans", "Instrument Sans Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-    /* Type scale: six steps, a perfect fourth (1.333) from 16px, with the
-       display sizes fluid between 390px and 1440px viewports. */
-    --rv-text-sm: 0.875rem;                                   /* 14px - hints, captions, meta */
-    --rv-text-base: 1rem;                                     /* 16px - body and controls */
-    --rv-text-lg: 1.3125rem;                                  /* 21px - card titles, lead */
-    --rv-text-xl: clamp(1.5rem, 1.25rem + 0.9vw, 1.75rem);    /* 24-28px - h3, prices */
-    --rv-text-2xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);      /* 32-44px - h2 */
-    --rv-text-3xl: clamp(2.75rem, 2rem + 3.2vw, 4.75rem);     /* 44-76px - h1, marquee */
+    --rv-text-sm: 0.875rem;
+    --rv-text-base: 1rem;
+    --rv-text-lg: 1.3125rem;
+    --rv-text-xl: clamp(1.5rem, 1.25rem + 0.9vw, 1.75rem);
+    --rv-text-2xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    --rv-text-3xl: clamp(2.75rem, 2rem + 3.2vw, 4.75rem);
 
     --rv-leading-tight: 1.05;
     --rv-leading-snug: 1.3;
@@ -79,7 +103,6 @@
     --rv-weight-bold: 700;
     --rv-weight-display: 800;
 
-    /* Spacing: one 4px-based scale */
     --rv-space-1: 0.25rem;
     --rv-space-2: 0.5rem;
     --rv-space-3: 0.75rem;
@@ -89,31 +112,23 @@
     --rv-space-7: 3rem;
     --rv-space-8: clamp(3rem, 2.4rem + 2.4vw, 4.5rem);
 
-    /* Radii: controls are cut tickets, cards are screens */
     --rv-radius-sm: 4px;
     --rv-radius-md: 8px;
     --rv-radius-lg: 12px;
     --rv-radius-pill: 999px;
 
-    /* Controls */
-    --rv-control-h: 2.75rem;   /* 44px: WCAG 2.5.8 comfortably met */
+    --rv-control-h: 2.75rem;
     --rv-control-h-sm: 2.25rem;
     --rv-control-px: 1rem;
 
-    /* Motion */
     --rv-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --rv-dur: 160ms;
     --rv-dur-slow: 320ms;
 
-    /* Layout */
-    --rv-max-width: 76rem;     /* 1216px */
-    --rv-measure: 68ch;        /* reading line length */
+    --rv-max-width: 76rem;
+    --rv-measure: 68ch;
     --rv-gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
 }
-
-/*-----------------------------------*\
-  #TOKENS - SEMANTIC, LIGHT (the programme)
-\*-----------------------------------*/
 
 :root,
 :root[data-bs-theme="light"] {
@@ -125,27 +140,27 @@
     --rv-sunken: var(--rv-house-200);
     --rv-inverse: var(--rv-house-900);
 
-    --rv-text: #1d1421;                  /* 16.2:1 on bg */
-    --rv-text-muted: var(--rv-house-600);/* 6.8:1 on bg, 6.2:1 on sunken */
+    --rv-text: #1d1421;
+    --rv-text-muted: var(--rv-house-600);
     --rv-text-on-fill: #ffffff;
 
-    --rv-border-soft: var(--rv-house-300);  /* decorative dividers only */
-    --rv-border: var(--rv-house-500);       /* 4.2:1 on surface: control edges */
+    --rv-border-soft: var(--rv-house-300);
+    --rv-border: var(--rv-house-500);
     --rv-border-strong: var(--rv-house-600);
 
-    --rv-brand: var(--rv-velvet-700);       /* text/links: 8.0:1 on surface, 7.3:1 on bg */
-    --rv-brand-fill: var(--rv-velvet-600);  /* white on it: 6.9:1 */
+    --rv-brand: var(--rv-velvet-700);
+    --rv-brand-fill: var(--rv-velvet-600);
     --rv-brand-fill-hover: var(--rv-velvet-800);
     --rv-brand-soft: #fbe6ea;
 
-    --rv-gold-text: var(--rv-bulb-800);     /* 6.2:1 on gold-soft */
+    --rv-gold-text: var(--rv-bulb-800);
     --rv-gold-soft: #fdf1d6;
-    --rv-bulb: var(--rv-bulb-500);          /* decorative bulbs */
+    --rv-bulb: var(--rv-bulb-500);
 
-    --rv-success: #17663a;  --rv-success-bg: #e3f4e9;   /* 6.1:1 on its bg */
-    --rv-danger: var(--rv-velvet-700); --rv-danger-bg: #fbe6ea; /* 6.7:1 */
-    --rv-info: #0f4f78;     --rv-info-bg: #e3f0fa;      /* 7.5:1 */
-    --rv-warning: var(--rv-bulb-800); --rv-warning-bg: #fdf1d6; /* 6.2:1 */
+    --rv-success: #17663a;  --rv-success-bg: #e3f4e9;
+    --rv-danger: var(--rv-velvet-700); --rv-danger-bg: #fbe6ea;
+    --rv-info: #0f4f78;     --rv-info-bg: #e3f0fa;
+    --rv-warning: var(--rv-bulb-800); --rv-warning-bg: #fdf1d6;
 
     --rv-focus: var(--rv-velvet-700);
     --rv-focus-halo: #ffffff;
@@ -157,12 +172,6 @@
     --rv-scrim: linear-gradient(180deg, rgb(20 15 24 / 0) 40%, rgb(20 15 24 / 0.78) 100%);
     --rv-select-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231d1421' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3e%3c/svg%3e");
 }
-
-/*-----------------------------------*\
-  #TOKENS - SEMANTIC, DARK (the auditorium)
-  theme.js always writes data-bs-theme, the media block covers a first
-  visit with JavaScript off.
-\*-----------------------------------*/
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-bs-theme="light"]) {
@@ -179,20 +188,20 @@
     --rv-sunken: var(--rv-house-950);
     --rv-inverse: var(--rv-house-100);
 
-    --rv-text: #f4eef3;                  /* 16.5:1 on bg */
-    --rv-text-muted: #bcb0be;            /* 8.4:1 on surface, 7.6:1 on surface-2 */
+    --rv-text: #f4eef3;
+    --rv-text-muted: #bcb0be;
     --rv-text-on-fill: #ffffff;
 
     --rv-border-soft: var(--rv-house-700);
-    --rv-border: #84758a;                /* 4.1:1 on surface, 4.4:1 on bg */
+    --rv-border: #84758a;
     --rv-border-strong: #a698aa;
 
-    --rv-brand: var(--rv-velvet-300);       /* 7.5:1 on surface */
-    --rv-brand-fill: var(--rv-velvet-600);  /* white on it: 6.9:1, on hover 5.8:1 */
+    --rv-brand: var(--rv-velvet-300);
+    --rv-brand-fill: var(--rv-velvet-600);
     --rv-brand-fill-hover: var(--rv-velvet-500);
     --rv-brand-soft: #3a1621;
 
-    --rv-gold-text: var(--rv-bulb-400);     /* 8.6:1 on gold-soft */
+    --rv-gold-text: var(--rv-bulb-400);
     --rv-gold-soft: #33280f;
     --rv-bulb: var(--rv-bulb-400);
 
@@ -211,8 +220,6 @@
     --rv-select-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f4eef3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3e%3c/svg%3e");
 }
 
-/* Bootstrap reads its own variables; point them at ours so dropdowns,
-   tables, toasts and the collapse menu follow the theme too. */
 :root,
 [data-bs-theme] {
     --bs-body-bg: var(--rv-bg);
@@ -239,10 +246,6 @@
     --bs-card-bg: var(--rv-surface);
     --bs-toast-bg: var(--rv-surface);
 }
-
-/*-----------------------------------*\
-  #BASE
-\*-----------------------------------*/
 
 html {
     -webkit-text-size-adjust: 100%;
@@ -281,7 +284,6 @@ img {
     height: auto;
 }
 
-/* Headings: marquee letters */
 h1,
 h2,
 h3,
@@ -363,11 +365,6 @@ hr {
     color: #fff;
 }
 
-/*-----------------------------------*\
-  #FOCUS
-  A two-tone ring that reads on every surface in both themes.
-\*-----------------------------------*/
-
 :focus-visible {
     outline: 3px solid var(--rv-focus);
     outline-offset: 2px;
@@ -401,10 +398,6 @@ hr {
     outline: none;
 }
 
-/*-----------------------------------*\
-  #LAYOUT
-\*-----------------------------------*/
-
 .rv-page {
     width: 100%;
     max-width: calc(var(--rv-max-width) + 2 * var(--rv-gutter));
@@ -412,7 +405,6 @@ hr {
     padding: var(--rv-space-6) var(--rv-gutter) var(--rv-space-8);
 }
 
-/* A breadcrumb wrapper is a .rv-page too; it only needs the top band. */
 .rv-page:has(> .rv-breadcrumb) {
     padding-bottom: 0;
 }
@@ -503,10 +495,6 @@ hr {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     align-items: stretch;
 }
-
-/*-----------------------------------*\
-  #HEADER
-\*-----------------------------------*/
 
 .rv-header {
     position: sticky;
@@ -607,7 +595,6 @@ hr {
     box-shadow: none;
 }
 
-/* Header controls: one height, one radius, one border. */
 .rv-hctl {
     display: inline-flex;
     align-items: center;
@@ -672,7 +659,6 @@ button.rv-hctl {
     margin-left: var(--rv-space-1);
 }
 
-/* Search: input and button joined into one 44px control. */
 .rv-search {
     display: flex;
     align-items: stretch;
@@ -740,7 +726,6 @@ button.rv-hctl {
     }
 }
 
-/* Dropdowns */
 .dropdown-menu {
     padding: var(--rv-space-2);
     border-radius: var(--rv-radius-md);
@@ -782,10 +767,6 @@ button.dropdown-item {
     font-size: var(--rv-text-sm);
     padding: var(--rv-space-2) var(--rv-space-3);
 }
-
-/*-----------------------------------*\
-  #BREADCRUMB
-\*-----------------------------------*/
 
 .rv-breadcrumb ol {
     display: flex;
@@ -829,12 +810,6 @@ button.dropdown-item {
     padding-top: var(--rv-space-5) !important;
 }
 
-/*-----------------------------------*\
-  #BUTTONS
-  Primary = velvet fill. Everything else is a quiet outline, so a screen
-  never has more than one loud action. Danger is an outline in red.
-\*-----------------------------------*/
-
 .btn {
     --bs-btn-focus-box-shadow: none;
     display: inline-flex;
@@ -854,8 +829,6 @@ button.dropdown-item {
     transition: background-color var(--rv-dur) var(--rv-ease), border-color var(--rv-dur) var(--rv-ease), color var(--rv-dur) var(--rv-ease), transform var(--rv-dur) var(--rv-ease);
 }
 
-/* Bootstrap resets .btn:focus-visible to outline 0 (0,2,0 beats the global
-   :focus-visible), so buttons and the toggler get the ring back here. */
 .btn:focus-visible,
 .navbar-toggler:focus-visible,
 .btn-close:focus-visible {
@@ -966,7 +939,6 @@ button:disabled {
     filter: invert(1) grayscale(100%) brightness(200%);
 }
 
-/* Square icon buttons sitting on a film still */
 .btn-action {
     display: inline-grid;
     place-items: center;
@@ -1001,10 +973,6 @@ button:disabled {
     border-color: var(--rv-brand);
     color: var(--rv-brand);
 }
-
-/*-----------------------------------*\
-  #FORMS
-\*-----------------------------------*/
 
 label,
 .form-label {
@@ -1065,7 +1033,6 @@ textarea.form-control {
     resize: vertical;
 }
 
-/* Selects: a real chevron with room for it, so no value is clipped. */
 .form-select {
     appearance: none;
     -webkit-appearance: none;
@@ -1083,8 +1050,6 @@ textarea.form-control {
     color: var(--rv-text);
 }
 
-/* Native pickers: the calendar icon follows the theme through
-   color-scheme; the input keeps its full width at 390px. */
 input[type="date"],
 input[type="month"] {
     min-width: 0;
@@ -1176,7 +1141,6 @@ input[type="file"].form-control::file-selector-button {
     color: var(--rv-text-muted);
 }
 
-/* Errors carry an icon, so they lay out as icon + text. */
 .rv-field-error {
     display: flex;
     gap: var(--rv-space-2);
@@ -1209,10 +1173,6 @@ legend {
     font-size: var(--rv-text-xl);
     line-height: var(--rv-leading-tight);
 }
-
-/*-----------------------------------*\
-  #CARDS (panels)
-\*-----------------------------------*/
 
 .card {
     --bs-card-border-color: var(--rv-border-soft);
@@ -1250,8 +1210,6 @@ legend {
     font-size: var(--rv-text-xl);
 }
 
-/* A panel's form fills the panel; its button sits at the bottom so the
-   two panels side by side end on the same line. */
 .card.h-100 .card-body > form:last-child {
     flex: 1 1 auto;
     display: flex;
@@ -1264,10 +1222,6 @@ legend {
     margin-top: auto;
     align-self: flex-start;
 }
-
-/*-----------------------------------*\
-  #ALERTS & FLASH
-\*-----------------------------------*/
 
 .rv-flash:empty {
     display: none;
@@ -1284,7 +1238,6 @@ legend {
     max-width: none;
 }
 
-/* One quiet line under the header that says the site is a demo. */
 .rv-demo-notice {
     margin: 0;
     max-width: none;
@@ -1335,13 +1288,7 @@ legend {
     box-shadow: var(--rv-shadow-md);
 }
 
-/*-----------------------------------*\
-  #TABLES
-\*-----------------------------------*/
-
 .table-responsive {
-    /* Positioned so the visually hidden labels inside a scrolled table
-       are clipped by it instead of widening the whole page. */
     position: relative;
     max-width: 100%;
     overflow-x: auto;
@@ -1413,7 +1360,6 @@ legend {
     border-radius: var(--rv-radius-sm);
 }
 
-/* One avatar everywhere (components/avatar): a picture or white initials. */
 .rv-avatar {
     --size: 2.5rem;
     display: inline-grid;
@@ -1442,13 +1388,11 @@ legend {
     --size: 5rem;
 }
 
-/* Somebody we only know the address of. */
 .rv-avatar--neutral {
     background: var(--rv-sunken);
     color: var(--rv-text-muted);
 }
 
-/* A picture or an avatar with the words that belong to it. */
 .rv-who {
     display: flex;
     align-items: center;
@@ -1507,7 +1451,6 @@ legend {
     font-size: var(--rv-text-sm);
 }
 
-/* Status pill: text plus a dot, never colour alone. */
 .rv-status {
     display: inline-flex;
     align-items: center;
@@ -1536,9 +1479,6 @@ legend {
     border-color: color-mix(in srgb, var(--rv-success) 40%, transparent);
 }
 
-/* Stacked tables: below 1140px every row becomes a block. The title takes the
-   first line, the facts sit two in a line under their labels (data-label)
-   and the actions close the block. */
 @media (max-width: 1139.98px) {
     .rv-table-stack {
         border: 0;
@@ -1618,10 +1558,6 @@ legend {
     }
 }
 
-/*-----------------------------------*\
-  #PAGINATION
-\*-----------------------------------*/
-
 .pagination {
     display: flex;
     flex-wrap: wrap;
@@ -1663,11 +1599,6 @@ legend {
     border-color: var(--rv-border-soft) !important;
 }
 
-/*-----------------------------------*\
-  #FILM CARD
-  A widescreen still, the title, three facts and a ticket stub.
-\*-----------------------------------*/
-
 .product-grid {
     display: grid;
     gap: var(--rv-space-5);
@@ -1675,7 +1606,6 @@ legend {
     align-items: stretch;
 }
 
-/* The lists hold three, six or twelve films, so rows of three are always full. */
 @media (min-width: 40em) {
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1739,7 +1669,6 @@ legend {
     text-decoration: none;
 }
 
-/* The whole card opens the film. */
 .rv-film-card__title a::after {
     content: "";
     position: absolute;
@@ -1778,7 +1707,6 @@ legend {
     color: var(--rv-text-muted);
 }
 
-/* Rating: gold, like a lit bulb */
 .rv-rating {
     display: inline-flex;
     align-items: center;
@@ -1792,7 +1720,6 @@ legend {
     white-space: nowrap;
 }
 
-/* The ticket stub: perforated edge with two punched notches. */
 .rv-ticket {
     position: relative;
     display: flex;
@@ -1857,7 +1784,6 @@ legend {
     color: var(--rv-brand);
 }
 
-/* As high as a stub with a price, so the perforations of a row stay level. */
 .rv-film-card .rv-ticket {
     min-height: 5.35rem;
 }
@@ -1868,7 +1794,6 @@ legend {
     font-weight: var(--rv-weight-semibold);
 }
 
-/* Compact cards for the recommended row; on a phone the still stands beside the title. */
 .rv-film-card--compact .rv-film-card__body {
     padding-bottom: var(--rv-space-4);
 }
@@ -1890,10 +1815,6 @@ legend {
         font-size: var(--rv-text-lg);
     }
 }
-
-/*-----------------------------------*\
-  #MARQUEE (home hero) - the one loud element
-\*-----------------------------------*/
 
 .rv-marquee {
     position: relative;
@@ -1925,7 +1846,6 @@ legend {
     background: var(--rv-house-900);
 }
 
-/* Bulbs around the sign: a dotted frame drawn with two gradients. */
 .rv-marquee__sign::before {
     content: "";
     position: absolute;
@@ -2026,10 +1946,6 @@ legend {
     max-width: 44ch;
 }
 
-/*-----------------------------------*\
-  #GENRES STRIP (layouts/categories)
-\*-----------------------------------*/
-
 .unique-slider-container {
     display: grid;
     grid-auto-flow: column;
@@ -2077,10 +1993,6 @@ legend {
 .unique-frame:hover .unique-frame__name {
     color: var(--rv-brand);
 }
-
-/*-----------------------------------*\
-  #TOP 10 (layouts/top10) - a ranked row of posters
-\*-----------------------------------*/
 
 .rv-rank-list {
     display: grid;
@@ -2149,7 +2061,6 @@ legend {
     gap: var(--rv-space-2);
 }
 
-/* A finger moves the row on a phone, so the buttons leave their place to the heading. */
 @media (max-width: 39.98em) {
     .rv-scroll-controls {
         display: none;
@@ -2161,10 +2072,6 @@ legend {
     color: var(--rv-text-muted);
     cursor: default;
 }
-
-/*-----------------------------------*\
-  #CHOOSING A FILM (layouts/choose) and the LOYALTY CARD (layouts/loyalty)
-\*-----------------------------------*/
 
 .rv-choose {
     display: grid;
@@ -2321,7 +2228,6 @@ legend {
     font-size: var(--rv-text-lg);
 }
 
-/* A punched field shows the page through the card. */
 .rv-loyalty__card .is-punched .rv-loyalty__hole {
     border-color: var(--rv-bg);
     background: var(--rv-bg);
@@ -2336,10 +2242,6 @@ legend {
     font-weight: var(--rv-weight-display);
     font-size: var(--rv-text-xl);
 }
-
-/*-----------------------------------*\
-  #CATALOGUE FILTERS (movies/index)
-\*-----------------------------------*/
 
 .rv-filters {
     padding: var(--rv-space-5);
@@ -2403,8 +2305,6 @@ legend {
     margin: 0;
 }
 
-/* noUiSlider, themed (scoped so it wins over the library sheet that
-   loads after this one) */
 .rv-filters .noUi-target {
     height: 6px;
     border: 0;
@@ -2433,10 +2333,6 @@ legend {
 .rv-filters .noUi-handle::after {
     display: none;
 }
-
-/*-----------------------------------*\
-  #FILM PAGE (movies/show)
-\*-----------------------------------*/
 
 .rv-film {
     display: grid;
@@ -2473,7 +2369,6 @@ legend {
     gap: var(--rv-space-5);
 }
 
-/* The poster and the frames share one height, so the row ends in one line. */
 .rv-frames {
     display: grid;
     grid-template-columns: 5fr repeat(3, 12fr);
@@ -2560,7 +2455,6 @@ legend {
     overflow: hidden;
 }
 
-/* The ticket of a film has four facts: two by two, so no cell stays empty. */
 .rv-booking .rv-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2583,7 +2477,6 @@ legend {
     color: var(--rv-text);
 }
 
-/* Booking panel: a full ticket */
 .rv-booking {
     position: sticky;
     top: 6rem;
@@ -2598,8 +2491,6 @@ legend {
     padding: var(--rv-space-5);
 }
 
-/* The booking panel comes first in the DOM (title, price, action), and
-   on wide screens moves to the right column without changing that order. */
 @media (min-width: 992px) {
     .rv-booking {
         grid-column: 2;
@@ -2681,10 +2572,6 @@ legend {
     margin: 0;
 }
 
-/*-----------------------------------*\
-  #EMPTY STATES & ERRORS
-\*-----------------------------------*/
-
 .rv-empty {
     grid-column: 1 / -1;
     display: flex;
@@ -2699,7 +2586,7 @@ legend {
 }
 
 .rv-empty::before {
-    content: "\F3C3";              /* bootstrap-icons film */
+    content: "\F3C3";
     font-family: "bootstrap-icons";
     font-size: 2rem;
     line-height: 1;
@@ -2763,10 +2650,6 @@ legend {
     background: var(--rv-sunken);
     border-radius: var(--rv-radius-md);
 }
-
-/*-----------------------------------*\
-  #ACCOUNT (profile, settings)
-\*-----------------------------------*/
 
 .rv-account {
     display: grid;
@@ -2857,7 +2740,6 @@ legend {
     color: var(--rv-text-muted);
 }
 
-/* Admin dashboard and single-record admin pages. */
 .rv-admin-stats {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     margin-top: 0;
@@ -2957,7 +2839,6 @@ legend {
     margin-block: var(--rv-space-3);
 }
 
-/* Profile: the loyalty snackbar */
 #snackbar {
     visibility: hidden;
     opacity: 0;
@@ -2990,10 +2871,6 @@ dl dt {
     color: var(--rv-text-muted);
 }
 
-/*-----------------------------------*\
-  #PLAYER (loans)
-\*-----------------------------------*/
-
 .video-container {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -3013,7 +2890,6 @@ dl dt {
     border: 0;
 }
 
-/* Most of these films are almost square: the screen takes their height, not a wide strip. */
 .video-container--film {
     aspect-ratio: auto;
 }
@@ -3069,10 +2945,6 @@ dl dt {
     font-weight: var(--rv-weight-bold);
     font-size: var(--rv-text-sm);
 }
-
-/*-----------------------------------*\
-  #LIGHTBOX
-\*-----------------------------------*/
 
 .image-overlay {
     max-width: none;
@@ -3149,10 +3021,6 @@ dl dt {
     cursor: pointer;
 }
 
-/*-----------------------------------*\
-  #PROSE (regulamin)
-\*-----------------------------------*/
-
 .rv-prose {
     max-width: var(--rv-measure);
 }
@@ -3192,7 +3060,6 @@ dl dt {
     font-size: var(--rv-text-sm);
 }
 
-/* The credits page: one entry a film, in as many columns as fit. */
 .rv-sources {
     columns: 20rem;
     column-gap: var(--rv-space-6);
@@ -3226,10 +3093,6 @@ dl dt {
     padding-block: 0.2rem;
 }
 
-/*-----------------------------------*\
-  #AUTH
-\*-----------------------------------*/
-
 .rv-auth {
     display: grid;
     gap: var(--rv-space-6);
@@ -3237,7 +3100,6 @@ dl dt {
     margin-inline: auto;
 }
 
-/* The demo entrance and the sign-in form side by side. */
 @media (min-width: 60em) {
     .rv-auth--split {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3266,10 +3128,6 @@ dl dt {
     text-align: center;
     color: var(--rv-text-muted);
 }
-
-/*-----------------------------------*\
-  #FOOTER
-\*-----------------------------------*/
 
 .rv-footer {
     margin-top: auto;
@@ -3355,10 +3213,6 @@ dl dt {
     text-decoration: underline;
 }
 
-/*-----------------------------------*\
-  #UTILITIES
-\*-----------------------------------*/
-
 .visually-hidden {
     position: absolute !important;
     width: 1px !important;
@@ -3370,10 +3224,6 @@ dl dt {
     white-space: nowrap !important;
     border: 0 !important;
 }
-
-/*-----------------------------------*\
-  #MOTION, FORCED COLOURS, PRINT
-\*-----------------------------------*/
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -3452,13 +3302,6 @@ dl dt {
         break-inside: avoid;
     }
 }
-
-/*-----------------------------------*\
-  #COVERS (components/cover, App\Support\Cover)
-  A picture of the film, or for a film without one a flat plate in two inks
-  of the genre with the title set over it. The type scales with the plate, so
-  a thumbnail and the film page show one cover.
-\*-----------------------------------*/
 
 .rv-cover {
     position: relative;

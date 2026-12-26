@@ -1,3 +1,5 @@
+{{-- The orders of the panel. The chart reads the themed colours, so it matches light and dark mode, and does not
+     move for a visitor who asked for less motion. --}}
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => 'Wszystkie wypożyczenia - panel administratora - RentalVOD',
@@ -109,7 +111,6 @@
 
             const prices = @json($loans->getCollection()->pluck('price')->toArray());
 
-            // Read the themed colours so the chart matches light and dark mode.
             const styles = getComputedStyle(document.documentElement);
             const textColor = styles.getPropertyValue('--rv-text').trim() || '#333';
             const gridColor = styles.getPropertyValue('--rv-border-soft').trim() || '#ccc';
@@ -130,7 +131,6 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    // No animation for a visitor who asked for less motion.
                     animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches
                         ? false
                         : undefined,

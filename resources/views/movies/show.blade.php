@@ -93,7 +93,6 @@
 
         <article>
             <div class="rv-film">
-                {{-- Booking: one ticket with the price, availability and the action. --}}
                 <div class="rv-booking">
                     <div class="rv-booking__top">
                         <h1 id="film-title">{{ $movie->title }}</h1>
@@ -220,7 +219,6 @@
 
             </div>
 
-            {{-- Opinions --}}
             <section class="rv-section" aria-labelledby="opinions-heading">
                 <div class="rv-section-title">
                     <h2 id="opinions-heading">Opinie widzów</h2>

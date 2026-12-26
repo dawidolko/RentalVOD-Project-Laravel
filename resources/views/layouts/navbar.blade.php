@@ -7,6 +7,7 @@
     person gets their avatar and the account menu.
     The admin links live in one dropdown that works the same in the
     desktop bar and in the collapsed mobile menu.
+     The field always has a real label, so nothing depends on a toggle.
 --}}
 @include('layouts.skip-link')
 
@@ -77,7 +78,6 @@
                 </ul>
 
                 <div class="rv-header-tools">
-                    {{-- The field always has a real label, so nothing depends on a toggle. --}}
                     <form action="{{ route('movies.search') }}" method="GET" class="rv-search" role="search">
                         <label for="searchInput" class="visually-hidden">Szukaj filmów</label>
                         <input type="search" class="form-control" placeholder="Szukaj filmu" name="query" id="searchInput" value="{{ request('query') }}">

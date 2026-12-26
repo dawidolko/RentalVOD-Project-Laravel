@@ -12,12 +12,17 @@ namespace App\Support;
  * plate with the genre's name is the tile of a genre without pictures. The type is cream
  * (TYPE) and passes 4.5:1 on "ground" and on "shade"; the third ink, "light",
  * stays in the upper right corner, away from the type (tests/Unit/CoverTest.php).
+ * FORMER: The names two genres had in the first sample catalogue, which older databases still hold.
+ * A plate for a film; a genre added later borrows the plate its name falls on.
+ * [$ground: Every other title turns the two dark inks round.
+ * size: The size of the title in hundredths of the plate's width: the largest step at which the longest word
+ * fits the line and the title fits three lines (capitals of the display face are about 0.5 em wide).
+ * pick: A steady number from $min to $max that depends on the title only; $n picks another one.
  */
 final class Cover
 {
     public const TYPE = '#fbf3e9';
 
-    /** genre => [ground, shade, light, figure] */
     private const PLATES = [
         'Akcja' => ['#a8122a', '#7a0d20', '#f2c14e', 'slashes'],
         'Komedia' => ['#96450b', '#743307', '#ffd166', 'tumble'],
@@ -41,7 +46,6 @@ final class Cover
         'Rodzinny' => ['#1f566a', '#164050', '#ffc857', 'balls'],
     ];
 
-    /** The names two genres had in the first sample catalogue, which older databases still hold. */
     private const FORMER = ['Naukowa-fikcja' => 'Science fiction', 'Mystery' => 'Tajemnica'];
 
     private function __construct(
@@ -53,30 +57,22 @@ final class Cover
         private readonly int $seed,
     ) {}
 
-    /** A plate for a film; a genre added later borrows the plate its name falls on. */
     public static function for(string $title, ?string $genre): self
     {
         $plates = array_values(self::PLATES);
         $plate = self::PLATES[self::FORMER[$genre] ?? $genre] ?? $plates[crc32((string) $genre) % count($plates)];
 
         $seed = crc32($title);
-        /* Every other title turns the two dark inks round. */
         [$ground, $shade] = $seed % 2 && $title !== $genre ? [$plate[1], $plate[0]] : [$plate[0], $plate[1]];
 
         return new self($ground, $shade, $plate[2], $plate[3], $title, $seed);
     }
 
-    /** @return array<string, array{string, string, string, string}> */
     public static function plates(): array
     {
         return self::PLATES;
     }
 
-    /**
-     * The size of the title in hundredths of the plate's width: the largest
-     * step at which the longest word fits the line and the title fits three
-     * lines (capitals of the display face are about 0.5 em wide).
-     */
     public function size(): float
     {
         $words = preg_split('/\s+/u', trim($this->text)) ?: [''];
@@ -91,7 +87,6 @@ final class Cover
         return 8;
     }
 
-    /** @param  string[]  $words */
     private static function lines(array $words, int $perLine): int
     {
         $lines = 1;
@@ -109,13 +104,11 @@ final class Cover
         return $lines;
     }
 
-    /** A steady number from $min to $max that depends on the title only; $n picks another one. */
     private function pick(int $n, float $min, float $max): float
     {
         return round($min + (crc32($this->seed.':'.$n) % 1000) / 999 * ($max - $min), 1);
     }
 
-    /** The shapes of the figure, for a view box of 160 by 100. */
     public function shapes(): string
     {
         $s = $this->shade;

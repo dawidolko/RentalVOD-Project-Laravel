@@ -11,6 +11,7 @@ use Illuminate\Database\Seeder;
  * Rentals of the sample customers, counted back from today, so the ranking, the chart of expenses and the lists look
  * lived in whenever the data is loaded. Each row: customer, film, the day it began (days ago), how many days it lasts.
  * Anna, the customer of the public demo, has two films she can watch now.
+ * $rentals: The oldest first, so the newest order has the highest number.
  */
 class LoansSeeder extends Seeder
 {
@@ -43,7 +44,6 @@ class LoansSeeder extends Seeder
         $films = Movie::whereNotNull('media')->get()->keyBy('media');
         $today = now()->startOfDay();
 
-        /* The oldest first, so the newest order has the highest number. */
         $rentals = self::RENTALS;
         usort($rentals, fn ($a, $b) => $b[2] <=> $a[2]);
 

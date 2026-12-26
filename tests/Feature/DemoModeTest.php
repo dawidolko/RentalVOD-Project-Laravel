@@ -80,7 +80,6 @@ class DemoModeTest extends TestCase
         $this->assertSame($before, User::count());
     }
 
-    /** @return array<string, array{string, string, array<string, mixed>}> */
     public static function refusedForCustomers(): array
     {
         return [

@@ -148,8 +148,6 @@
                                 </select>
                             </div>
 
-                            {{-- The slider writes into the hidden inputs; the number
-                                 inputs are the labelled keyboard equivalent. --}}
                             <div class="rv-filters__price" role="group" aria-labelledby="price_range_label">
                                 <span class="visually-hidden" id="price_range_label">Cena za dzień</span>
                                 <div>

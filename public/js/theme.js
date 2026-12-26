@@ -6,6 +6,13 @@
  * navigation between pages. The toggle button exposes its state through
  * aria-pressed and a visually hidden label so the control is understandable
  * without seeing the icon.
+ * Apply before first paint where possible to avoid a flash of the wrong theme.
+ * Follow the OS when the visitor has not made an explicit choice.
+ * Admin quick-jump select (mobile). Navigates on change; kept here because it lives in the same navbar
+ * partial.
+ * Stacked tables (.rv-table-stack): below 768px each row is shown as a card and every cell prints its column
+ * name from data-label. Views can set data-label themselves; this fills in any cell that has none, using the
+ * text of the matching column header.
  */
 (function () {
     "use strict";
@@ -58,8 +65,6 @@
         }
     }
 
-    // Apply before first paint where possible to avoid a flash of the
-    // wrong theme.
     applyTheme(storedTheme() || systemTheme());
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -79,7 +84,6 @@
         });
     });
 
-    // Follow the OS when the visitor has not made an explicit choice.
     if (window.matchMedia) {
         window
             .matchMedia("(prefers-color-scheme: light)")
@@ -91,10 +95,6 @@
     }
 })();
 
-/**
- * Admin quick-jump select (mobile). Navigates on change; kept here because
- * it lives in the same navbar partial.
- */
 document.addEventListener("DOMContentLoaded", function () {
     var adminSelect = document.getElementById("admin-select");
     if (!adminSelect) {
@@ -107,12 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-/**
- * Stacked tables (.rv-table-stack): below 768px each row is shown as a
- * card and every cell prints its column name from data-label. Views can
- * set data-label themselves; this fills in any cell that has none, using
- * the text of the matching column header.
- */
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".rv-table-stack table").forEach(function (table) {
         var headers = Array.prototype.map.call(

@@ -1,5 +1,24 @@
 <?php
 
+/* $pageMovieIds: Premium unlocks and opinions for the films on this page, fetched in two queries instead of two
+   per table row.
+   $sentInvitations: Only what the sender typed: the name and the picture belong to a person who has not
+   agreed yet.
+   recording: The recording for the player. It never lies in the public folder: the same check as for the
+   player's page stands before every request for it. In the demo container nginx sends the file
+   (deploy/nginx.conf sets FILMS_ACCEL), so a long film does not hold one of the three PHP workers.
+   noAccess: Back to the page the visitor came from, or to the profile when the address was typed in.
+   Prices can change while a film waits in the cart (a promotion ends or an admin sets a super promotion), so
+   the cart always shows today's.
+   A new remember token and session: whoever was signed in elsewhere has to sign in again.
+   $cart: Charge today's price, the one the cart page showed, not a copy kept in the session since the film
+   was added.
+   placeOrder: Stores the rentals and settles the points; the row of points is locked, so two clicks cannot
+   spend them twice.
+   refreshCartPrices: Sets each cart line to the film's current price and drops films that no longer exist or
+   cannot be rented. Returns the refreshed cart.
+   The card form is a simulation: the numbers stay in the browser and only the choice arrives here. */
+
 namespace App\Http\Controllers;
 
 use App\Enums\FriendshipStatus;
@@ -29,8 +48,6 @@ class UsersController extends Controller
         $user_id = Auth::id();
         $loans = Loan::with('movies.category')->where('user_id', $user_id)->orderByDesc('start')->orderByDesc('id')->paginate(5);
 
-        // Premium unlocks and opinions for the films on this page, fetched in
-        // two queries instead of two per table row.
         $pageMovieIds = $loans->getCollection()->flatMap->movies->pluck('id')->unique();
         $premiumMovieIds = PremiumMovie::where('user_id', $user_id)
             ->whereIn('movie_id', $pageMovieIds)
@@ -65,7 +82,6 @@ class UsersController extends Controller
             return $friendship->user_id == $user_id ? $friendship->friend : $friendship->user;
         })->unique('id');
     
-        /* Only what the sender typed: the name and the picture belong to a person who has not agreed yet. */
         $sentInvitations = collect(session(FriendshipController::SENT, []))
             ->diffUsing($friends->pluck('email'), fn ($a, $b) => strcasecmp($a, $b))->values();
         $recommendations = Recommendation::with(['movie.category', 'user'])->where('friend_id', $user_id)->get();
@@ -83,7 +99,6 @@ class UsersController extends Controller
         return view('loans.show', compact('movie'));
     }
 
-    /** The signed-in customer has a rental of the film that runs today. */
     private function isRentedNow(int $movieId): bool
     {
         return Loan::current()->where('user_id', Auth::id())
@@ -91,11 +106,6 @@ class UsersController extends Controller
             ->exists();
     }
 
-    /**
-     * The recording for the player. It never lies in the public folder: the same check as for the player's page stands
-     * before every request for it. In the demo container nginx sends the file (deploy/nginx.conf sets FILMS_ACCEL), so a
-     * long film does not hold one of the three PHP workers.
-     */
     public function recording(Request $request, Movie $movie)
     {
         return $this->filmFile($request, $movie, $movie->media()?->recordingPath(), 'video/mp4');
@@ -118,7 +128,6 @@ class UsersController extends Controller
         return response()->file($path, ['Content-Type' => $type]);
     }
 
-    /** Back to the page the visitor came from, or to the profile when the address was typed in. */
     private function noAccess(string $message)
     {
         return redirect()->back(fallback: route('user.profile'))->with('error', $message);
@@ -141,8 +150,6 @@ class UsersController extends Controller
             return redirect('/')->withErrors(['error' => 'Administratorzy nie mają dostępu do koszyka.']);
         }
 
-        // Prices can change while a film waits in the cart (a promotion ends or
-        // an admin sets a super promotion), so the cart always shows today's.
         $this->refreshCartPrices();
     
         return view('user.cart');
@@ -172,7 +179,6 @@ class UsersController extends Controller
             return back()->withErrors(['current_password' => 'Obecne hasło jest nieprawidłowe']);
         }
 
-        /* A new remember token and session: whoever was signed in elsewhere has to sign in again. */
         $user->password = Hash::make($request->validated()['new_password']);
         $user->setRememberToken(Str::random(60));
         $user->save();
@@ -205,7 +211,6 @@ class UsersController extends Controller
             return back()->with('error', 'Tego filmu nie można teraz wypożyczyć.');
         }
         $cart = session()->get('cart', []);
-        // The price the film card and page show (MovieService::priceFor).
         $price = $movie->currentPrice()->price;
     
         if (!isset($cart[$movie_id])) {
@@ -245,8 +250,6 @@ class UsersController extends Controller
             return redirect()->route('cart.show')->with('error', 'Koszyk jest pusty.');
         }
     
-        // Charge today's price, the one the cart page showed, not a copy kept
-        // in the session since the film was added.
         $cart = $this->refreshCartPrices();
         if (empty($cart)) {
             return redirect()->route('cart.show')->with('error', 'Filmy z koszyka nie są już dostępne.');
@@ -255,7 +258,6 @@ class UsersController extends Controller
         return DB::transaction(fn () => $this->placeOrder($cart));
     }
 
-    /** Stores the rentals and settles the points; the row of points is locked, so two clicks cannot spend them twice. */
     private function placeOrder(array $cart)
     {
         $user = Auth::user();
@@ -307,10 +309,6 @@ class UsersController extends Controller
         return redirect()->route('user.profile')->with('success', 'Zakup udany. Produkty zostały dodane do Twojej historii wypożyczeń.');
     }    
 
-    /**
-     * Sets each cart line to the film's current price and drops films that
-     * no longer exist or cannot be rented. Returns the refreshed cart.
-     */
     private function refreshCartPrices(): array
     {
         $cart = session('cart', []);
@@ -363,7 +361,6 @@ class UsersController extends Controller
             if (PremiumMovie::where('user_id', $user->id)->where('movie_id', $movie->id)->exists()) {
                 return back()->with('success', 'Ten film masz już w jakości premium.');
             }
-            /* The card form is a simulation: the numbers stay in the browser and only the choice arrives here. */
             if (! $enough && ! config('demo.enabled') && $request->input('payment') !== 'card') {
                 return back()->with('error', 'Masz za mało punktów. Wybierz płatność kartą.');
             }

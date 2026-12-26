@@ -8,15 +8,12 @@
  *  - disclosure buttons keep aria-expanded in sync with their panel
  *  - chart changes are announced through a live region
  *  - validation errors are rendered as text next to the field, not alerts
+ * Disable rather than hide, so the controls do not shift the layout and their state stays perceivable.
  */
 (function () {
     "use strict";
 
     const data = window.rvProfileData || {};
-
-    /* ---------------------------------------------------------------
-       Disclosure panels
-       --------------------------------------------------------------- */
 
     function togglePanel(panelId, trigger) {
         const panel = document.getElementById(panelId);
@@ -51,10 +48,6 @@
         togglePanel("recommendation-form-" + loanId, trigger);
     };
 
-    /* ---------------------------------------------------------------
-       Snackbar (loyalty point notifications)
-       --------------------------------------------------------------- */
-
     function showSnackbar(message) {
         const snackbar = document.getElementById("snackbar");
         if (!snackbar) {
@@ -66,10 +59,6 @@
             snackbar.className = snackbar.className.replace("show", "");
         }, 8000);
     }
-
-    /* ---------------------------------------------------------------
-       Card expiry validation
-       --------------------------------------------------------------- */
 
     function initPaymentForms() {
         const currentDate = new Date();
@@ -123,10 +112,6 @@
             });
     }
 
-    /* ---------------------------------------------------------------
-       Avatar upload guard
-       --------------------------------------------------------------- */
-
     function initAvatarForm() {
         const avatarForm = document.getElementById("avatarForm");
         if (!avatarForm) {
@@ -150,10 +135,6 @@
             }
         });
     }
-
-    /* ---------------------------------------------------------------
-       Weekly expenses chart
-       --------------------------------------------------------------- */
 
     function initExpensesChart() {
         const canvas = document.getElementById("expensesChart");
@@ -232,8 +213,6 @@
             });
             chart.update();
 
-            // Disable rather than hide, so the controls do not shift the layout
-            // and their state stays perceivable.
             if (prevButton) {
                 prevButton.disabled = weekIndex <= 0;
             }

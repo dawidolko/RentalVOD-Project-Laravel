@@ -1,3 +1,5 @@
+{{-- The profile: loyalty points, loans, recommendations, friends and the chart of expenses. profile.js adds the
+     notices about points and reads the data that the server puts into the page. --}}
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => 'Mój profil - RentalVOD',
@@ -20,10 +22,8 @@
             @include('layouts.error')
             @include('layouts.errors')
 
-            {{-- Loyalty point notifications are pushed here by profile.js. --}}
             <div id="snackbar" role="status" aria-live="polite"></div>
 
-            {{-- Account summary --}}
             <section class="card" aria-labelledby="account-heading">
                 <div class="card-body">
                     <div class="rv-account">
@@ -83,7 +83,6 @@
             </section>
 
             @if ($rvUser->role_id != 1)
-                {{-- Current loans --}}
                 <section class="rv-section" aria-labelledby="loans-heading">
                     <div class="rv-section-title">
                         <h2 id="loans-heading">Twoje wypożyczenia</h2>
@@ -113,7 +112,6 @@
                                     @foreach ($loans as $loan)
                                         @foreach ($loan->movies as $movie)
                                             @php
-                                                // Looked up once per page in UsersController@showProfile.
                                                 $premiumMovie = $premiumMovieIds->has($movie->id);
                                                 $existingOpinion = $opinionMovieIds->has($movie->id);
                                             @endphp
@@ -142,7 +140,6 @@
                                                             <a href="{{ route($premiumMovie ? 'loans.premium' : 'loans.show', $movie->id) }}" class="btn btn-primary btn-sm">Oglądaj<span class="visually-hidden"> film {{ $movie->title }}</span></a>
                                                         @endif
 
-                                                        {{-- Opinion --}}
                                                         @if ($existingOpinion)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
                                                         @elseif (! config('demo.enabled'))
@@ -165,7 +162,6 @@
                                                             </div>
                                                         @endif
 
-                                                        {{-- Premium --}}
                                                         @if ($premiumMovie)
                                                             <p class="rv-text-muted rv-text-sm mb-0">Jakość premium odblokowana.</p>
                                                         @elseif ($loan->isCurrent())
@@ -227,7 +223,6 @@
                                                             </form>
                                                         @endif
 
-                                                        {{-- Recommend --}}
                                                         <button type="button" class="btn btn-secondary btn-sm"
                                                                 aria-expanded="false" aria-controls="recommendation-form-{{ $loan->id }}"
                                                                 onclick="toggleRecommendationForm({{ $loan->id }}, this)">
@@ -269,7 +264,6 @@
                     @endif
                 </section>
 
-                {{-- Recommendations --}}
                 <section class="rv-section" aria-labelledby="recommendations-heading">
                     <div class="rv-section-title">
                         <h2 id="recommendations-heading">Polecone filmy</h2>
@@ -317,7 +311,6 @@
                     @endif
                 </section>
 
-                {{-- Friends --}}
                 <section class="rv-section" aria-labelledby="friends-heading">
                     <div class="rv-section-title">
                         <div>
@@ -412,7 +405,6 @@
                     </div>
                 </section>
 
-                {{-- Expenses chart --}}
                 <section class="rv-section" aria-labelledby="expenses-heading">
                         <div class="rv-section-title">
                             <div>
@@ -459,7 +451,6 @@
         @if (Auth::user()->role_id != 1)
             <script src="{{ \App\Support\Assets::url('vendor/chart.js/chart.umd.min.js') }}"></script>
             <script>
-                // Server-supplied data for profile.js.
                 window.rvProfileData = {
                     expenses: @json($expensesData),
                     pointsMessage: @json(session('points_message')),

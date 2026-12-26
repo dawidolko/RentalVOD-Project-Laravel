@@ -1,5 +1,15 @@
 <?php
 
+/* genreMovies: One film with a picture for the tile of each genre, the best rated one: category id => film.
+   credits: Who made the pictures and the recordings, and under which licence.
+   sitemap: XML sitemap listing the publicly indexable pages and every movie. The home page and the catalogue
+   change whenever a film does, so they carry the newest film date; the terms page carries the date its view
+   was last edited.
+   $movies: A film page changes when the film does or when an opinion is added, so its date is the later of
+   the two.
+   robots.txt, served by the app so the Sitemap line carries the full URL of this deployment. A static file
+   could only hold a relative path, which crawlers are not required to resolve. */
+
 namespace App\Http\Controllers;
 
 use App\Models\Movie;
@@ -42,7 +52,6 @@ class HomeController extends Controller
         ]);
     }
 
-    /** One film with a picture for the tile of each genre, the best rated one: category id => film. */
     private function genreMovies(): Collection
     {
         return Movie::whereNotNull('media')->orderBy('rate')->orderByDesc('id')
@@ -50,7 +59,6 @@ class HomeController extends Controller
             ->keyBy('category_id');
     }
 
-    /** @return array<string, array{count: int, films: Collection}> how many films of each length, and three to look at */
     private function lengths(): array
     {
         return array_filter(array_map(fn (string $length) => [
@@ -59,13 +67,11 @@ class HomeController extends Controller
         ], array_combine($keys = array_keys(Movie::LENGTHS), $keys)), fn (array $group) => $group['count'] > 0);
     }
 
-    /** @return Collection<int, int> first year of a decade => how many films */
     private function decades(): Collection
     {
         return Movie::pluck('release_year')->countBy(fn ($year) => intdiv((int) $year, 10) * 10)->sortKeys();
     }
 
-    /** Who made the pictures and the recordings, and under which licence. */
     public function credits()
     {
         return view('credits', ['films' => collect(FilmMedia::films())->sortBy('year')]);
@@ -76,17 +82,8 @@ class HomeController extends Controller
         return view('regulamin'); 
     }
 
-    /**
-     * XML sitemap listing the publicly indexable pages and every movie.
-     *
-     * The home page and the catalogue change whenever a film does, so they
-     * carry the newest film date; the terms page carries the date its view
-     * was last edited.
-     */
     public function sitemap()
     {
-        /* A film page changes when the film does or when an opinion is added,
-           so its date is the later of the two. */
         $movies = Movie::select('id', 'updated_at')
             ->withMax('opinions', 'created_at')
             ->get()
@@ -107,11 +104,6 @@ class HomeController extends Controller
             ->header('Content-Type', 'application/xml');
     }
 
-    /**
-     * robots.txt, served by the app so the Sitemap line carries the full URL
-     * of this deployment. A static file could only hold a relative path,
-     * which crawlers are not required to resolve.
-     */
     public function robots()
     {
         $lines = [

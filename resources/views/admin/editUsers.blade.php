@@ -1,3 +1,4 @@
+{{-- toggleEditPanel: Toggles the inline edit row and keeps aria-expanded in sync with it. --}}
 @include('layouts.html')
 @include('layouts.head', [
     'pageTitle' => 'Edycja użytkowników - panel administratora - RentalVOD',
@@ -133,7 +134,6 @@
     <script defer src="{{ \App\Support\Assets::url('js/admin.js') }}"></script>
 
     <script>
-        // Toggles the inline edit row and keeps aria-expanded in sync with it.
         function toggleEditPanel(userId, trigger) {
             const editPanel = document.getElementById('edit-panel-' + userId);
             if (!editPanel) {

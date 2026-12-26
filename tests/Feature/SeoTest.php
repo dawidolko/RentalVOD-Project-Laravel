@@ -36,7 +36,6 @@ class SeoTest extends TestCase
         ], $overrides));
     }
 
-    /** @return string[] */
     private function jsonLdBlocks(string $html): array
     {
         preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);

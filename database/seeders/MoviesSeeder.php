@@ -1,5 +1,7 @@
 <?php
 
+/* Nobody can rent what cannot be played afterwards. */
+
 namespace Database\Seeders;
 
 use App\Models\Category;
@@ -31,7 +33,6 @@ class MoviesSeeder extends Seeder
             'duration' => $film['minutes'],
             'rate' => $film['rate'],
             'price_day' => $film['price_day'],
-            /* Nobody can rent what cannot be played afterwards. */
             'available' => isset($film['recording']) ? 'dostępny' : 'niedostępny',
             'media' => $film['slug'],
             'img_path' => null,

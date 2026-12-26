@@ -15,6 +15,9 @@
       $styles          - extra stylesheet URLs for this page
       $scripts         - extra deferred script URLs for this page
       $csrfMeta        - set to true to print the csrf-token meta tag
+     Fonts are self-hosted (public/fonts); only the body face is preloaded because it paints the first text.
+     Bootstrap first, then the design system so its tokens win.
+     Organisation / WebSite structured data on every page.
 --}}
 @php
     $rvTitle = $pageTitle ?? 'RentalVOD';
@@ -30,7 +33,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- Primary SEO --}}
     <title>{{ $rvTitle }}</title>
     <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($rvDescription), 160) }}">
     <meta name="robots" content="{{ $rvRobots }}">
@@ -38,7 +40,6 @@
     <meta name="theme-color" content="#140f18" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f3f6" media="(prefers-color-scheme: light)">
 
-    {{-- Open Graph --}}
     <meta property="og:site_name" content="RentalVOD">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:type" content="{{ $rvOgType }}">
@@ -53,7 +54,6 @@
     @endempty
     <meta property="og:image:alt" content="{{ $rvImageAlt }}">
 
-    {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $rvTitle }}">
     <meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($rvDescription), 200) }}">
@@ -62,19 +62,14 @@
 
     <link rel="icon" href="{{ asset('storage/img/logo.webp') }}" type="image/webp">
 
-    {{-- Fonts are self-hosted (public/fonts); only the body face is
-         preloaded because it paints the first text. --}}
     <link rel="preload" href="{{ asset('fonts/instrument-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/big-shoulders-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/fonts.css') }}">
-    {{-- Bootstrap Icons 1.11.3, self-hosted (MIT, public/vendor/bootstrap-icons). --}}
     <link rel="stylesheet" href="{{ \App\Support\Assets::url('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 
-    {{-- Bootstrap first, then the design system so its tokens win. --}}
     <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/design-system.css') }}">
 
-    {{-- Per-page assets a view passes in, e.g. ['styles' => [...]]. --}}
     @foreach ($styles ?? [] as $rvStyle)
         <link rel="stylesheet" href="{{ $rvStyle }}">
     @endforeach
@@ -88,7 +83,6 @@
     <script defer src="{{ \App\Support\Assets::url('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ \App\Support\Assets::url('js/theme.js') }}"></script>
 
-    {{-- Organisation / WebSite structured data on every page. --}}
     <script type="application/ld+json">
         {!! \App\Support\Seo::jsonLd([
             '@context' => 'https://schema.org',
@@ -121,7 +115,6 @@
         ]) !!}
     </script>
 
-    {{-- Per-page structured data supplied by the including view. --}}
     @isset($jsonLd)
         @foreach ((array_is_list($jsonLd) ? $jsonLd : [$jsonLd]) as $rvSchema)
             <script type="application/ld+json">

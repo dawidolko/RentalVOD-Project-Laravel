@@ -1,5 +1,8 @@
 <?php
 
+/* focus: The part of the still that has to stay in view when it is cut, as a CSS object-position.
+   licenceUrl: The text of a Creative Commons licence; null for the public domain. */
+
 namespace App\Support;
 
 /**
@@ -17,7 +20,6 @@ final class FilmMedia
     /** @var array<string, array<string, mixed>>|null */
     private static ?array $films = null;
 
-    /** @param  array<string, mixed>  $entry */
     private function __construct(public readonly string $slug, private readonly array $entry) {}
 
     public static function find(?string $slug): ?self
@@ -27,7 +29,6 @@ final class FilmMedia
         return $entry === null ? null : new self($slug, $entry);
     }
 
-    /** @return array<string, array<string, mixed>> every film of the sample catalogue, by slug */
     public static function films(): array
     {
         return self::$films ??= array_column(
@@ -45,13 +46,11 @@ final class FilmMedia
         return $this->url($small ? 'poster-small.webp' : 'poster.webp');
     }
 
-    /** The part of the still that has to stay in view when it is cut, as a CSS object-position. */
     public function focus(): string
     {
         return $this->entry['focus'] ?? '50% 30%';
     }
 
-    /** @return list<array{url: string, small: string, alt: string}> the still first, then the other frames */
     public function gallery(): array
     {
         $pictures = array_filter($this->entry['pictures'], fn ($picture) => $picture['file'] !== 'poster');
@@ -68,7 +67,6 @@ final class FilmMedia
         return collect($this->entry['pictures'])->firstWhere('file', 'poster')['alt'];
     }
 
-    /** @return array{seconds: int, whole: bool, sound: string, source: string, author: string, licence: string, captions: bool}|null */
     public function recording(): ?array
     {
         return $this->entry['recording'] ?? null;
@@ -84,7 +82,6 @@ final class FilmMedia
         return ($this->recording()['captions'] ?? false) ? storage_path('app/films/'.$this->slug.'.pl.vtt') : null;
     }
 
-    /** The text of a Creative Commons licence; null for the public domain. */
     public static function licenceUrl(string $licence): ?string
     {
         return match (true) {

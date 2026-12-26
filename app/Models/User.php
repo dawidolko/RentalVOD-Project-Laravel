@@ -1,5 +1,7 @@
 <?php
 
+/* $fillable: The id and the role are set by the code, never from a form. */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +13,6 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     public $timestamps = false;
-    /* The id and the role are set by the code, never from a form. */
     protected $fillable = [
         'first_name',
         'last_name',
@@ -31,7 +32,6 @@ class User extends Authenticatable
     ];
     
 
-    /** The person uploaded a picture; the column's default is a shared drawing that nobody chose. */
     public function hasOwnAvatar(): bool
     {
         return str_starts_with((string) $this->avatar, 'storage/avatars/');
@@ -42,7 +42,6 @@ class User extends Authenticatable
         return trim($this->first_name.' '.$this->last_name);
     }
 
-    /** Orders (loans) the user placed. */
     public function loans()
     {
         return $this->hasMany(Loan::class);

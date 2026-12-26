@@ -1,5 +1,8 @@
 <?php
 
+/* index: Admin dashboard: catalogue, user and order totals, the promotions switch state, links to every admin
+   section and the newest orders. */
+
 namespace App\Http\Controllers;
 
 use App\Enums\StatusLoan;
@@ -54,10 +57,6 @@ class AdminController extends Controller
         return back()->with('success', 'Promocje zostały zaktualizowane.');
     }
 
-    /**
-     * Admin dashboard: catalogue, user and order totals, the promotions
-     * switch state, links to every admin section and the newest orders.
-     */
     public function index()
     {
         $stats = [
@@ -74,9 +73,6 @@ class AdminController extends Controller
         return view('admin.index', compact('stats', 'promotionsEnabled', 'latestLoans'));
     }
 
-    /**
-     * Full-page edit form for one film; saves through updateMovie().
-     */
     public function editMovie($id)
     {
         $movie = Movie::with('category')->findOrFail($id);

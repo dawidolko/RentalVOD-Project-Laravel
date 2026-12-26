@@ -71,7 +71,6 @@
 
 <script>
     window.addEventListener('load', function () {
-        // Bootstrap toasts are opt-in; show any that the server rendered.
         if (typeof bootstrap === 'undefined') {
             return;
         }

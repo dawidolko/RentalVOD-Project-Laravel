@@ -22,7 +22,6 @@
         @include('layouts.error')
 
         <div class="rv-error">
-            {{-- The code is decorative typography; the <h1> carries the meaning. --}}
             <p class="rv-error-code" aria-hidden="true">{{ $code }}</p>
 
             <h1>{{ $heading }}</h1>

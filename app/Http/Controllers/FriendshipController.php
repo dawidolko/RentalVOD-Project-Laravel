@@ -1,5 +1,9 @@
 <?php
 
+/* sendRequest: The answer and the list of sent invitations are the same whether the address belongs to a
+   customer, an administrator, a friend or nobody, so the form cannot be used to check who has an account.
+   invitation: An open invitation sent to the signed-in person; anybody else's does not exist for them. */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SendFriendRequest;
@@ -10,14 +14,8 @@ use Illuminate\Support\Facades\Auth;
 
 class FriendshipController extends Controller
 {
-    /** Addresses the sender typed during this visit, for the profile. */
     public const SENT = 'sent_invitations';
 
-    /**
-     * The answer and the list of sent invitations are the same whether the
-     * address belongs to a customer, an administrator, a friend or nobody, so
-     * the form cannot be used to check who has an account.
-     */
     public function sendRequest(SendFriendRequest $request)
     {
         $email = $request->validated('email');
@@ -67,7 +65,6 @@ class FriendshipController extends Controller
         return back()->with('success', 'Odrzucono zaproszenie do znajomych.');
     }
 
-    /** An open invitation sent to the signed-in person; anybody else's does not exist for them. */
     private function invitation($id): Friendship
     {
         return Friendship::where('friend_id', Auth::id())->where('status', FriendshipStatus::Pending)->findOrFail($id);

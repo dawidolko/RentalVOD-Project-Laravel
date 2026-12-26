@@ -23,7 +23,6 @@ class Loan extends Model
         'user_id',
     ];
 
-    /** Rentals that run today: the customer may watch the film. */
     public function scopeCurrent(Builder $query): void
     {
         $today = now()->toDateString();

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCartRequest extends FormRequest
 {
-    /** The house rule in the terms: one rental lasts at most 14 days. */
     public const MAX_DAYS = 14;
 
     public function authorize()

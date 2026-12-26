@@ -17,6 +17,7 @@ use Tests\TestCase;
 /**
  * The sample catalogue (database/data/films.json): every file it names is here, small enough and credited, the pages
  * show the pictures, and a recording plays only for a customer who has rented the film now.
+ * Whoever cannot hear the speech reads it.
  */
 class FilmMediaTest extends TestCase
 {
@@ -71,7 +72,6 @@ class FilmMediaTest extends TestCase
                 $this->assertStringContainsString($recording['source'], $credits);
                 $bytes += filesize(FilmMedia::find($slug)->recordingPath());
             }
-            /* Whoever cannot hear the speech reads it. */
             $this->assertSame(($recording['sound'] ?? '') === 'sound', FilmMedia::find($slug)->captionsPath() !== null, $slug);
             if ($captions = FilmMedia::find($slug)->captionsPath()) {
                 $this->assertStringStartsWith("WEBVTT\n", file_get_contents($captions));

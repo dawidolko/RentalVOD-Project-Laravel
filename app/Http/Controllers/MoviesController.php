@@ -1,5 +1,9 @@
 <?php
 
+/* dearest: The end of the price scale: the highest price in the catalogue, rounded up to a whole amount.
+   $promotionsEnabled: The shared movies.index view reads $promotionsEnabled, so it must be provided here too
+   - previously only index() supplied it, which made the search results page fail on an undefined variable. */
+
 namespace App\Http\Controllers;
 
 use App\Models\Movie;
@@ -67,17 +71,11 @@ class MoviesController extends Controller
         ]);
     }
 
-    /** The end of the price scale: the highest price in the catalogue, rounded up to a whole amount. */
     private function dearest(): int
     {
         return max(1, (int) ceil((float) Movie::max('price_day')));
     }
 
-    /**
-     * Films whose price today, the one on the card, lies between the two amounts.
-     *
-     * @return array<int, int>
-     */
     private function pricedBetween(float $min, float $max): array
     {
         return Movie::get(['id', 'price_day', 'old_price', 'super_promo_price'])
@@ -97,7 +95,6 @@ class MoviesController extends Controller
         ]);
     }
 
-    /** Three more films: the same genre first, then the ones nearest in time. */
     private function similar(Movie $movie)
     {
         return Movie::with('category')->whereKeyNot($movie->id)
@@ -127,9 +124,6 @@ class MoviesController extends Controller
                     ->paginate(12)
                     ->withQueryString();
 
-        // The shared movies.index view reads $promotionsEnabled, so it must be
-        // provided here too - previously only index() supplied it, which made
-        // the search results page fail on an undefined variable.
         $promotionsEnabled = $this->movieService->arePromotionsEnabled();
 
         return view('movies.index', compact('movies', 'promotionsEnabled'));
