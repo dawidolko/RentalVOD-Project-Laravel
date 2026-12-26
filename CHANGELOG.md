@@ -8,18 +8,27 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
 - Demo mode: a one-click sample account, no registration, no card data, and no visitor's text or file is stored.
 - Sign-in is limited to five tries a minute for one account.
-- Film covers and genre tiles drawn in code: every genre has its own colours and figure, every title its own layout. An uploaded picture still wins.
+- A new sample catalogue of 40 films that may be shown: 34 classics out of copyright, from "A Trip to the Moon" to "Charade", and six open movies made with Blender, from "Big Buck Bunny" to "Charge", with real posters, stills and frames on every page, the original title, cast and country.
+- A rented film plays from the site itself: "A Trip to the Moon" whole and 32 fragments, with Polish captions wherever speech can be heard. Seven films whose rights may still run in the European Union show only pictures and cannot be rented.
+- A gallery on the film page: the poster and the stills open one after another, also with the arrow keys.
+- Choosing by the length of a film and by its decade, on the home page and in the catalogue; similar films on the film page; the loyalty card with your own points.
+- A page with the source, author and licence of every picture and recording, and a footer with links to the catalogue, the account, the rules and the project.
+- A film added without a picture gets a cover drawn in code: every genre has its own colours and figure, every title its own layout.
 - Shared links show a picture of the site above a band with the logo, the name and the address, instead of the plain logo.
 - One avatar everywhere: your own picture, or your initials on a colour that comes from your name.
 - `SecurityHeaders`: the content security policy and the other security headers also without the demo's web server.
 
 ### Changed
+- The films of film studios left the sample data. An existing installation keeps its films after `php artisan migrate`; `php artisan migrate:fresh --seed` brings the new catalogue and erases the old database.
+- The price filter counts today's price, the one on the card, and its scale ends at the dearest film.
+- The search also looks at the original title and the cast. Films that cannot be rented now stay on the lists and say so.
+- The menus list only genres that have films. Your rentals and the administrator's list of orders start with the newest.
 - Chart.js and noUiSlider are served from the project instead of a CDN, and films play from youtube-nocookie.com.
 - With SQLite, search ignores the case of Polish letters, as it does with MySQL.
 - Corrected genres and descriptions of six sample films.
 - Visitors who are not signed in see a plain "Zaloguj się" link instead of a drawn face.
 - On phones and tablets, tables become short blocks: title, facts in two columns, actions.
-- The catalogue shows full rows of two or three films, the film page keeps its facts next to the price, and friends are lists with names.
+- The catalogue shows twelve films in full rows, the film page keeps its facts next to the price, and friends are lists with names.
 - The cart starts with today's date, allows at most 14 days and asks you to save changed dates before paying.
 - Laravel, Symfony, axios and Vite updated to versions without known vulnerabilities.
 

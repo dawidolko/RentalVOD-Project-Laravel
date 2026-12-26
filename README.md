@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://rentalvod.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="RentalVOD: three films with drawn covers, the price for a day and the rating, above a band with the name and rentalvod.dawidolko.pl" width="100%"></a>
+  <a href="https://rentalvod.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="RentalVOD: the home page with the most rented film, Charade, on a sign framed with bulbs, above a band with the name and rentalvod.dawidolko.pl" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=uPIp8MLDDec"><img src="docs/readme/banner.webp" alt="RentalVOD: the genre tiles of the film catalogue" width="100%"></a>
+  <a href="https://www.youtube.com/watch?v=uPIp8MLDDec"><img src="docs/readme/banner.webp" alt="RentalVOD: stills of nine films from the sample catalogue" width="100%"></a>
 </p>
 
 # RentalVOD: Project Documentation
@@ -221,7 +221,11 @@ public function rules()
 
 ### Data Seeding
 
-To load sample data into the database, seeders are used. The project has one seeder per table (categories, movies, users, roles, loans, opinions). A sample seeder based on a factory might be:
+To load sample data into the database, seeders are used. The project has one seeder per table (categories, movies, users, roles, loans, opinions, friends).
+
+The sample catalogue is one file, [`database/data/films.json`](database/data/films.json): 40 films, 34 out of copyright in the United States and six open movies of the Blender Foundation (CC BY), each with its facts, a poster, photographs or frames, and for 33 of them a recording. `MoviesSeeder`, the film page, the player, the credits page and [CREDITS.md](CREDITS.md) all follow it, and a test checks that every file it names is there. The pictures are in `public/storage/films/`; the recordings are in `storage/app/films/`, outside the public folder, because only a customer who has rented a film may play it. The rentals are counted back from the day of seeding.
+
+A sample seeder based on a factory might be:
 
 ```php
 public function run()
@@ -246,7 +250,7 @@ Each of the above technical elements and tools is carefully integrated into the 
 The rental service for which the database is prepared is called RentalVOD.
 
 **MOVIES:**  
-The `movies` table stores all movies with key data about each. The `available` column indicates whether a movie is available for rental ("available", stored as `dostępny`) or currently rented ("unavailable", stored as `niedostępny`). The table also contains columns such as `title`, `description`, `director`, `release_year`, `price_day`, `img_path`, and `category_id`, and the promotion columns `old_price`, `super_promo_price`, and `last_promo_update`.
+The `movies` table stores all movies with key data about each. The `available` column indicates whether a movie is available for rental ("available", stored as `dostępny`) or currently rented ("unavailable", stored as `niedostępny`). The table also contains columns such as `title`, `description`, `director`, `release_year`, `price_day`, `img_path`, and `category_id`, and the promotion columns `old_price`, `super_promo_price`, and `last_promo_update`. The optional columns `original_title`, `country` and `starring` hold more facts, and `media` names the film's entry in the sample catalogue, which gives it pictures and a recording.
 
 **USERS:**  
 The `users` table stores information about users who have registered on the platform. It includes detailed user data such as `first_name`, `last_name`, `email`, `address`, `password`, `birth_date`, `role_id` (for user permissions, pointing to the `roles` table), and `avatar`. Loyalty points are kept in their own table.
@@ -308,14 +312,22 @@ The user interface (GUI) of the "VOD Movie Rental" application is designed with 
 
 ### Main Application Views
 
+| | |
+| --- | --- |
+| ![Home page: the most rented film on a sign framed with bulbs, the genres and the ten most rented films](docs/screenshots/home.webp) | ![Catalogue: film cards with a still, the genre, the year, the director, the price for a day and the rating](docs/screenshots/catalogue.webp) |
+| ![Film page: the poster, the facts, the price and the gallery of stills](docs/screenshots/film.webp) | ![Player: a fragment of Charade with Polish captions](docs/screenshots/player.webp) |
+| ![Customer's profile in the dark theme: rentals with their dates, prices and a button to watch](docs/screenshots/profile.webp) | ![Administrator's list of films with posters, prices and availability](docs/screenshots/admin.webp) |
+
 1. **Home Page (`home.blade.php`):**  
    The home page is the first view a user sees upon entering the application. It includes:
 
     - **Header:** Contains the application logo and navigation links to different sections.
-    - **Carousel:** A dynamic slider displaying promoted movies.
-    - **Categories:** A section displaying various movie categories available for rental, with options to filter movies by category.
+    - **Marquee:** The most rented movie with a wide still, lit up like the sign over a cinema door.
+    - **Categories:** A strip of genres, each with a still from its best rated movie; it leads to the catalogue filtered by the genre.
+    - **How Much Time, Which Years:** Movies grouped by length and by decade, for a person who does not know yet what to watch.
     - **Movie List:** A presentation of selected movies currently available for rental. Movies are shown as cards with an image, title, category, director, release year, and rating.
-    - **Slider of the 10 Most Popular Movies:** A section showcasing 10 movies with images that indicate the movie's location, availability, or title.
+    - **The 10 Most Rented Movies:** A ranked row of posters with the number of rentals.
+    - **Loyalty Card:** Five fields for the points on the way to a free movie; a signed-in customer sees their own.
     - **Recommended Movies Section:** A section displaying movies that are most frequently recommended by users.
 
 2. **Login (`auth/login.blade.php`) and Registration (`auth/register.blade.php`) Pages:**  
@@ -347,12 +359,19 @@ The user interface (GUI) of the "VOD Movie Rental" application is designed with 
 6. **Movie Detail Page (`movies/show.blade.php`):**  
    The detailed movie view displays complete information about a selected movie:
 
-    - **Movie Information:** Includes the title, description, director, release year, rating, category, and rental price.
+    - **Movie Information:** Includes the title, the original title, description, director, cast, country, release year, rating, category, and rental price.
+    - **Gallery:** The poster and the stills, enlarged one after another with the arrows on the screen or on the keyboard.
     - **User Reviews:** A section showing reviews from other users who have rented the movie, with the option to add a review.
     - **Add to Cart Button:** Allows the user to add the movie to their cart for rental.
 
 7. **Terms and Conditions Page (`regulamin.blade.php`):**  
    A page displaying the terms and conditions that govern the use of the service and the rental conditions.
+
+8. **Player (`loans/show.blade.php`, `loans/premium.blade.php`):**  
+   Plays a rented movie on the days of the rental: a recording from this server with Polish captions wherever speech can be heard, or a YouTube video for a movie that the administrator added with its identifier.
+
+9. **Credits Page (`credits.blade.php`, `/zrodla`):**  
+   Who made every picture and recording of the sample catalogue, where it comes from and under which licence.
 
 ### Styling and Responsiveness
 
@@ -421,6 +440,8 @@ php artisan serve
 
 A Docker setup (application on port 8000, MySQL on 3307) is described in [.tools/docker](.tools/docker/README.md).
 
+**Updating an installation with the older sample catalogue.** `php artisan migrate` adds the new columns and changes no film: the old films keep their drawn covers and play from YouTube as before. `php artisan migrate:fresh --seed` replaces the whole database, with every account and rental in it, by the new sample data.
+
 The public demo, one small container with SQLite that is reset every night, is described in [deploy](deploy/README.md).
 
 ### Steps for Subsequent Runs
@@ -468,17 +489,18 @@ The e-mail addresses and passwords of these local sample accounts are in the see
 
 **Home Page:**
 
--   The home page displays promoted movies in a carousel format.
--   It includes sections with popular movie categories and a selection of movies available for rental.
+-   The home page opens with the most rented movie and the genres.
+-   It helps to choose by the length of the movie and by its decade, and shows the ten most rented movies and a selection of movies available today.
 
 **Movie Catalog:**
 
--   Users can browse the full movie catalog using filters and sorting options by category, release year, rating, etc.
--   A search function allows users to find movies based on keywords.
+-   Users can browse the full movie catalog using filters by category, length, decade and today's price, and sort it by release year, rating or length.
+-   A search function allows users to find movies based on keywords, also by the original title and the cast.
 
 **Movie Details:**
 
--   Each movie has a detailed page displaying complete information such as description, director, release year, rating, and availability.
+-   Each movie has a detailed page displaying complete information such as description, director, cast, release year, rating, and availability, with a gallery of pictures and similar movies.
+-   A movie that cannot be rented now stays in the catalogue and says so.
 -   Users can add reviews and view reviews submitted by others.
 
 **Terms and Conditions:**
@@ -572,7 +594,9 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
     - `title`: required, string, maximum 255 characters.
     - `description`: required, string.
     - `category_id`: required, integer, must exist in the `categories` table.
-    - `director`: required, string, maximum 255 characters.
+    - `director`: required, string, maximum 100 characters.
+    - `original_title`, `starring`: optional, string, maximum 255 characters.
+    - `country`: optional, string, maximum 100 characters.
     - `release_year`: required, integer, from 1800 to 2155.
     - `duration`: required, integer (minutes), from 0 to 500.
     - `rate`: required, numeric, from 0 to 10.
@@ -589,7 +613,10 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:5000',
             'category_id' => 'required|integer|exists:categories,id',
-            'director' => 'required|string|max:255',
+            'director' => 'required|string|max:100',
+            'original_title' => 'nullable|string|max:255',
+            'country' => 'nullable|string|max:100',
+            'starring' => 'nullable|string|max:255',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
@@ -786,11 +813,13 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
 
     - `title`: required, string, maximum 255 characters.
     - `description`: required, string.
-    - `director`: required, string, maximum 255 characters.
+    - `director`: required, string, maximum 100 characters.
+    - `original_title`, `starring`: optional, string, maximum 255 characters.
+    - `country`: optional, string, maximum 100 characters.
     - `release_year`: required, integer, from 1800 to 2155.
     - `duration`: required, integer (minutes), from 0 to 500.
     - `rate`: required, numeric, from 0 to 10.
-    - `video_path`: required, a YouTube identifier: letters, digits, `-` and `_`.
+    - `video_path`: a YouTube identifier: letters, digits, `-` and `_`. Required for a movie that can be rented and has no recording of its own.
     - `price_day`: required, numeric, minimum 0.
     - `available`: required, one of the values: "dostępny" (available), "niedostępny" (unavailable).
     - `category_id`: required, integer, must exist in the `categories` table.
@@ -803,11 +832,14 @@ The rules live in `app/Http/Requests`. The application shows the error messages 
         return [
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:5000',
-            'director' => 'required|string|max:255',
+            'director' => 'required|string|max:100',
+            'original_title' => 'nullable|string|max:255',
+            'country' => 'nullable|string|max:100',
+            'starring' => 'nullable|string|max:255',
             'release_year' => 'required|integer|min:1800|max:2155',
             'duration' => 'required|integer|min:0|max:500',
             'rate' => 'required|numeric|min:0|max:10',
-            'video_path' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
+            'video_path' => [Rule::requiredIf(fn () => $this->needsYouTube()), 'nullable', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
             'price_day' => 'required|numeric|min:0',
             'available' => 'required|in:dostępny,niedostępny',
             'category_id' => 'required|integer|exists:categories,id',
@@ -895,8 +927,14 @@ RentalVOD-Project-Laravel/
 │   │   ├── Loan.php    Opinion.php        Recommendation.php
 │   │   ├── LoyaltyPoint.php   ReferralCode.php   Friendship.php
 │   │   └── User.php    Role.php
-│   └── Services/RecommendationService.php    # the Hoa\Ruler engine
-├── database/migrations/
+│   ├── Services/RecommendationService.php    # the Hoa\Ruler engine
+│   └── Support/FilmMedia.php                 # pictures and recordings of the sample catalogue
+├── database/
+│   ├── data/films.json                       # the sample catalogue: facts, pictures, recordings, licences
+│   ├── migrations/
+│   └── seeders/
+├── public/storage/films/                     # posters, stills and frames of the sample catalogue
+├── storage/app/films/                        # recordings and captions, only for customers who rented the film
 ├── resources/views/                          # movies, loans, admin, auth, layouts
 └── docs/                                     # documentation, ERD, software engineering
 ```
