@@ -1,33 +1,32 @@
 /**
- * Horizontal category strip controls.
+ * Buttons of the scrolling rows on the home page (genres and the Top 10).
  *
- * The scroll buttons are a convenience; the container is natively scrollable
- * and keyboard focusable, so the strip remains usable if this script fails.
+ * A button names its row in data-scroll and the direction in data-by. They
+ * are a convenience; the rows scroll natively and with the keyboard, so they
+ * remain usable if this script fails. A button with nowhere to go is marked
+ * as disabled but keeps the focus, and both hide when the whole row fits.
  */
 document.addEventListener("DOMContentLoaded", function () {
-    const scrollLeftButton = document.querySelector(".unique-scroll-left");
-    const scrollRightButton = document.querySelector(".unique-scroll-right");
-    const sliderContainer = document.querySelector(".unique-slider-container");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!sliderContainer) {
-        return;
-    }
+    document.querySelectorAll("[data-scroll]").forEach(function (button) {
+        const row = document.querySelector(button.dataset.scroll);
+        if (!row) {
+            return;
+        }
+        const by = Number(button.dataset.by);
 
-    // Respect the visitor's motion preference for the scroll animation.
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const behavior = prefersReducedMotion ? "auto" : "smooth";
+        function refresh() {
+            const room = row.scrollWidth - row.clientWidth;
+            button.hidden = room < 2;
+            button.setAttribute("aria-disabled", String(by < 0 ? row.scrollLeft < 2 : row.scrollLeft > room - 2));
+        }
 
-    if (scrollLeftButton) {
-        scrollLeftButton.addEventListener("click", function () {
-            sliderContainer.scrollBy({ left: -300, behavior: behavior });
+        button.addEventListener("click", function () {
+            row.scrollBy({ left: by * row.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
         });
-    }
-
-    if (scrollRightButton) {
-        scrollRightButton.addEventListener("click", function () {
-            sliderContainer.scrollBy({ left: 300, behavior: behavior });
-        });
-    }
+        row.addEventListener("scroll", refresh, { passive: true });
+        window.addEventListener("resize", refresh);
+        refresh();
+    });
 });

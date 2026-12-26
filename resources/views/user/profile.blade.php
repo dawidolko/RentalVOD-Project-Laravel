@@ -83,6 +83,240 @@
             </section>
 
             @if ($rvUser->role_id != 1)
+                {{-- Current loans --}}
+                <section class="rv-section" aria-labelledby="loans-heading">
+                    <div class="rv-section-title">
+                        <h2 id="loans-heading">Twoje wypożyczenia</h2>
+                    </div>
+
+                    @if ($loans->isEmpty())
+                        <div class="rv-empty">
+                            <h3>Brak wypożyczonych filmów</h3>
+                            <p>Nie masz jeszcze żadnego wypożyczenia. Przejrzyj katalog i wybierz pierwszy film.</p>
+                            <a href="{{ route('movies.index') }}" class="btn custom-btn">Przeglądaj filmy</a>
+                        </div>
+                    @else
+                        <div class="table-responsive rv-table-stack" tabindex="0">
+                            <table class="table">
+                                <caption>Film obejrzysz w dniach wypożyczenia.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Film</th>
+                                        <th scope="col">Data rozpoczęcia</th>
+                                        <th scope="col">Data zakończenia</th>
+                                        <th scope="col">Cena całkowita</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Akcje</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($loans as $loan)
+                                        @foreach ($loan->movies as $movie)
+                                            @php
+                                                // Looked up once per page in UsersController@showProfile.
+                                                $premiumMovie = $premiumMovieIds->has($movie->id);
+                                                $existingOpinion = $opinionMovieIds->has($movie->id);
+                                            @endphp
+                                            <tr>
+                                                <th scope="row" class="rv-row-title">
+                                                    <span class="rv-who">
+                                                        <x-cover :movie="$movie" plain sizes="thumb" class="rv-thumb" />
+                                                        <a href="{{ route('movies.show', $movie->id) }}">{{ $movie->title }}</a>
+                                                    </span>
+                                                </th>
+                                                <td class="rv-num" data-label="Od">
+                                                    <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
+                                                        {{ \Carbon\Carbon::parse($loan->start)->format('d.m.Y') }}
+                                                    </time>
+                                                </td>
+                                                <td class="rv-num" data-label="Do">
+                                                    <time datetime="{{ \Carbon\Carbon::parse($loan->end)->toDateString() }}">
+                                                        {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
+                                                    </time>
+                                                </td>
+                                                <td class="rv-num" data-label="Koszt">{{ \App\Support\Polish::price($loan->price) }}</td>
+                                                <td data-label="Status"><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
+                                                <td class="rv-row-actions">
+                                                    <div class="rv-loan-actions">
+                                                        @if ($loan->isCurrent())
+                                                            <a href="{{ route($premiumMovie ? 'loans.premium' : 'loans.show', $movie->id) }}" class="btn btn-primary btn-sm">Oglądaj<span class="visually-hidden"> film {{ $movie->title }}</span></a>
+                                                        @endif
+
+                                                        {{-- Opinion --}}
+                                                        @if ($existingOpinion)
+                                                            <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
+                                                        @elseif (! config('demo.enabled'))
+                                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                                    aria-expanded="false" aria-controls="review-form-{{ $loan->id }}"
+                                                                    onclick="toggleReviewForm({{ $loan->id }}, this)">
+                                                                Dodaj opinię<span class="visually-hidden"> o filmie {{ $movie->title }}</span></button>
+
+                                                            <div id="review-form-{{ $loan->id }}" hidden>
+                                                                <form action="{{ route('opinions.store') }}" method="POST" class="rv-stack" style="gap: var(--rv-space-2);">
+                                                                    @csrf
+                                                                    <input type="hidden" name="movie_id" value="{{ $movie->id }}">
+                                                                    <label for="opinion-{{ $loan->id }}" class="form-label">
+                                                                        Twoja opinia o filmie {{ $movie->title }}
+                                                                    </label>
+                                                                    <textarea id="opinion-{{ $loan->id }}" name="content" rows="3"
+                                                                              class="form-control" placeholder="Wpisz swoją opinię" required></textarea>
+                                                                    <button type="submit" class="btn btn-primary btn-sm">Wyślij opinię</button>
+                                                                </form>
+                                                            </div>
+                                                        @endif
+
+                                                        {{-- Premium --}}
+                                                        @if ($premiumMovie)
+                                                            <p class="rv-text-muted rv-text-sm mb-0">Jakość premium odblokowana.</p>
+                                                        @elseif ($loan->isCurrent())
+                                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                                    aria-expanded="false" aria-controls="payment-form-{{ $loan->id }}"
+                                                                    onclick="togglePaymentForm({{ $loan->id }}, this)">
+                                                                Kup jakość premium<span class="visually-hidden"> dla filmu {{ $movie->title }}</span></button>
+
+                                                            @if (($rvUser->loyaltyPoints->points ?? 0) >= 50)
+                                                                <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
+                                                                      id="points-form-{{ $loan->id }}">
+                                                                    @csrf
+                                                                    <button type="submit" class="btn btn-secondary btn-sm w-100">
+                                                                        Kup premium za punkty<span class="visually-hidden"> dla filmu {{ $movie->title }}</span></button>
+                                                                </form>
+                                                            @endif
+
+                                                            <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
+                                                                  id="payment-form-{{ $loan->id }}" hidden>
+                                                                @csrf
+                                                                <input type="hidden" name="payment" value="card">
+                                                                <fieldset>
+                                                                    <legend style="font-size: var(--rv-text-base);">
+                                                                        {{ config('demo.enabled') ? 'Płatność' : 'Dane karty kredytowej' }}
+                                                                    </legend>
+
+                                                                    <div class="rv-stack" style="gap: var(--rv-space-3);">
+                                                                        @if (config('demo.enabled'))
+                                                                            <p class="rv-field-hint mt-0">{{ __('demo_payment') }}</p>
+                                                                        @else
+                                                                        <div>
+                                                                            <label for="cardNumber-{{ $loan->id }}" class="form-label">Numer karty</label>
+                                                                            <input type="text" id="cardNumber-{{ $loan->id }}"
+                                                                                   class="form-control" pattern="\d{16}" inputmode="numeric"
+                                                                                   autocomplete="cc-number" required
+                                                                                   aria-describedby="cardNumber-hint-{{ $loan->id }}">
+                                                                            <span class="rv-field-hint" id="cardNumber-hint-{{ $loan->id }}">16 cyfr, bez spacji.</span>
+                                                                        </div>
+
+                                                                        <div>
+                                                                            <label for="expiryDate-{{ $loan->id }}" class="form-label">Data ważności</label>
+                                                                            <input type="month" id="expiryDate-{{ $loan->id }}"
+                                                                                   class="form-control" autocomplete="cc-exp" required>
+                                                                        </div>
+
+                                                                        <div>
+                                                                            <label for="cvv-{{ $loan->id }}" class="form-label">Kod CVV</label>
+                                                                            <input type="text" id="cvv-{{ $loan->id }}"
+                                                                                   class="form-control" pattern="\d{3}" inputmode="numeric"
+                                                                                   autocomplete="cc-csc" required
+                                                                                   aria-describedby="cvv-hint-{{ $loan->id }}">
+                                                                            <span class="rv-field-hint" id="cvv-hint-{{ $loan->id }}">3 cyfry z tyłu karty.</span>
+                                                                        </div>
+                                                                        @endif
+
+                                                                        <button type="submit" class="btn btn-primary btn-sm">Zapłać</button>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </form>
+                                                        @endif
+
+                                                        {{-- Recommend --}}
+                                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                                aria-expanded="false" aria-controls="recommendation-form-{{ $loan->id }}"
+                                                                onclick="toggleRecommendationForm({{ $loan->id }}, this)">
+                                                            Poleć film<span class="visually-hidden"> {{ $movie->title }} znajomemu</span></button>
+
+                                                        <div id="recommendation-form-{{ $loan->id }}" hidden>
+                                                            @if ($friends->isEmpty())
+                                                                <p class="rv-text-muted rv-text-sm mb-0">
+                                                                    Nie masz znajomych, którym możesz polecić film.
+                                                                </p>
+                                                            @else
+                                                                <form action="{{ route('movies.recommend', $movie->id) }}" method="POST"
+                                                                      class="rv-stack" style="gap: var(--rv-space-2);">
+                                                                    @csrf
+                                                                    <label for="friend_id-{{ $loan->id }}" class="form-label">Wybierz znajomego</label>
+                                                                    <select name="friend_id" id="friend_id-{{ $loan->id }}" class="form-select" required>
+                                                                        @foreach ($friends as $friend)
+                                                                            <option value="{{ $friend->id }}">{{ $friend->email }}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    <button type="submit" class="btn btn-primary btn-sm">Poleć</button>
+                                                                </form>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+
+                        @if ($loans->hasPages())
+                            <nav class="mt-4 d-flex justify-content-center" aria-label="Paginacja listy wypożyczeń">
+                                {{ $loans->onEachSide(1)->links('vendor.pagination.rentalvod') }}
+                            </nav>
+                        @endif
+                    @endif
+                </section>
+
+                {{-- Recommendations --}}
+                <section class="rv-section" aria-labelledby="recommendations-heading">
+                    <div class="rv-section-title">
+                        <h2 id="recommendations-heading">Polecone filmy</h2>
+                    </div>
+
+                    @if ($recommendations->isEmpty())
+                        <div class="rv-empty">
+                            <h3>Brak poleconych filmów</h3>
+                            <p>Gdy znajomi polecą Ci film, pojawi się on w tym miejscu.</p>
+                        </div>
+                    @else
+                        <div class="table-responsive rv-table-stack" tabindex="0">
+                            <table class="table">
+                                <caption>Filmy polecone Ci przez znajomych.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Film</th>
+                                        <th scope="col">Polecający</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Akcje</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($recommendations as $recommendation)
+                                        <tr>
+                                            <th scope="row" class="rv-row-title">
+                                                <span class="rv-who">
+                                                    <x-cover :movie="$recommendation->movie" plain sizes="thumb" class="rv-thumb" />
+                                                    {{ $recommendation->movie->title }}
+                                                </span>
+                                            </th>
+                                            <td data-label="Polecający" class="rv-row-wide">
+                                                <span class="rv-who"><x-avatar :user="$recommendation->user" size="sm" />{{ $recommendation->user?->fullName() ?? 'Konto usunięte' }}</span>
+                                            </td>
+                                            <td data-label="Status">{{ $recommendation->status }}</td>
+                                            <td class="rv-row-actions">
+                                                <a href="{{ route('movies.show', $recommendation->movie->id) }}" class="btn btn-primary btn-sm">
+                                                    Zobacz film<span class="visually-hidden"> {{ $recommendation->movie->title }}</span></a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
+                </section>
+
                 {{-- Friends --}}
                 <section class="rv-section" aria-labelledby="friends-heading">
                     <div class="rv-section-title">
@@ -207,245 +441,6 @@
                         <p class="visually-hidden" id="expensesStatus" aria-live="polite"></p>
                         </div>
                     </div>
-                    @endif
-                </section>
-
-                {{-- Current loans --}}
-                <section class="rv-section" aria-labelledby="loans-heading">
-                    <div class="rv-section-title">
-                        <h2 id="loans-heading">Twoje wypożyczenia</h2>
-                    </div>
-
-                    @if ($loans->isEmpty())
-                        <div class="rv-empty">
-                            <h3>Brak wypożyczonych filmów</h3>
-                            <p>Nie masz jeszcze żadnego wypożyczenia. Przejrzyj katalog i wybierz pierwszy film.</p>
-                            <a href="{{ route('movies.index') }}" class="btn custom-btn">Przeglądaj filmy</a>
-                        </div>
-                    @else
-                        <div class="table-responsive rv-table-stack" tabindex="0">
-                            <table class="table">
-                                <caption>Film obejrzysz w dniach wypożyczenia.</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Film</th>
-                                        <th scope="col">Data rozpoczęcia</th>
-                                        <th scope="col">Data zakończenia</th>
-                                        <th scope="col">Cena całkowita</th>
-                                        <th scope="col">Status</th>
-                                        <th scope="col">Akcje</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($loans as $loan)
-                                        @foreach ($loan->movies as $movie)
-                                            @php
-                                                // Looked up once per page in UsersController@showProfile.
-                                                $premiumMovie = $premiumMovieIds->has($movie->id);
-                                                $existingOpinion = $opinionMovieIds->has($movie->id);
-                                            @endphp
-                                            <tr>
-                                                <th scope="row" class="rv-row-title">
-                                                    <span class="rv-who">
-                                                        <x-cover :movie="$movie" plain class="rv-thumb" />
-                                                        <a href="{{ route('movies.show', $movie->id) }}">{{ $movie->title }}</a>
-                                                    </span>
-                                                </th>
-                                                <td class="rv-num" data-label="Od">
-                                                    <time datetime="{{ \Carbon\Carbon::parse($loan->start)->toDateString() }}">
-                                                        {{ \Carbon\Carbon::parse($loan->start)->format('d.m.Y') }}
-                                                    </time>
-                                                </td>
-                                                <td class="rv-num" data-label="Do">
-                                                    <time datetime="{{ \Carbon\Carbon::parse($loan->end)->toDateString() }}">
-                                                        {{ \Carbon\Carbon::parse($loan->end)->format('d.m.Y') }}
-                                                    </time>
-                                                </td>
-                                                <td class="rv-num" data-label="Koszt">{{ \App\Support\Polish::price($loan->price) }}</td>
-                                                <td data-label="Status"><span class="rv-status {{ $loan->status !== 'zwrócone' ? 'rv-status--live' : '' }}">{{ $loan->status }}</span></td>
-                                                <td class="rv-row-actions">
-                                                    <div class="rv-loan-actions">
-                                                        @if ($loan->isCurrent())
-                                                            <a href="{{ route($premiumMovie ? 'loans.premium' : 'loans.show', $movie->id) }}" class="btn btn-primary btn-sm">Oglądaj<span class="visually-hidden"> film {{ $movie->title }}</span></a>
-                                                        @endif
-
-                                                        {{-- Opinion --}}
-                                                        @if ($existingOpinion)
-                                                            <p class="rv-text-muted rv-text-sm mb-0">Dodałeś już opinię dla tego filmu.</p>
-                                                        @elseif (! config('demo.enabled'))
-                                                            <button type="button" class="btn btn-secondary btn-sm"
-                                                                    aria-expanded="false" aria-controls="review-form-{{ $loan->id }}"
-                                                                    onclick="toggleReviewForm({{ $loan->id }}, this)">
-                                                                Dodaj opinię<span class="visually-hidden"> o filmie {{ $movie->title }}</span>
-                                                            </button>
-
-                                                            <div id="review-form-{{ $loan->id }}" hidden>
-                                                                <form action="{{ route('opinions.store') }}" method="POST" class="rv-stack" style="gap: var(--rv-space-2);">
-                                                                    @csrf
-                                                                    <input type="hidden" name="movie_id" value="{{ $movie->id }}">
-                                                                    <label for="opinion-{{ $loan->id }}" class="form-label">
-                                                                        Twoja opinia o filmie {{ $movie->title }}
-                                                                    </label>
-                                                                    <textarea id="opinion-{{ $loan->id }}" name="content" rows="3"
-                                                                              class="form-control" placeholder="Wpisz swoją opinię" required></textarea>
-                                                                    <button type="submit" class="btn btn-primary btn-sm">Wyślij opinię</button>
-                                                                </form>
-                                                            </div>
-                                                        @endif
-
-                                                        {{-- Premium --}}
-                                                        @if ($premiumMovie)
-                                                            <p class="rv-text-muted rv-text-sm mb-0">Jakość premium odblokowana.</p>
-                                                        @elseif ($loan->isCurrent())
-                                                            <button type="button" class="btn btn-secondary btn-sm"
-                                                                    aria-expanded="false" aria-controls="payment-form-{{ $loan->id }}"
-                                                                    onclick="togglePaymentForm({{ $loan->id }}, this)">
-                                                                Kup jakość premium<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
-                                                            </button>
-
-                                                            @if (($rvUser->loyaltyPoints->points ?? 0) >= 50)
-                                                                <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
-                                                                      id="points-form-{{ $loan->id }}">
-                                                                    @csrf
-                                                                    <button type="submit" class="btn btn-secondary btn-sm w-100">
-                                                                        Kup premium za punkty<span class="visually-hidden"> dla filmu {{ $movie->title }}</span>
-                                                                    </button>
-                                                                </form>
-                                                            @endif
-
-                                                            <form method="POST" action="{{ route('user.upgradeToPremium', $movie->id) }}"
-                                                                  id="payment-form-{{ $loan->id }}" hidden>
-                                                                @csrf
-                                                                <input type="hidden" name="payment" value="card">
-                                                                <fieldset>
-                                                                    <legend style="font-size: var(--rv-text-base);">
-                                                                        {{ config('demo.enabled') ? 'Płatność' : 'Dane karty kredytowej' }}
-                                                                    </legend>
-
-                                                                    <div class="rv-stack" style="gap: var(--rv-space-3);">
-                                                                        @if (config('demo.enabled'))
-                                                                            <p class="rv-field-hint mt-0">{{ __('demo_payment') }}</p>
-                                                                        @else
-                                                                        <div>
-                                                                            <label for="cardNumber-{{ $loan->id }}" class="form-label">Numer karty</label>
-                                                                            <input type="text" id="cardNumber-{{ $loan->id }}"
-                                                                                   class="form-control" pattern="\d{16}" inputmode="numeric"
-                                                                                   autocomplete="cc-number" required
-                                                                                   aria-describedby="cardNumber-hint-{{ $loan->id }}">
-                                                                            <span class="rv-field-hint" id="cardNumber-hint-{{ $loan->id }}">16 cyfr, bez spacji.</span>
-                                                                        </div>
-
-                                                                        <div>
-                                                                            <label for="expiryDate-{{ $loan->id }}" class="form-label">Data ważności</label>
-                                                                            <input type="month" id="expiryDate-{{ $loan->id }}"
-                                                                                   class="form-control" autocomplete="cc-exp" required>
-                                                                        </div>
-
-                                                                        <div>
-                                                                            <label for="cvv-{{ $loan->id }}" class="form-label">Kod CVV</label>
-                                                                            <input type="text" id="cvv-{{ $loan->id }}"
-                                                                                   class="form-control" pattern="\d{3}" inputmode="numeric"
-                                                                                   autocomplete="cc-csc" required
-                                                                                   aria-describedby="cvv-hint-{{ $loan->id }}">
-                                                                            <span class="rv-field-hint" id="cvv-hint-{{ $loan->id }}">3 cyfry z tyłu karty.</span>
-                                                                        </div>
-                                                                        @endif
-
-                                                                        <button type="submit" class="btn btn-primary btn-sm">Zapłać</button>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </form>
-                                                        @endif
-
-                                                        {{-- Recommend --}}
-                                                        <button type="button" class="btn btn-secondary btn-sm"
-                                                                aria-expanded="false" aria-controls="recommendation-form-{{ $loan->id }}"
-                                                                onclick="toggleRecommendationForm({{ $loan->id }}, this)">
-                                                            Poleć film<span class="visually-hidden"> {{ $movie->title }} znajomemu</span>
-                                                        </button>
-
-                                                        <div id="recommendation-form-{{ $loan->id }}" hidden>
-                                                            @if ($friends->isEmpty())
-                                                                <p class="rv-text-muted rv-text-sm mb-0">
-                                                                    Nie masz znajomych, którym możesz polecić film.
-                                                                </p>
-                                                            @else
-                                                                <form action="{{ route('movies.recommend', $movie->id) }}" method="POST"
-                                                                      class="rv-stack" style="gap: var(--rv-space-2);">
-                                                                    @csrf
-                                                                    <label for="friend_id-{{ $loan->id }}" class="form-label">Wybierz znajomego</label>
-                                                                    <select name="friend_id" id="friend_id-{{ $loan->id }}" class="form-select" required>
-                                                                        @foreach ($friends as $friend)
-                                                                            <option value="{{ $friend->id }}">{{ $friend->email }}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                    <button type="submit" class="btn btn-primary btn-sm">Poleć</button>
-                                                                </form>
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-
-                        @if ($loans->hasPages())
-                            <nav class="mt-4 d-flex justify-content-center" aria-label="Paginacja listy wypożyczeń">
-                                {{ $loans->onEachSide(1)->links('vendor.pagination.rentalvod') }}
-                            </nav>
-                        @endif
-                    @endif
-                </section>
-
-                {{-- Recommendations --}}
-                <section class="rv-section" aria-labelledby="recommendations-heading">
-                    <div class="rv-section-title">
-                        <h2 id="recommendations-heading">Polecone filmy</h2>
-                    </div>
-
-                    @if ($recommendations->isEmpty())
-                        <div class="rv-empty">
-                            <h3>Brak poleconych filmów</h3>
-                            <p>Gdy znajomi polecą Ci film, pojawi się on w tym miejscu.</p>
-                        </div>
-                    @else
-                        <div class="table-responsive rv-table-stack" tabindex="0">
-                            <table class="table">
-                                <caption>Filmy polecone Ci przez znajomych.</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Film</th>
-                                        <th scope="col">Polecający</th>
-                                        <th scope="col">Status</th>
-                                        <th scope="col">Akcje</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($recommendations as $recommendation)
-                                        <tr>
-                                            <th scope="row" class="rv-row-title">
-                                                <span class="rv-who">
-                                                    <x-cover :movie="$recommendation->movie" plain class="rv-thumb" />
-                                                    {{ $recommendation->movie->title }}
-                                                </span>
-                                            </th>
-                                            <td data-label="Polecający" class="rv-row-wide">
-                                                <span class="rv-who"><x-avatar :user="$recommendation->user" size="sm" />{{ $recommendation->user?->fullName() ?? 'Konto usunięte' }}</span>
-                                            </td>
-                                            <td data-label="Status">{{ $recommendation->status }}</td>
-                                            <td class="rv-row-actions">
-                                                <a href="{{ route('movies.show', $recommendation->movie->id) }}" class="btn btn-primary btn-sm">
-                                                    Zobacz film<span class="visually-hidden"> {{ $recommendation->movie->title }}</span>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
                     @endif
                 </section>
             @endif

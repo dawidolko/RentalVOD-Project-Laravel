@@ -36,6 +36,7 @@
     </div>
 
     <div class="rv-ticket">
+        @if ($movie->isAvailable())
         <p class="rv-price {{ $rvIsPromo ? 'rv-price--promo' : '' }}">
             <span class="rv-price__amount">
                 @if ($rvIsPromo)
@@ -45,6 +46,9 @@
             </span>
             <span class="rv-price__unit">za dzień</span>
         </p>
+        @else
+        <p class="rv-ticket__off">Teraz niedostępny</p>
+        @endif
 
         <span class="rv-rating">
             <i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden">Ocena </span>{{ $movie->rate }}<span class="visually-hidden"> na 10</span>

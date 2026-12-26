@@ -31,8 +31,11 @@ class MoviesController extends Controller
             $query->where('category_id', (int) $category);
         }
 
-        if (is_numeric($min) && is_numeric($max)) {
-            $query->whereBetween('price_day', [(float) $min, (float) $max]);
+        $query->ofLength($request->query('length'))->ofDecade($request->query('decade'));
+
+        $dearest = $this->dearest();
+        if ((is_numeric($min) && $min > 0) || (is_numeric($max) && $max < $dearest)) {
+            $query->whereKey($this->pricedBetween((float) $min, is_numeric($max) ? (float) $max : $dearest));
         }
 
         switch ($request->query('sort_by')) {
@@ -56,11 +59,30 @@ class MoviesController extends Controller
                 break;
         }
 
-        $movies = $query->paginate(6)->withQueryString();
+        return view('movies.index', [
+            'movies' => $query->paginate(12)->withQueryString(),
+            'promotionsEnabled' => $this->movieService->arePromotionsEnabled(),
+            'dearest' => $dearest,
+            'decades' => Movie::pluck('release_year')->map(fn ($year) => intdiv((int) $year, 10) * 10)->unique()->sort()->values(),
+        ]);
+    }
 
-        $promotionsEnabled = $this->movieService->arePromotionsEnabled();
+    /** The end of the price scale: the highest price in the catalogue, rounded up to a whole amount. */
+    private function dearest(): int
+    {
+        return max(1, (int) ceil((float) Movie::max('price_day')));
+    }
 
-        return view('movies.index', compact('movies', 'promotionsEnabled'));
+    /**
+     * Films whose price today, the one on the card, lies between the two amounts.
+     *
+     * @return array<int, int>
+     */
+    private function pricedBetween(float $min, float $max): array
+    {
+        return Movie::get(['id', 'price_day', 'old_price', 'super_promo_price'])
+            ->filter(fn (Movie $movie) => ($price = $this->movieService->priceFor($movie)->price) >= $min && $price <= $max)
+            ->modelKeys();
     }
 
     public function show($id)
@@ -71,17 +93,32 @@ class MoviesController extends Controller
             'movie' => $movie,
             'moviePrice' => $this->movieService->priceFor($movie),
             'promotionsEnabled' => $this->movieService->arePromotionsEnabled(),
+            'similar' => $this->similar($movie),
         ]);
+    }
+
+    /** Three more films: the same genre first, then the ones nearest in time. */
+    private function similar(Movie $movie)
+    {
+        return Movie::with('category')->whereKeyNot($movie->id)
+            ->orderByRaw('case when category_id = ? then 0 else 1 end', [$movie->category_id])
+            ->orderByRaw('abs(release_year - ?)', [$movie->release_year])
+            ->orderBy('id')->limit(3)->get();
     }
 
     public function search(Request $request)
     {
-        $query = str_replace(['%', '_', '\\'], '', mb_substr((string) $request->query('query'), 0, 100));
+        $phrase = $request->query('query');
+        $query = str_replace(['%', '_', '\\'], '', mb_substr(is_string($phrase) ? $phrase : '', 0, 100));
+        if (trim($query) === '') {
+            return $this->index($request);
+        }
         $movies = Movie::with('category')
-                    ->where('available', 'dostępny')
                     ->where(function($queryBuilder) use ($query) {
                         $queryBuilder->where('title', 'LIKE', '%' . $query . '%')
+                                        ->orWhere('original_title', 'LIKE', '%' . $query . '%')
                                         ->orWhere('director', 'LIKE', '%' . $query . '%')
+                                        ->orWhere('starring', 'LIKE', '%' . $query . '%')
                                         ->orWhere('description', 'LIKE', '%' . $query . '%')
                                         ->orWhereHas('category', function($queryBuilder) use ($query) {
                                             $queryBuilder->where('species', 'LIKE', '%' . $query . '%');
@@ -101,7 +138,10 @@ class MoviesController extends Controller
     public function image($id)
     {
         $movie = Movie::findOrFail($id);
-        abort_unless(Storage::disk('public')->exists((string) $movie->img_path), 404);
+        if (! $movie->img_path && $movie->media()) {
+            return redirect($movie->pictureUrl());
+        }
+        abort_unless($movie->img_path && Storage::disk('public')->exists((string) $movie->img_path), 404);
 
         return Storage::disk('public')->response($movie->img_path);
     }

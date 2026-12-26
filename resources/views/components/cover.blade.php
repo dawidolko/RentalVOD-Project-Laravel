@@ -1,23 +1,33 @@
 {{--
-    The cover of a film or the tile of a genre (App\Support\Cover).
+    The picture of a film: what an administrator uploaded, the still or the
+    poster of the sample catalogue (App\Support\FilmMedia), and for a film
+    without any picture a plate drawn in code (App\Support\Cover).
 
     Expects:
-      $title - what the plate says
-      $genre - the genre that gives the inks and the figure
-      $movie - instead of both: the film, whose uploaded picture wins over the plate
-      $plain - no type on the plate, for thumbnails and where the title stands beside it
-      $eager - the picture is at the top of the page
-
-    The type repeats a heading or a link that stands next to the plate, so the
-    whole plate is hidden from screen readers.
+      $movie  - the film
+      $title, $genre - instead of the film: what a drawn plate says and the genre that gives its inks
+      $poster - the upright poster instead of the wide still
+      $sizes  - how wide the picture is on the page, for the browser's choice of file
+      $plain  - no type on a drawn plate, for thumbnails and where the title stands beside it
+      $eager  - the picture is at the top of the page
+      $alt    - what the picture shows; left empty where the title stands next to it
 --}}
-@props(['title' => null, 'genre' => null, 'movie' => null, 'plain' => false, 'eager' => false])
+@props(['title' => null, 'genre' => null, 'movie' => null, 'poster' => false, 'sizes' => '(min-width: 62em) 24rem, (min-width: 40em) 50vw, 100vw', 'plain' => false, 'eager' => false, 'alt' => ''])
 
-@if ($movie?->hasOwnPicture())
-    <img {{ $attributes->class('rv-cover rv-cover--picture') }} src="{{ asset('storage/' . $movie->img_path) }}" alt="" width="640" height="400" decoding="async" @if ($eager) fetchpriority="high" @else loading="lazy" @endif>
+@php
+    $rvLarge = $poster ? $movie?->posterUrl() : $movie?->pictureUrl();
+    $rvSmall = $poster ? $movie?->posterUrl(true) : $movie?->pictureUrl(true);
+    $rvFromCatalogue = $rvLarge && ! $movie->hasOwnPicture();
+@endphp
+
+@if ($rvLarge)
+    <img {{ $attributes->class(['rv-cover rv-cover--picture', 'rv-cover--poster' => $poster]) }} src="{{ $sizes === 'thumb' ? $rvSmall : $rvLarge }}"
+         @if ($rvFromCatalogue && $sizes !== 'thumb') srcset="{{ $rvSmall }} {{ $poster ? 300 : 800 }}w, {{ $rvLarge }} {{ $poster ? 640 : 1600 }}w" sizes="{{ $sizes }}" @endif
+         @if ($rvFromCatalogue && ! $poster) style="object-position: {{ $movie->media()->focus() }}" @endif
+         alt="{{ $alt }}" width="{{ $poster ? 320 : 640 }}" height="{{ $poster ? 480 : 400 }}" decoding="async" @if ($eager) fetchpriority="high" @else loading="lazy" @endif>
 @else
     @php $rvCover = \App\Support\Cover::for($title ?? $movie->title, $genre ?? $movie?->category?->species); @endphp
-    <span {{ $attributes->class('rv-cover') }} style="background: {{ $rvCover->ground }}; --rv-cover-size: {{ $rvCover->size() }}cqi" aria-hidden="true">
+    <span {{ $attributes->class(['rv-cover', 'rv-cover--poster' => $poster]) }} style="background: {{ $rvCover->ground }}; --rv-cover-size: {{ $rvCover->size() }}cqi" aria-hidden="true">
         <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" focusable="false">{!! $rvCover->shapes() !!}</svg>
         @unless ($plain)
             <span class="rv-cover__type">{{ $rvCover->text }}</span>

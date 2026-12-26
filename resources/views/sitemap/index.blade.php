@@ -22,6 +22,12 @@
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
+    <url>
+        <loc>{{ route('credits') }}</loc>
+        <lastmod>{{ $creditsUpdated->toAtomString() }}</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.2</priority>
+    </url>
     @foreach ($movies as $movie)
         <url>
             <loc>{{ route('movies.show', ['id' => $movie->id]) }}</loc>

@@ -69,7 +69,7 @@
                                     <tr data-price="{{ $details['price'] }}">
                                         <th scope="row" class="rv-row-title">
                                             <span class="rv-who">
-                                                <x-cover :movie="$films[$id]" plain class="rv-thumb" />
+                                                <x-cover :movie="$films[$id]" plain sizes="thumb" class="rv-thumb" />
                                                 <a href="{{ route('movies.show', ['id' => $id]) }}">{{ $details['name'] }}</a>
                                             </span>
                                         </th>
@@ -98,14 +98,12 @@
                                                       action="{{ route('cart.update', ['movie_id' => $id]) }}" method="POST">
                                                     @csrf
                                                     <button type="submit" class="btn btn-secondary">
-                                                        Zapisz daty<span class="visually-hidden"> filmu {{ $details['name'] }}</span>
-                                                    </button>
+                                                        Zapisz daty<span class="visually-hidden"> filmu {{ $details['name'] }}</span></button>
                                                 </form>
                                                 <form method="POST" action="{{ route('cart.remove', $id) }}">
                                                     @csrf
                                                     <button type="submit" class="btn btn-secondary">
-                                                        Usuń<span class="visually-hidden"> film {{ $details['name'] }} z koszyka</span>
-                                                    </button>
+                                                        Usuń<span class="visually-hidden"> film {{ $details['name'] }} z koszyka</span></button>
                                                 </form>
                                             </div>
                                         </td>

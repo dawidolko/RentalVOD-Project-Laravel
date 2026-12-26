@@ -22,7 +22,7 @@
         ?? 'RentalVOD - wypożyczalnia filmów online. Wypożycz filmy w dobrej cenie, oglądaj w jakości premium i zbieraj punkty lojalnościowe.';
     $rvCanonical = $canonical ?? url()->current();
     $rvImage = $ogImage ?? asset('og-image.jpg');
-    $rvImageAlt = $ogImageAlt ?? (isset($ogImage) ? $rvTitle : 'Katalog RentalVOD: trzy filmy z narysowanymi okładkami, ceną za dzień i oceną');
+    $rvImageAlt = $ogImageAlt ?? (isset($ogImage) ? $rvTitle : 'Strona główna RentalVOD z kadrem z filmu Szarada');
     $rvOgType = $ogType ?? 'website';
     $rvRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp

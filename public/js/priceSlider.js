@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
         start: [parseInt(priceMinInput.value, 10), parseInt(priceMaxInput.value, 10)],
         connect: true,
         step: 1,
-        range: { min: 0, max: 100 },
+        range: { min: 0, max: Number(priceSlider.dataset.max) || 100 },
         handleAttributes: [
             { "aria-label": "Cena od (zł)" },
             { "aria-label": "Cena do (zł)" },

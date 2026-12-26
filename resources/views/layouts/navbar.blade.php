@@ -50,7 +50,7 @@
                             Gatunki
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
-                            @foreach ($categories as $category)
+                            @foreach ($genres as $category)
                                 <li><a class="dropdown-item" href="{{ route('movies.index', ['category' => $category->id]) }}">{{ $category->species }}</a></li>
                             @endforeach
                         </ul>
@@ -83,8 +83,7 @@
                         <input type="search" class="form-control" placeholder="Szukaj filmu" name="query" id="searchInput" value="{{ request('query') }}">
                         <button class="btn custom-btn rv-search__btn" type="submit" id="searchSubmit">
                             <i class="bi bi-search" aria-hidden="true"></i>
-                            <span class="visually-hidden">Szukaj</span>
-                        </button>
+                            <span class="visually-hidden">Szukaj</span></button>
                     </form>
 
                     <button class="rv-hctl rv-hctl--icon" id="theme-toggle" type="button" aria-pressed="false">

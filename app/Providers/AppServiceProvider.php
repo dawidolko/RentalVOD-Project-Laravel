@@ -63,9 +63,11 @@ class AppServiceProvider extends ServiceProvider
         view()->composer('*', function ($view) {
             $attributes = request()->attributes;
             if (! $attributes->has('rv.categories')) {
-                $attributes->set('rv.categories', Category::all());
+                $attributes->set('rv.categories', Category::withCount('movies')->orderBy('id')->get());
             }
             $view->with('categories', $attributes->get('rv.categories'));
+            /* Visitors choose among genres that have a film; the forms of the admin panel list them all. */
+            $view->with('genres', $attributes->get('rv.categories')->where('movies_count', '>', 0));
         });
     }
 }

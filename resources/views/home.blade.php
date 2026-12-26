@@ -3,7 +3,8 @@
 
     Opens on the marquee: the most rented film (or, before anyone has
     rented, the first film on today's list) lit up like the sign over a
-    cinema door. Below it: genres, the TOP 10, today's picks and, when the
+    cinema door, beside a still from it. Below: genres, the TOP 10, films by
+    length and by decade, today's picks, the loyalty card and, when the
     admin's rule finds any, the recommended films.
 --}}
 @php
@@ -63,13 +64,12 @@
                     </p>
                     <div class="rv-cluster">
                         <a href="{{ route('movies.show', ['id' => $rvFeatured->id]) }}" class="btn custom-btn">
-                            Zobacz film<span class="visually-hidden"> {{ $rvFeatured->title }}</span>
-                        </a>
+                            Zobacz film<span class="visually-hidden"> {{ $rvFeatured->title }}</span></a>
                         <a href="{{ route('movies.index') }}" class="btn btn-secondary">Cały katalog</a>
                     </div>
                 </div>
                 <div class="rv-marquee__screen">
-                    <x-cover :movie="$rvFeatured" plain eager />
+                    <x-cover :movie="$rvFeatured" sizes="(min-width: 80rem) 42rem, (min-width: 56em) 55vw, 100vw" plain eager alt="{{ $rvFeatured->media()?->gallery()[0]['alt'] ?? '' }}" />
                 </div>
             </section>
         @endif
@@ -77,6 +77,8 @@
         @include('layouts.categories')
 
         @include('layouts.top10')
+
+        @include('layouts.choose')
 
         <section class="rv-section" aria-labelledby="rent-today-heading">
             <div class="rv-section-title">
@@ -100,6 +102,8 @@
             </div>
         </section>
 
+        @include('layouts.loyalty')
+
         @if (!empty($topRecommendedMovies) && count($topRecommendedMovies) > 0)
             <section class="rv-section" aria-labelledby="recommended-heading">
                 <div class="rv-section-title">
@@ -112,7 +116,7 @@
                 <div class="product-grid">
                     @foreach ($topRecommendedMovies as $movie)
                         <article class="rv-film-card rv-film-card--compact">
-                            <div class="rv-still"><x-cover :movie="$movie" /></div>
+                            <div class="rv-still"><x-cover :movie="$movie" sizes="(min-width: 62em) 24rem, (min-width: 40em) 50vw, 100vw" /></div>
                             <div class="rv-film-card__body">
                                 <h3 class="rv-film-card__title">
                                     <a href="{{ route('movies.show', ['id' => $movie->id]) }}">{{ $movie->title }}</a>

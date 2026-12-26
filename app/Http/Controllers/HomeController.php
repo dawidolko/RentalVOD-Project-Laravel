@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Movie;
 use App\Services\MovieService;
 use App\Services\RecommendationService;
+use App\Support\FilmMedia;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -19,24 +21,54 @@ class HomeController extends Controller
 
     public function index()
     {
+        $topMovies = Movie::with('category')->has('loans')->withCount('loans')
+            ->orderByDesc('loans_count')->orderBy('id')->limit(10)->get();
+
         $movies = Movie::where('available', 'dostępny')
-                       ->inRandomOrder()
-                       ->limit(6)
-                       ->with('category')
-                       ->get();
-    
-        $topMovies = Movie::select('movies.id', 'movies.title', 'movies.img_path', 'movies.available', 'movies.description', 'movies.category_id', 'movies.director', 'movies.release_year', 'movies.duration', 'movies.rate', 'movies.video_path', 'movies.price_day', \DB::raw('count(loan_movie.id) as loans_count'))
-            ->join('loan_movie', 'loan_movie.movie_id', '=', 'movies.id')
-            ->groupBy('movies.id', 'movies.title', 'movies.img_path', 'movies.available', 'movies.description', 'movies.category_id', 'movies.director', 'movies.release_year', 'movies.duration', 'movies.rate', 'movies.video_path', 'movies.price_day')
-            ->orderByDesc('loans_count')
-            ->limit(10)
+            ->whereKeyNot($topMovies->first()?->id)
+            ->inRandomOrder()
+            ->limit(6)
             ->with('category')
             ->get();
 
-        $topRecommendedMovies = $this->recommendationService->getTopRecommendedMovies();
-        $promotionsEnabled = $this->movieService->arePromotionsEnabled();
-    
-        return view('home', compact('movies', 'topMovies', 'topRecommendedMovies', 'promotionsEnabled'));
+        return view('home', [
+            'movies' => $movies,
+            'topMovies' => $topMovies,
+            'topRecommendedMovies' => $this->recommendationService->getTopRecommendedMovies(),
+            'promotionsEnabled' => $this->movieService->arePromotionsEnabled(),
+            'genreMovies' => $this->genreMovies(),
+            'lengths' => $this->lengths(),
+            'decades' => $this->decades(),
+        ]);
+    }
+
+    /** One film with a picture for the tile of each genre, the best rated one: category id => film. */
+    private function genreMovies(): Collection
+    {
+        return Movie::whereNotNull('media')->orderBy('rate')->orderByDesc('id')
+            ->get(['id', 'title', 'category_id', 'media', 'img_path'])
+            ->keyBy('category_id');
+    }
+
+    /** @return array<string, array{count: int, films: Collection}> how many films of each length, and three to look at */
+    private function lengths(): array
+    {
+        return array_filter(array_map(fn (string $length) => [
+            'count' => Movie::ofLength($length)->count(),
+            'films' => Movie::ofLength($length)->with('category')->orderByRaw("available = 'dostępny' desc")->orderByDesc('rate')->orderBy('id')->limit(3)->get(),
+        ], array_combine($keys = array_keys(Movie::LENGTHS), $keys)), fn (array $group) => $group['count'] > 0);
+    }
+
+    /** @return Collection<int, int> first year of a decade => how many films */
+    private function decades(): Collection
+    {
+        return Movie::pluck('release_year')->countBy(fn ($year) => intdiv((int) $year, 10) * 10)->sortKeys();
+    }
+
+    /** Who made the pictures and the recordings, and under which licence. */
+    public function credits()
+    {
+        return view('credits', ['films' => collect(FilmMedia::films())->sortBy('year')]);
     }
 
     public function regulamin()
@@ -65,12 +97,13 @@ class HomeController extends Controller
                 $movie->lastmod = collect([$movie->updated_at, $opinion])->filter()->max();
             });
         $catalogueUpdated = $movies->max('lastmod');
+        $creditsUpdated = \Illuminate\Support\Carbon::createFromTimestamp(filemtime(database_path('data/films.json')));
         $termsUpdated = \Illuminate\Support\Carbon::createFromTimestamp(
             filemtime(resource_path('views/regulamin.blade.php'))
         );
 
         return response()
-            ->view('sitemap.index', compact('movies', 'catalogueUpdated', 'termsUpdated'))
+            ->view('sitemap.index', compact('movies', 'catalogueUpdated', 'termsUpdated', 'creditsUpdated'))
             ->header('Content-Type', 'application/xml');
     }
 

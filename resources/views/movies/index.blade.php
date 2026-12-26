@@ -3,18 +3,26 @@
     // The search action does not compute promotions, so default it here
     // rather than letting the template hit an undefined variable.
     $promotionsEnabled = $promotionsEnabled ?? false;
-    $rvQuery = request('query');
-    $rvIsSearch = filled($rvQuery);
+    $rvQuery = is_string(request('query')) ? trim(request('query')) : '';
+    $rvIsSearch = ! isset($dearest);
 
     // Filters and sorting only reorder the same catalogue, so those URLs are
     // kept out of the index and point at the plain catalogue. Pagination alone
     // shows different films, so each page is canonical to itself.
-    $rvFiltered = collect(['species', 'category', 'price_min', 'price_max', 'sort_by'])
+    $rvFiltered = collect(['species', 'category', 'price_min', 'price_max', 'sort_by', 'length', 'decade'])
         ->contains(fn ($key) => filled(request($key)));
     $rvPage = max(1, (int) request('page', 1));
     $rvCanonical = (! $rvFiltered && $rvPage > 1)
         ? route('movies.index', ['page' => $rvPage])
         : route('movies.index');
+    $rvLengthNames = ['short' => 'do godziny', 'medium' => 'od godziny do półtorej', 'long' => 'ponad półtorej godziny'];
+    // What the list shows, for the heading: the genre comes from either address, by number or by name.
+    $rvGenre = $genres->first(fn ($g) => filled(request('species')) ? $g->species === request('species') : (string) $g->id === (string) request('category'));
+    $rvHeading = collect([
+        $rvGenre?->species,
+        isset($rvLengthNames[request('length')]) ? 'filmy ' . $rvLengthNames[request('length')] : null,
+        preg_match('/^\d{3}0$/', (string) request('decade')) ? 'lata ' . request('decade') . '-' . ((int) request('decade') + 9) : null,
+    ])->filter()->join(', ');
     $rvPageSuffix = $rvPage > 1 ? ', strona ' . $rvPage : '';
 
     $rvSchema = (! $rvIsSearch && $movies->count() > 0) ? [
@@ -74,17 +82,21 @@
                 @if ($rvIsSearch)
                     Wyniki wyszukiwania: „{{ $rvQuery }}”
                 @else
-                    Wszystkie filmy
+                    {{ $rvHeading === '' ? 'Wszystkie filmy' : \Illuminate\Support\Str::ucfirst($rvHeading) }}
                 @endif
             </h1>
             <p>
                 {{ $movies->total() }}
                 {{ \App\Support\Polish::plural($movies->total(), 'film', 'filmy', 'filmów') }}
-                @if ($rvIsSearch) pasuje do wyszukiwanej frazy. @else w katalogu. @endif
+                @if ($rvIsSearch) {{ \App\Support\Polish::plural($movies->total(), 'pasuje', 'pasują', 'pasuje') }} do wyszukiwanej frazy. @elseif ($rvFiltered) {{ \App\Support\Polish::plural($movies->total(), 'spełnia', 'spełniają', 'spełnia') }} wybrane warunki. @else w katalogu. @endif
             </p>
         </header>
 
         @unless ($rvIsSearch)
+            @php
+                $rvAmount = fn (string $key, int $default) => is_numeric(request($key)) ? min($dearest, max(0, (int) request($key))) : $default;
+                [$rvMin, $rvMax] = [$rvAmount('price_min', 0), $rvAmount('price_max', $dearest)];
+            @endphp
             <section class="rv-section" aria-labelledby="filters-heading">
                 <form action="{{ route('movies.index') }}" method="GET" class="rv-filters">
                     <fieldset>
@@ -95,10 +107,30 @@
                                 <label for="species" class="form-label">Gatunek</label>
                                 <select name="species" id="species" class="form-select">
                                     <option value="">Wszystkie gatunki</option>
-                                    @foreach ($categories as $category)
-                                        <option value="{{ $category->species }}" @selected(request('species') == $category->species)>
+                                    @foreach ($genres as $category)
+                                        <option value="{{ $category->species }}" @selected($rvGenre?->is($category))>
                                             {{ $category->species }}
                                         </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="length" class="form-label">Długość</label>
+                                <select name="length" id="length" class="form-select">
+                                    <option value="">Dowolna</option>
+                                    @foreach ($rvLengthNames as $key => $name)
+                                        <option value="{{ $key }}" @selected(request('length') === $key)>{{ \Illuminate\Support\Str::ucfirst($name) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="decade" class="form-label">Lata</label>
+                                <select name="decade" id="decade" class="form-select">
+                                    <option value="">Wszystkie</option>
+                                    @foreach ($decades as $decade)
+                                        <option value="{{ $decade }}" @selected(request('decade') === (string) $decade)>{{ $decade }}-{{ $decade + 9 }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -122,24 +154,24 @@
                                 <span class="visually-hidden" id="price_range_label">Cena za dzień</span>
                                 <div>
                                     <label for="price_min_input" class="form-label">Cena od (zł)</label>
-                                    <input type="number" id="price_min_input" class="form-control" min="0" max="100" step="1" inputmode="numeric" value="{{ request('price_min', 0) }}">
+                                    <input type="number" id="price_min_input" class="form-control" min="0" max="{{ $dearest }}" step="1" inputmode="numeric" value="{{ $rvMin }}">
                                 </div>
                                 <div>
                                     <label for="price_max_input" class="form-label">Cena do (zł)</label>
-                                    <input type="number" id="price_max_input" class="form-control" min="0" max="100" step="1" inputmode="numeric" value="{{ request('price_max', 100) }}">
+                                    <input type="number" id="price_max_input" class="form-control" min="0" max="{{ $dearest }}" step="1" inputmode="numeric" value="{{ $rvMax }}">
                                 </div>
                             </div>
 
                             <div class="rv-filters__slider">
-                                <div id="price-slider"></div>
+                                <div id="price-slider" data-max="{{ $dearest }}"></div>
                             </div>
-                            <input type="hidden" id="price_min" name="price_min" value="{{ request('price_min', 0) }}">
-                            <input type="hidden" id="price_max" name="price_max" value="{{ request('price_max', 100) }}">
+                            <input type="hidden" id="price_min" name="price_min" value="{{ $rvMin }}">
+                            <input type="hidden" id="price_max" name="price_max" value="{{ $rvMax }}">
                         </div>
 
                         <div class="rv-filters__actions">
                             <p class="rv-field-hint" id="price-range-help" aria-live="polite">
-                                Cena za dzień: <span id="price-range-display">{{ request('price_min', 0) }} - {{ request('price_max', 100) }}</span> zł
+                                Cena za dzień: <span id="price-range-display">{{ $rvMin }} - {{ $rvMax }}</span> zł
                             </p>
                             <div class="rv-cluster">
                                 <a href="{{ route('movies.index') }}" class="btn btn-secondary">Wyczyść filtry</a>
